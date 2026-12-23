@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "pulsarbar --format claude-statusline"
+  }
+}

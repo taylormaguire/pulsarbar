@@ -1,0 +1,25 @@
+{
+  "name": "ai-bar-desktop",
+  "version": "0.6.0",
+  "description": "Rust + Tauri usage tray app for Windows, Ubuntu and Omarchy",
+  "author": "Taylor",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "tauri dev",
+    "test": "node --check app/renderer.mjs && node --test test/core.test.mjs test/bridge.test.mjs test/renderer.test.mjs test/billing.test.mjs",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "build:windows": "node scripts/windows-installer.mjs",
+    "build:linux": "tauri build --bundles deb",
+    "build:omarchy": "node scripts/packages.mjs",
+    "build:preview": "tauri build --bundles app",
+    "test:artifacts": "node --test test/artifacts.test.mjs",
+    "build:packages": "node scripts/packages.mjs",
+    "build:windows:portable": "node scripts/windows-portable.mjs",
+    "build:linux:docker": "bash scripts/build-linux.sh",
+    "build:windows:native": "tauri build --target x86_64-pc-windows-msvc --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

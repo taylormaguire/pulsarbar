@@ -1,0 +1,198 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import OrbitalCanvas from '../components/OrbitalCanvas.astro';
+import Navbar from '../components/Navbar.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  keywords?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = `${SITE_CONFIG.brand.displayName} — ${SITE_CONFIG.brand.tagline}`,
+  description = SITE_CONFIG.brand.description,
+  ogImage = '/og-image.png',
+  ogImageAlt = 'PulsarBar — Open-source AI quota and burn-rate telemetry menu bar app for Claude, Codex, Gemini, Grok, and AMP Code',
+  ogType = 'website',
+  keywords = 'PulsarBar, AI usage monitor, Claude usage menu bar, ChatGPT Codex rate limit tracker, Gemini Antigravity quota, Grok usage dashboard, AMP Code credits, macOS SwiftUI menu bar app, Rust Tauri tray app, Omarchy, open source developer tool',
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://pulsarbar.dev');
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(ogImage, siteBase).toString();
+const allowIndexing = SITE_CONFIG.seo.allowIndexing;
+const schemas = allowIndexing && jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Taylor" />
+    <meta name="application-name" content={SITE_CONFIG.brand.displayName} />
+    {
+      allowIndexing ? (
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      ) : (
+        <>
+          <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+          <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+          <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+          <meta name="CCBot" content="noindex, nofollow" />
+          <meta name="tdm-reservation" content="1" />
+        </>
+      )
+    }
+    <meta name="theme-color" content="#05060A" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Icons & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {allowIndexing && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
+
+    <!-- Open Graph / Discord / Slack / LinkedIn / iMessage -->
+    <meta property="og:site_name" content={SITE_CONFIG.brand.displayName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />)}
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="celestial-aura" aria-hidden="true"></div>
+    <OrbitalCanvas />
+    <div class="cosmic-grain" aria-hidden="true"></div>
+
+    <Navbar />
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <script>
+      // 1. Scroll Reveal Choreography (fast, anchor-aware, cleans up once all revealed)
+      const pendingReveals = new Set(document.querySelectorAll<HTMLElement>('.reveal'));
+      let revealRaf = 0;
+
+      const markVisible = (el: HTMLElement) => {
+        el.classList.add('is-visible');
+        pendingReveals.delete(el);
+      };
+
+      const revealAllVisible = () => {
+        revealRaf = 0;
+        const vh = window.innerHeight || 900;
+        for (const el of pendingReveals) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh + 180) {
+            markVisible(el);
+          }
+        }
+        if (pendingReveals.size === 0) {
+          window.removeEventListener('scroll', scheduleReveal);
+        }
+      };
+
+      const scheduleReveal = () => {
+        if (!revealRaf && pendingReveals.size > 0) {
+          revealRaf = requestAnimationFrame(revealAllVisible);
+        }
+      };
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                markVisible(entry.target as HTMLElement);
+                observer.unobserve(entry.target);
+              }
+            }
+            if (pendingReveals.size === 0) {
+              window.removeEventListener('scroll', scheduleReveal);
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.01, rootMargin: '160px 0px 140px 0px' },
+        );
+        pendingReveals.forEach((el) => observer.observe(el));
+        revealAllVisible();
+        window.addEventListener('hashchange', () => setTimeout(scheduleReveal, 60));
+        if (pendingReveals.size > 0) {
+          window.addEventListener('scroll', scheduleReveal, { passive: true });
+        }
+      } else {
+        pendingReveals.forEach((el) => el.classList.add('is-visible'));
+        pendingReveals.clear();
+      }
+
+      // 2. Cursor-Tracked Radial Spotlight on Aerospace Cards (rAF-throttled, cached bounds)
+      document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+        let rect: DOMRect | null = null;
+        let spotRaf = 0;
+        let lastX = 0;
+        let lastY = 0;
+        card.addEventListener('pointerenter', () => {
+          rect = card.getBoundingClientRect();
+        });
+        card.addEventListener('pointerleave', () => {
+          rect = null;
+        });
+        card.addEventListener(
+          'pointermove',
+          (event) => {
+            lastX = event.clientX;
+            lastY = event.clientY;
+            if (spotRaf) return;
+            spotRaf = requestAnimationFrame(() => {
+              spotRaf = 0;
+              const bounds = rect ?? card.getBoundingClientRect();
+              card.style.setProperty('--mx', `${lastX - bounds.left}px`);
+              card.style.setProperty('--my', `${lastY - bounds.top}px`);
+            });
+          },
+          { passive: true },
+        );
+      });
+    </script>
+  </body>
+</html>

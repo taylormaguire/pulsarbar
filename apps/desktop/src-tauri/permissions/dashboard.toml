@@ -1,0 +1,12 @@
+[[permission]]
+identifier = "dashboard"
+description = "Allow the bundled dashboard to manage PULSARBAR accounts and usage."
+commands.allow = [
+  "state", "omarchy_palette", "refresh", "settings", "connect", "add_account",
+  "open_usage", "choose_cli", "history_import", "history_overview",
+  "history_detail", "export_history", "import_history_file", "reveal_history",
+  "set_launch_at_login", "save_openrouter_key", "remove_openrouter_key",
+  "set_always_on_top", "weekly_digest", "export_calendar_ics",
+  "choose_sync_folder", "sync_history_folder", "clear_sync_folder",
+  "snooze_account", "check_updates", "open_release", "quit"
+]

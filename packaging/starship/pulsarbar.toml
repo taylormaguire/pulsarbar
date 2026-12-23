@@ -1,0 +1,9 @@
+# Drop into ~/.config/starship.toml to display PULSARBAR peak AI quota in your shell prompt.
+# Reads the local usage-history.json cache instantaneously with zero network calls.
+[custom.pulsarbar]
+command = "pulsarbar --format starship"
+when = "command -v pulsarbar >/dev/null 2>&1"
+shell = ["sh"]
+style = "bold cyan"
+format = "[$output]($style) "
+description = "PULSARBAR AI quota pressure"

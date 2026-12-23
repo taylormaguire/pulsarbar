@@ -1,0 +1,27 @@
+[package]
+name = "pulsarbar"
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+description = "PULSARBAR terminal dashboard for AI usage and credits"
+
+[dependencies]
+pulsarbar-providers = { path = "../desktop/provider-core" }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+dirs = "6"
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29", "layout-cache"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+unicode-width = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

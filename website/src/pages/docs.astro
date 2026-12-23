@@ -1,0 +1,2093 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG, getGitHubUrls } from '../config/site';
+
+const urls = getGitHubUrls();
+const siteBase = Astro.site ?? new URL('https://pulsarbar.dev');
+const docsUrl = new URL('/docs', siteBase).toString();
+
+const docsSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${SITE_CONFIG.brand.displayName} Documentation — Flight Manual`,
+    description:
+      'Complete Flight Manual for PulsarBar: install on macOS, Windows, Ubuntu & Omarchy, connect Claude, Codex, Gemini/Antigravity, Grok & AMP Code, configure pace insights, 8 native themes, and build from source.',
+    url: docsUrl,
+    image: new URL('/og-docs.png', siteBase).toString(),
+    version: SITE_CONFIG.brand.version,
+    author: { '@type': 'Person', name: 'Taylor' },
+    publisher: { '@type': 'Organization', name: SITE_CONFIG.brand.displayName, url: siteBase.toString() },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brand.displayName, item: siteBase.toString() },
+      { '@type': 'ListItem', position: 2, name: 'Documentation', item: docsUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why do Claude or Grok say "Open the English Usage page"?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'PulsarBar parses reported labels locally inside your browser session without scraping private APIs. Set your Claude or Grok interface language to English and open claude.ai/settings/usage or grok.com/dashboard/usage before refreshing.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why are Codex, Antigravity (agy), or AMP CLIs not detected?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'GUI apps on macOS do not always inherit custom shell PATH exports. Install or symlink CLIs into ~/.local/bin/, /opt/homebrew/bin/, or /usr/local/bin/ and press Command+R to refresh.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I add a second AMP account on Arch or Omarchy Linux?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Additional AMP account tokens are saved securely via the Linux Secret Service API rather than plain JSON. Ensure gnome-keyring or a compatible org.freedesktop.secrets daemon is installed and unlocked.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I change PulsarBar automatic refresh intervals?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Click the Auto · 5m button in the bottom-right footer of the dashboard to choose between 1, 5, 10, 15, or 30 minutes, or press Command+R for an instant refresh.',
+        },
+      },
+    ],
+  },
+];
+
+const tocItems = [
+  { id: 'installation', num: '01', label: 'Installation & First Launch' },
+  { id: 'providers', num: '02', label: 'Connecting 5 AI Engines' },
+  { id: 'accounts-renewals', num: '03', label: 'Multi-Account & Renewals' },
+  { id: 'pace-insights', num: '04', label: 'Pace Math & Insights' },
+  { id: 'themes-layout', num: '05', label: '8 Native Themes & Layout' },
+  { id: 'terminal-cli', num: '06', label: 'Terminal TUI & CLI' },
+  { id: 'history-privacy', num: '07', label: '26-Week History & Privacy' },
+  { id: 'build-source', num: '08', label: 'Build from Source' },
+  { id: 'troubleshooting', num: '09', label: 'Shortcuts & Troubleshooting' },
+];
+
+const themes = [
+  {
+    name: 'Pulsar',
+    family: 'Dark · Night-Flight',
+    surface: '#05060A',
+    accent: '#6CB6FF',
+    desc: 'Obsidian void canvas with built-in starfield sky and subtle concentric orbital rings.',
+  },
+  {
+    name: 'Pulsar + Spectrum',
+    family: 'Dark · Night-Flight + Tint',
+    surface: '#0B0E16',
+    accent: '#D97757',
+    desc: 'Pulsar starfield sky paired with soft provider-chromatic tinting on each account card.',
+  },
+  {
+    name: 'Omarchy',
+    family: 'Dark · Dynamic Palette',
+    surface: '#1A1B26',
+    accent: '#7AA2F7',
+    desc: 'Crisp 6px architectural surfaces that automatically sync with your Omarchy system theme.',
+  },
+  {
+    name: 'Omarchy + Spectrum',
+    family: 'Dark · Omarchy + Tint',
+    surface: '#24283B',
+    accent: '#10A37F',
+    desc: 'Omarchy structural borders and dark slate surfaces blended with provider accent tints.',
+  },
+  {
+    name: 'Glass',
+    family: 'Adaptive · Liquid Glass',
+    surface: 'rgba(35, 42, 60, 0.72)',
+    accent: '#F4F6FA',
+    desc: 'Native macOS 26 .glassEffect Liquid Glass with automatic frosted material fallback.',
+  },
+  {
+    name: 'Spectrum + Glass',
+    family: 'Adaptive · Tinted Glass',
+    surface: 'rgba(42, 48, 70, 0.78)',
+    accent: '#A78BFA',
+    desc: 'Translucent glass surfaces infused with subtle provider color washes behind each identity box.',
+  },
+  {
+    name: 'Spectrum',
+    family: 'Adaptive · Light & Dark',
+    surface: '#1E1E24',
+    accent: '#4F8EF7',
+    desc: 'Clean opaque system surfaces with chromatic provider washes on left-hand identity panels.',
+  },
+  {
+    name: 'Flat',
+    family: 'Adaptive · Light & Dark',
+    surface: '#18181B',
+    accent: '#94A3B8',
+    desc: 'Minimal, distraction-free matte cards following your OS light or dark appearance.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Documentation — ${SITE_CONFIG.brand.displayName} Flight Manual`}
+  description="Complete Flight Manual for PulsarBar: install on macOS, Windows, Ubuntu & Omarchy, connect Claude, Codex, Gemini/Antigravity, Grok & AMP Code, configure pace insights, themes, and build from source."
+  ogImage="/og-docs.png"
+  ogImageAlt="PulsarBar Flight Manual — Complete setup, AI provider adapters, pace velocity math, 8 themes, and Makefile build documentation"
+  ogType="article"
+  jsonLd={docsSchemas}
+>
+  <section class="docs-hero" aria-labelledby="docs-title">
+    <div class="container">
+      <div class="docs-hero-inner">
+        <div class="docs-hero-copy">
+          <span class="mono-eyebrow">
+            <span class="signal-dot" aria-hidden="true"></span>
+            FLIGHT MANUAL · v{SITE_CONFIG.brand.version} · OPEN SOURCE
+          </span>
+          <h1 id="docs-title" class="docs-title">PulsarBar Documentation</h1>
+          <p class="docs-lead">
+            Everything you need to install <strong>PulsarBar</strong>, connect all 5 AI engines plus Claude Code, Codex
+            CLI &amp; OpenRouter, configure Desktop &amp; Raycast Widgets, alerts, and the CLI/MCP server, or build from
+            source.
+          </p>
+        </div>
+
+        <div class="docs-search-card hud-panel">
+          <label for="docs-search-input" class="docs-search-label">
+            <span class="mono-eyebrow">QUICK FILTER</span>
+            <kbd class="search-kbd">/</kbd>
+          </label>
+          <div class="docs-search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+              <path d="m13.8 13.8 3.7 3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input
+              id="docs-search-input"
+              type="search"
+              placeholder="Search providers, widgets, MCP, CLI, alerts, OpenRouter…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="docs-search-meta tabular" id="docs-search-status" role="status" aria-live="polite">Showing all 9 sections</div>
+        </div>
+      </div>
+
+      <!-- Mobile quick jump -->
+      <div class="mobile-toc-bar hud-panel">
+        <label for="mobile-toc-select" class="mono-eyebrow">JUMP TO SECTION</label>
+        <select id="mobile-toc-select" class="mobile-toc-select">
+          {tocItems.map((item) => <option value={item.id}>{item.num} · {item.label}</option>)}
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-shell">
+    <div class="container">
+      <div class="docs-layout">
+        <!-- Sticky Left TOC Rail -->
+        <aside class="docs-sidebar" aria-label="Documentation table of contents">
+          <div class="toc-panel hud-panel">
+            <div class="toc-heading">FLIGHT MANUAL</div>
+            <nav class="toc-nav" id="docs-toc-nav">
+              {
+                tocItems.map((item, idx) => (
+                  <a href={`#${item.id}`} class={`toc-link ${idx === 0 ? 'is-active' : ''}`} data-toc-link={item.id}>
+                    <span class="toc-num tabular">{item.num}</span>
+                    <span>{item.label}</span>
+                  </a>
+                ))
+              }
+            </nav>
+
+            <div class="toc-foot">
+              <a href="/#downloads" class="btn btn-primary btn-compact toc-btn">
+                Check downloads
+              </a>
+              {urls && (<a href={urls.issues} target="_blank" rel="noopener noreferrer" class="toc-issue-link">
+                Report an issue on GitHub ↗
+              </a>)}
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Flight Manual Content -->
+        <div class="docs-content" id="docs-sections">
+          <!-- 01. INSTALLATION -->
+          <article id="installation" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">01</span>
+              <div>
+                <span class="mono-eyebrow">DEPLOYMENT &amp; SETUP</span>
+                <h2>Installation &amp; First Launch</h2>
+              </div>
+            </div>
+
+            <p>
+              PulsarBar ships three native runtimes from the same open-source repository: a pure <strong>Swift 6 / SwiftUI</strong>{' '}
+              menu bar app on macOS, a stripped <strong>~3–4 MB Rust + Tauri v2</strong> system tray app for Windows,
+              Ubuntu/Debian, and Omarchy/Arch Linux, and a <strong>3–6 MB Rust + Ratatui</strong> terminal TUI &amp; CLI.
+              Check that a release is available for your platform and compare its SHA-256 digest before installing.
+            </p>
+
+            <div class="os-tabs" role="tablist" aria-label="Operating system install steps">
+              <button type="button" class="os-tab is-active" role="tab" aria-selected="true" data-install-tab="macos">macOS</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-install-tab="windows">Windows</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-install-tab="ubuntu">Ubuntu / Debian</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-install-tab="omarchy">Omarchy / Arch</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-install-tab="cli">Terminal CLI</button>
+              <button type="button" class="os-tab" role="tab" aria-selected="false" data-install-tab="verify">Verify SHA-256</button>
+            </div>
+
+            <div class="install-pane" data-install-pane="macos">
+              <ol class="doc-steps">
+                <li>
+                  Download <code>PULSARBAR-{SITE_CONFIG.brand.version}-macos-arm64.dmg</code> from{' '}
+                  <a href="/#downloads" class="inline-link">GitHub Releases</a> (requires macOS 14 Sonoma or newer; macOS 26 Tahoe unlocks native Liquid Glass).
+                </li>
+                <li>Drag <code>PULSARBAR.app</code> into <code>/Applications</code> and open it.</li>
+                <li>
+                  PulsarBar runs as a menu bar accessory (<code>LSUIElement</code>) with no Dock icon—click the orbital Pulsar glyph (or press <kbd>⌥⌘P</kbd>) to open the Flight Deck, <kbd>⌥⌘W</kbd> for the Floating HUD, or add Small, Medium &amp; Large <strong>PULSARBAR Desktop Widgets</strong> via macOS Notification Center / Desktop Edit Widgets.
+                </li>
+              </ol>
+
+              <div class="callout-box">
+                <div class="callout-title">Check the publisher</div>
+                <p>
+                  If Gatekeeper cannot verify the developer, leave the protection in place.
+                  Wait for a signed, notarized release or build from source you trust.
+                </p>
+              </div>
+            </div>
+
+            <div class="install-pane" data-install-pane="windows" hidden>
+              <ol class="doc-steps">
+                <li>
+                  Download the <strong>4.0 MB NSIS installer</strong> (<code>PULSARBAR-{SITE_CONFIG.brand.version}-windows-x64-setup.exe</code>) or the{' '}
+                  <strong>2.9 MB portable zip</strong> (<code>PULSARBAR-{SITE_CONFIG.brand.version}-windows-x64-portable.zip</code>).
+                </li>
+                <li>Check the digital signature on the installer or extracted executable. If Windows warns you about an unknown publisher, stop and verify the source. Once you’ve confirmed the publisher and checksum, run the installer or launch <code>PULSARBAR.exe</code>.</li>
+                <li>
+                  PulsarBar docks directly into the Windows notification tray and uses the system WebView2 runtime + Windows Credential Manager for secure token storage.
+                </li>
+              </ol>
+            </div>
+
+            <div class="install-pane" data-install-pane="ubuntu" hidden>
+              <p>Install the native <strong>3.6 MB</strong> Rust + Tauri v2 Debian package (links against system <code>libwebkit2gtk-4.1</code>, <code>libayatana-appindicator3</code>, and <code>libsecret</code>):</p>
+              <div class="doc-code-wrap">
+                <pre class="doc-code"><code>sudo apt update
+sudo apt install ./PULSARBAR-{SITE_CONFIG.brand.version}-ubuntu-amd64.deb</code></pre>
+                <button type="button" class="copy-mini" data-copy={`sudo apt update && sudo apt install ./PULSARBAR-${SITE_CONFIG.brand.version}-ubuntu-amd64.deb`}>Copy</button>
+              </div>
+            </div>
+
+            <div class="install-pane" data-install-pane="omarchy" hidden>
+              <p>Install the native <strong>3.5 MB</strong> Arch / Omarchy package directly with <code>pacman</code>. Includes automatic Omarchy theme palette synchronization:</p>
+              <div class="doc-code-wrap">
+                <pre class="doc-code"><code>sudo pacman -U ./PULSARBAR-{SITE_CONFIG.brand.version}-omarchy-x86_64.pkg.tar.zst</code></pre>
+                <button type="button" class="copy-mini" data-copy={`sudo pacman -U ./PULSARBAR-${SITE_CONFIG.brand.version}-omarchy-x86_64.pkg.tar.zst`}>Copy</button>
+              </div>
+              <p class="doc-muted-note">
+                Optional: install <code>gnome-keyring</code> if you store access tokens for multiple AMP Code accounts on Arch/Omarchy.
+              </p>
+            </div>
+
+            <div class="install-pane" data-install-pane="cli" hidden>
+              <p>
+                Download the standalone <strong>3–6 MB</strong> Rust + Ratatui binary for your OS
+                (<code>pulsarbar-macos-universal</code>, static <code>pulsarbar-linux-x64</code> / <code>pulsarbar-linux-arm64</code>, or{' '}
+                <code>pulsarbar-windows-x64.exe</code>) from <a href="/#downloads" class="inline-link">Downloads</a>,
+                verify its SHA-256 digest, or install from source with Cargo:
+              </p>
+              <div class="doc-code-wrap">
+                <pre class="doc-code"><code># Install from a trusted checkout into ~/.cargo/bin/pulsarbar
+make install-cli
+
+# Or verify and run a release binary directly
+chmod +x ./pulsarbar-macos-universal
+./pulsarbar-macos-universal --demo</code></pre>
+                <button type="button" class="copy-mini" data-copy="make install-cli && pulsarbar --demo">Copy</button>
+              </div>
+              <p class="doc-muted-note">
+                See <a href="#terminal-cli" class="inline-link">Section 06 · Terminal TUI &amp; CLI</a> for every flag, keybinding, and scripting mode.
+              </p>
+            </div>
+
+            <div class="install-pane" data-install-pane="verify" hidden>
+              <p>Compare all 64 characters of the digest for your downloaded file with the matching filename on the downloads page. Stop if they differ or no checksum is available. A checksum alone cannot prove who published a file.</p>
+              <div class="doc-code-wrap">
+                <pre class="doc-code"><code># Replace FILE with the downloaded filename
+# macOS / Linux
+shasum -a 256 ./FILE
+
+# Windows PowerShell
+Get-FileHash .\FILE -Algorithm SHA256</code></pre>
+                <button type="button" class="copy-mini" data-copy="shasum -a 256 ./FILE">Copy</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. CONNECTING 5 AI ENGINES -->
+          <article id="providers" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">02</span>
+              <div>
+                <span class="mono-eyebrow">TELEMETRY ADAPTERS</span>
+                <h2>Connecting the 5 AI Engines</h2>
+              </div>
+            </div>
+
+            <p>
+              PulsarBar never asks for your passwords or proxies requests through a third-party server. Each provider
+              connects locally through either an isolated persistent sign-in window or your existing read-only CLI session.
+            </p>
+
+            <div class="provider-docs-stack">
+              <!-- Claude -->
+              <div id="connect-claude" class="pdoc-card" style="--accent: var(--claude);">
+                <div class="pdoc-head">
+                  <div class="pdoc-id">
+                    <span class="pdoc-icon"><img src="/icons/claude-icon.ico" alt="" width="20" height="20" /></span>
+                    <div>
+                      <h3>Claude</h3>
+                      <span class="pdoc-vendor">Anthropic · Isolated Web Session</span>
+                    </div>
+                  </div>
+                  <span class="pill-tag">claude.ai/settings/usage</span>
+                </div>
+                <p>
+                  Click <strong>Connect</strong> on your Claude card (or open <code>Settings → Providers → Claude</code>).
+                  Sign in inside the isolated persistent window and navigate to the English Usage page.
+                </p>
+                <ul class="pdoc-list">
+                  <li><strong>Tracked:</strong> 5-hour current session, weekly all-models cap, model-specific weekly windows (Sonnet / Opus / Fable), cloud session credits, monthly spend, usage credits on/off, manual reset count, plan badge (auto-detected from web or Claude CLI <code>max_5x</code> / <code>max_20x</code>), and automatic renewal date via <code>claude.ai/settings/billing</code>.</li>
+                  <li><strong>Progressive hydration &amp; isolation:</strong> Displays partial readings immediately while model caps and balances finish loading. Each account gets its own dedicated <code>WKWebsiteDataStore</code> (macOS) or isolated WebView profile—zero shared cookies across work and personal logins.</li>
+                </ul>
+              </div>
+
+              <!-- ChatGPT / Codex -->
+              <div id="connect-codex" class="pdoc-card" style="--accent: var(--codex);">
+                <div class="pdoc-head">
+                  <div class="pdoc-id">
+                    <span class="pdoc-icon is-codex"><img src="/icons/codex-icon.png" alt="" width="20" height="20" /></span>
+                    <div>
+                      <h3>ChatGPT / Codex</h3>
+                      <span class="pdoc-vendor">OpenAI · Local Codex App Server</span>
+                    </div>
+                  </div>
+                  <span class="pill-tag">codex app-server</span>
+                </div>
+                <p>
+                  PulsarBar speaks JSON-RPC directly to your local Codex CLI (<code>account/rateLimits/read</code> and{' '}
+                  <code>account/read</code>). Sign in once via Terminal or click <strong>Connect</strong> in Settings:
+                </p>
+                <div class="doc-code-wrap">
+                  <pre class="doc-code"><code>codex login</code></pre>
+                  <button type="button" class="copy-mini" data-copy="codex login">Copy</button>
+                </div>
+                <ul class="pdoc-list">
+                  <li><strong>Binary discovery:</strong> Automatically checks <code>~/.local/bin/codex</code>, <code>/opt/homebrew/bin/codex</code>, <code>/usr/local/bin/codex</code>, and <code>/Applications/Codex.app/Contents/Resources/codex</code>.</li>
+                  <li><strong>Tracked:</strong> Primary &amp; secondary Codex weekly/5-hour rate limits, GPT reserve limits, Codex usage credits, and manual full-reset vouchers with expiry alerts.</li>
+                  <li><strong>Multi-account isolation:</strong> Additional accounts run with a private <code>CODEX_HOME</code> directory (<code>chmod 700</code>).</li>
+                </ul>
+              </div>
+
+              <!-- Gemini / Antigravity -->
+              <div id="connect-gemini" class="pdoc-card" style="--accent: var(--gemini);">
+                <div class="pdoc-head">
+                  <div class="pdoc-id">
+                    <span class="pdoc-icon"><img src="/icons/gemini-icon.png" alt="" width="20" height="20" /></span>
+                    <div>
+                      <h3>Gemini / Antigravity</h3>
+                      <span class="pdoc-vendor">Google · Read-Only CLI Quota JSON</span>
+                    </div>
+                  </div>
+                  <span class="pill-tag">agy usage --json</span>
+                </div>
+                <p>
+                  Reads your separate Google model allowances passively using the Antigravity CLI without sending any prompts:
+                </p>
+                <div class="doc-code-wrap">
+                  <pre class="doc-code"><code>agy usage --json</code></pre>
+                  <button type="button" class="copy-mini" data-copy="agy usage --json">Copy</button>
+                </div>
+                <ul class="pdoc-list">
+                  <li><strong>Binary discovery:</strong> Checks <code>~/.local/bin/agy</code>, <code>/opt/homebrew/bin/agy</code>, and <code>/usr/local/bin/agy</code>.</li>
+                  <li><strong>Tracked:</strong> Separate <strong>Gemini Models</strong> and <strong>Claude &amp; GPT Partner</strong> buckets across both 5-hour session and weekly windows.</li>
+                  <li><strong>Multi-account isolation:</strong> Secondary profiles isolate auth via <code>ANTIGRAVITY_GEMINI_DIR</code> and file-scoped token storage.</li>
+                </ul>
+              </div>
+
+              <!-- Grok -->
+              <div id="connect-grok" class="pdoc-card" style="--accent: var(--grok);">
+                <div class="pdoc-head">
+                  <div class="pdoc-id">
+                    <span class="pdoc-icon"><img src="/icons/grok-icon.svg" alt="" width="20" height="20" /></span>
+                    <div>
+                      <h3>Grok</h3>
+                      <span class="pdoc-vendor">xAI · Isolated Usage Dashboard Window</span>
+                    </div>
+                  </div>
+                  <span class="pill-tag">grok.com/dashboard/usage</span>
+                </div>
+                <p>
+                  Click <strong>Connect Grok</strong> in Settings, sign in inside the isolated window, and open the English Usage dashboard. PulsarBar reads only reported quotas and credit totals—never conversations or prompts.
+                </p>
+                <ul class="pdoc-list">
+                  <li><strong>Tracked:</strong> <code>Weekly SuperGrok Limit</code> (<code>Grok · Weekly</code>), <code>Grok Build Models</code>, <code>Other Models</code>, <code>Think</code>, <code>Heavy</code>, <code>DeepSearch</code> limits, <code>Extra Usage Credits</code> / prepaid balances, detected plan label, and automatic billing renewal date via <code>grok.com/dashboard/billing</code>.</li>
+                  <li><strong>Isolation:</strong> Dedicated per-account persistent WebView store locked strictly to <code>https://grok.com/dashboard/usage</code> (and a hidden same-session billing check locked to <code>/dashboard/billing</code>).</li>
+                </ul>
+              </div>
+
+              <!-- AMP Code -->
+              <div id="connect-amp" class="pdoc-card" style="--accent: var(--amp);">
+                <div class="pdoc-head">
+                  <div class="pdoc-id">
+                    <span class="pdoc-icon"><img src="/icons/amp-icon.png" alt="" width="20" height="20" /></span>
+                    <div>
+                      <h3>AMP Code</h3>
+                      <span class="pdoc-vendor">Sourcegraph · Read-Only CLI &amp; Keyring</span>
+                    </div>
+                  </div>
+                  <span class="pill-tag">amp usage --no-color</span>
+                </div>
+                <p>
+                  Runs only the AMP CLI's read-only usage and weekly detail commands using your existing sign-in or an account-scoped token stored in your OS Keychain:
+                </p>
+                <div class="doc-code-wrap">
+                  <pre class="doc-code"><code>amp login
+amp usage --no-color</code></pre>
+                  <button type="button" class="copy-mini" data-copy="amp login">Copy</button>
+                </div>
+                <ul class="pdoc-list">
+                  <li><strong>Binary discovery:</strong> Checks <code>~/.local/bin/amp</code>, <code>~/.amp/bin/amp</code>, <code>/opt/homebrew/bin/amp</code>, and <code>/usr/local/bin/amp</code>.</li>
+                  <li><strong>Tracked:</strong> Individual &amp; workspace USD balances, Agent allowance, included Orb compute hours, plus 8–26 week historical cost, tokens, and Orb hours via <code>amp usage --details</code>.</li>
+                  <li><strong>Credential safety:</strong> Secondary AMP tokens are stored exclusively in macOS Keychain / Windows Credential Manager / Linux <code>libsecret</code>—never written to JSON or history files.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="two-col-info">
+              <div class="info-tile">
+                <h3>Local Coding Agents Telemetry</h3>
+                <p>
+                  Automatically scans local <strong>Claude Code</strong> (<code>~/.claude/projects/**/*.jsonl</code>),{' '}
+                  <strong>Codex CLI</strong> (<code>~/.codex/sessions/**/*.jsonl</code>),{' '}
+                  <strong>Gemini CLI</strong> (<code>~/.gemini/tmp/*/chats/session-*.json[l]</code>), and{' '}
+                  <strong>OpenCode</strong> (legacy JSON + v2 read-only SQLite <code>~/.local/share/opencode/opencode.db</code>)
+                  across macOS, Desktop, CLI, and Raycast to display <strong>24h &amp; 7d sessions</strong>, total tokens,
+                  cache hit rate, top repos/models, and estimated API equivalent—zero network calls and zero prompt storage.
+                </p>
+              </div>
+              <div class="info-tile">
+                <h3>OpenRouter Credits &amp; GitHub Copilot</h3>
+                <p>
+                  Opt in under <code>Settings → Providers</code> to track remaining OpenRouter API credit caps and
+                  weekly/monthly spend (key stored strictly in your OS Keychain / Credential Manager / <code>libsecret</code>),
+                  or run <code>pulsarbar --copilot</code> (or MCP <code>pulsarbar_copilot_quota</code>) to inspect GitHub Copilot
+                  premium-request &amp; chat quotas using your existing local <code>gh</code> CLI login with zero stored tokens.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. MULTI-ACCOUNT & RENEWALS -->
+          <article id="accounts-renewals" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">03</span>
+              <div>
+                <span class="mono-eyebrow">ACCOUNTS &amp; BILLING CYCLES</span>
+                <h2>Multi-Account Isolation &amp; Subscription Renewals</h2>
+              </div>
+            </div>
+
+            <div class="two-col-info">
+              <div class="info-tile">
+                <h3>Adding Secondary Accounts</h3>
+                <p>
+                  Click the <strong><code>+</code></strong> quick-add button in the dashboard footer (or open{' '}
+                  <code>Settings → Providers</code>), choose any of the 5 providers from the sidebar, and click{' '}
+                  <strong>Add account</strong>. Enter the account email (plus an AMP token for secondary AMP workspaces)
+                  and continue to sign in.
+                </p>
+                <p>
+                  Reorder providers via drag-and-drop, right-click context menus, or up/down buttons in Settings.
+                  Custom plan names override auto-detected tiers, with a one-click <strong>Use detected plan instead</strong>{' '}
+                  reset button.
+                </p>
+              </div>
+
+              <div class="info-tile">
+                <h3>Monthly Subscription Renewals</h3>
+                <p>
+                  Every provider card shows a top <strong>Subscription renewal</strong> row right above its reset windows
+                  so billing cycles stay visible alongside rolling quotas.
+                </p>
+                <p>
+                  For <strong>Claude</strong> and <strong>Grok</strong>, PulsarBar reads your service-reported renewal
+                  date automatically in a hidden background billing view (without navigating your usage session). For any
+                  account, you can enable <strong>Manual monthly renewal fallback</strong> and pick a billing day (Day 1–31)—service-reported
+                  dates take priority, and shorter months clamp end-of-month dates cleanly.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. PACE MATH & INSIGHTS -->
+          <article id="pace-insights" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">04</span>
+              <div>
+                <span class="mono-eyebrow">BURN-RATE VELOCITY</span>
+                <h2>Pace Ticks &amp; Insights Engine</h2>
+              </div>
+            </div>
+
+            <p>
+              Every active quota bar draws a vertical <strong>on-pace tick mark</strong> representing how much of the
+              reset window has elapsed. PulsarBar compares actual consumption against elapsed time to surface only
+              actionable variance:
+            </p>
+
+            <div class="formula-banner tabular">
+              <div><code>Elapsed % = (Now − WindowStart) / WindowDuration × 100</code></div>
+              <div><code>Pace Delta (Δ) = Used % − Elapsed %</code></div>
+              <div><code>Projected Run-Out = Now + ((100 − Used %) / Used %) × ElapsedTime</code></div>
+            </div>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table tabular">
+                <thead>
+                  <tr>
+                    <th>Condition</th>
+                    <th>Default Threshold</th>
+                    <th>Visual Signal</th>
+                    <th>Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="text-warn">Moving too fast</strong></td>
+                    <td><code>Δ ≥ +10 pts</code></td>
+                    <td>Amber caption + Amber menu bar dot</td>
+                    <td>Computes projected run-out time &amp; early deficit before reset.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-ok">Nominal orbit</strong></td>
+                    <td><code>-14 to +9 pts</code></td>
+                    <td>Quiet secondary label · No dot</td>
+                    <td>Usage matches elapsed time; stays silent to eliminate alert fatigue.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-info">Going unused</strong></td>
+                    <td><code>Δ ≤ -15 pts</code> (after <code>20%</code> elapsed)</td>
+                    <td>Cryo-blue caption + Blue menu bar dot</td>
+                    <td>Highlights surplus paid capacity before your reset window expires.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-info">Expiring manual reset</strong></td>
+                    <td><code>≤ 7 days left</code></td>
+                    <td>Listed under Going unused</td>
+                    <td>Surfaces unused full-reset vouchers before they lapse.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="doc-muted-note">
+              All three numeric thresholds (<code>aheadPoints</code>, <code>behindPoints</code>, and{' '}
+              <code>minimumElapsedPercent</code>) plus Insights placement (<strong>Above providers</strong>,{' '}
+              <strong>Below providers</strong>, or hidden) can be customized in <code>Settings → Insights</code> or by
+              right-clicking the Insights bar.
+            </p>
+
+            <div class="two-col-info">
+              <div class="info-tile">
+                <h3>Opt-In Local OS Alerts</h3>
+                <p>
+                  Off by default—enable local notifications on macOS, Windows, and Linux to alert once per reset cycle
+                  when usage crosses your chosen warning threshold (<code>50%–95%</code>), hits <strong>100%</strong>,
+                  the moment a <strong>depleted limit resets</strong>, or when manual resets / credits expire within 48 hours.
+                </p>
+              </div>
+              <div class="info-tile">
+                <h3>Plan Right-Sizing &amp; Burn Rhythm</h3>
+                <p>
+                  In History, PulsarBar analyzes observed weeks to label each subscription{' '}
+                  <strong>Frequently bottlenecked</strong>, <strong>Likely over-provisioned</strong>, or{' '}
+                  <strong>Well-sized</strong>—and charts your day-of-week &amp; time-of-day <strong>Burn Rhythm</strong>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. 8 NATIVE THEMES -->
+          <article id="themes-layout" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">05</span>
+              <div>
+                <span class="mono-eyebrow">VISUAL SURFACES</span>
+                <h2>8 Native Themes &amp; Display Controls</h2>
+              </div>
+            </div>
+
+            <p>
+              Open <code>Settings → Appearance</code> (or the footer theme picker) to switch live between all{' '}
+              <strong>8 built-in themes</strong> using the miniature visual Theme Chooser:
+            </p>
+
+            <div class="themes-doc-grid">
+              {
+                themes.map((t) => (
+                  <div class="theme-doc-card">
+                    <div class="tdc-top">
+                      <span class="tdc-swatch" style={`background:${t.surface}; border-color:${t.accent};`}>
+                        <span class="tdc-dot" style={`background:${t.accent};`} />
+                      </span>
+                      <div>
+                        <div class="tdc-name">{t.name}</div>
+                        <div class="tdc-family">{t.family}</div>
+                      </div>
+                    </div>
+                    <p class="tdc-desc">{t.desc}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="two-col-info" style="margin-top: 1.25rem;">
+              <div class="info-tile">
+                <h3>Layout Modes &amp; Window Appearance</h3>
+                <p>
+                  Switch between <strong>One page</strong> and <strong>Tabs</strong> right beside the two-tone{' '}
+                  <code>PULSARBAR</code> popover header. Toggle <strong>Show provider details</strong> off for compact
+                  header-only rows. Dark-only themes (<code>Pulsar</code>, <code>Omarchy</code>) automatically lock the
+                  popover window to dark aqua while adaptive themes (<code>Glass</code>, <code>Spectrum</code>,{' '}
+                  <code>Flat</code>) follow your system appearance.
+                </p>
+              </div>
+              <div class="info-tile">
+                <h3>Click-to-Toggle Dates &amp; % Swap</h3>
+                <p>
+                  Click <strong>any</strong> renewal, reset, or credit expiry date directly on a card to flip that single
+                  row between countdown (<code>14 days left</code>) and exact date/time without changing your global{' '}
+                  <strong>Use relative dates</strong> default. Use the footer swap icon to toggle every meter and pace
+                  tick between <strong>% Used</strong> and <strong>% Remaining</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="two-col-info">
+              <div class="info-tile">
+                <h3>Menu Bar Readout, Widgets &amp; Floating HUD</h3>
+                <p>
+                  On macOS, display <strong>Icon only</strong>, <strong>Dual bars (5h + 7d)</strong>, <strong>Highest pressure %</strong>, or a{' '}
+                  <strong>Pinned provider %</strong> right in the menu bar; pin native <strong>Small, Medium &amp; Large Desktop Widgets</strong>{' '}
+                  with live countdown timers, Most Headroom summary, and 24h Local Agent (Claude Code, Codex CLI, Gemini CLI &amp; OpenCode) stats;
+                  use native <strong>Apple Shortcuts</strong> App Intents or <code>pulsarbar://</code> URLs (<code>open</code>, <code>hud</code>, <code>history</code>, <code>refresh</code>);
+                  or toggle the translucent <strong>Floating HUD</strong> with <kbd>⌥⌘W</kbd> (and global dashboard with <kbd>⌥⌘P</kbd>).
+                </p>
+              </div>
+              <div class="info-tile">
+                <h3>Always-On-Top Pin, Budgets &amp; Display Currency</h3>
+                <p>
+                  On Windows and Linux, pin the tray dashboard <strong>Always on top</strong> while working. Both macOS
+                  (native <code>SMAppService</code>) and Desktop support opt-in <strong>Launch at Login</strong>, optional{' '}
+                  <strong>Monthly AI Budget Caps</strong> &amp; <strong>Display Currency</strong> (<code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code>, <code>JPY</code>),
+                  and manual <code>SHA256SUMS</code>-verified update checks in Settings.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06. TERMINAL TUI & CLI -->
+          <article id="terminal-cli" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">06</span>
+              <div>
+                <span class="mono-eyebrow">RUST + RATATUI TERMINAL DASHBOARD</span>
+                <h2>Terminal TUI &amp; CLI (<code>pulsarbar</code>)</h2>
+              </div>
+            </div>
+
+            <p>
+              <code>pulsarbar</code> is a 3–6 MB standalone Rust + Ratatui cosmic terminal dashboard and scriptable
+              CLI for macOS Universal, static Linux <code>musl</code>, and Windows. On wide terminals (<code>≥ 58×19</code>,
+              centered up to 124 columns) it renders a full-bleed cosmic observatory with an animated Braille Pulsar
+              emblem, twinkling starfield sky, framed provider cards, gradient pace bars with quartile ticks, inline
+              8-week <code>TREND</code> sparklines, and color-coded Insights pills. Narrow panes automatically scale
+              down to a clean compact layout down to <code>44×10</code>.
+            </p>
+
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code># Try the cosmic TUI offline with sample data
+pulsarbar --demo
+
+# Read your local PulsarBar desktop history (zero network calls)
+pulsarbar
+
+# Query signed-in Codex, Antigravity (agy) &amp; AMP CLIs directly
+pulsarbar --live
+
+# 12-week plain text, headroom pick, Weekly Markdown Digest, agent breakdown &amp; calendar export
+pulsarbar --history --weeks 12 --once
+pulsarbar --best                         # provider with most remaining headroom
+pulsarbar --digest                       # share-safe Weekly Markdown Digest
+pulsarbar --agents daily --days 7        # also: projects, models (--days 1..30, --json)
+pulsarbar --resets                       # chronological reset &amp; voucher timeline
+pulsarbar --ics &gt; ai-resets.ics          # RFC 5545 calendar export
+
+# Claude Code statusLine, Prometheus metrics, Copilot quota, threshold watch &amp; provider status
+pulsarbar --format claude-statusline     # drop-in config: packaging/claude-code/statusline.json
+pulsarbar --format prometheus            # Prometheus / OpenMetrics gauges for Grafana
+pulsarbar --format waybar                # also: sketchybar, tmux, starship, prompt
+pulsarbar --check --warn-at 80 --crit-at 95
+pulsarbar --copilot                      # GitHub Copilot quota via local signed-in gh CLI (--json)
+pulsarbar --watch --interval 60 --warn-at 80 --crit-at 95 --on-warn /usr/local/bin/notify
+pulsarbar --status                       # on-demand HTTPS provider incident check (--json)
+
+# Read-only 8-tool local MCP server over stdio for AI coding agents
+pulsarbar --mcp</code></pre>
+              <button type="button" class="copy-mini" data-copy="pulsarbar --demo">Copy</button>
+            </div>
+
+            <div class="doc-callout">
+              <div class="doc-callout-title">Data-source &amp; safety model</div>
+              <p>
+                By default, <code>pulsarbar</code> reads the desktop app's local <code>usage-history.json</code> without
+                contacting providers (refreshing every 30s). Pass <code>--live</code> to query installed, signed-in{' '}
+                <code>codex</code>, <code>agy</code>, and <code>amp</code> tools directly every 5 minutes (Claude and
+                Grok read from the desktop app's saved readings). The CLI rejects symlinked history files and archives
+                over 128 MiB, strips ANSI/OSC escapes and Unicode direction overrides, and omits account IDs, emails,
+                and tokens from <code>--json</code>.
+              </p>
+            </div>
+
+            <h3 class="doc-subhead">CLI Flags</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table doc-table-flags">
+                <thead>
+                  <tr>
+                    <th>Flag</th>
+                    <th>Behavior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>--demo</code></td>
+                    <td>Launch with illustrative offline readings across all 5 engines (including 8-week history &amp; AMP costs).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--live</code></td>
+                    <td>Query local signed-in <code>codex</code>, <code>agy</code>, and <code>amp</code> CLIs live for their primary accounts (conflicts with <code>--file</code> and <code>--demo</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--once</code></td>
+                    <td>Print a single plain-text report and exit (activates automatically when piped, non-TTY, or in <code>TERM=dumb</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--json</code></td>
+                    <td>Emit structured JSON with usage readings, weekly history, and a <code>demo</code> flag—omitting account IDs for safe scripting.</td>
+                  </tr>
+                  <tr>
+                    <td><code>-p, --provider &lt;NAME&gt;</code></td>
+                    <td>Filter output to one engine (<code>claude</code>, <code>codex</code>, <code>gemini</code>, <code>amp</code>, or <code>grok</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--left</code><br /><code>--absolute</code></td>
+                    <td>Start showing <code>% Remaining</code> instead of <code>% Used</code>, or exact local reset dates &amp; times.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--history</code><br /><code>--weeks &lt;1..26&gt;</code><br /><code>--file &lt;PATH&gt;</code></td>
+                    <td>Open directly on the History heatmap &amp; sparkline view across 1–26 weeks, or point at a custom <code>usage-history.json</code> path. Respects <code>NO_COLOR</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--format &lt;MODE&gt;</code></td>
+                    <td>Single-shot status-bar, metrics, or prompt output: <code>plain</code>, <code>json</code>, <code>claude-statusline</code>, <code>prometheus</code>, <code>waybar</code>, <code>sketchybar</code>, <code>tmux</code>, <code>starship</code>, or <code>prompt</code>. Status-bar &amp; Prometheus presets use a fast compact <code>latest-snapshot.json</code> path; drop-in configs live in <code>packaging/</code> (including <code>packaging/claude-code/statusline.json</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--agents &lt;VIEW&gt;</code><br /><code>--days &lt;1..30&gt;</code></td>
+                    <td>Local coding-agent breakdown across Claude Code, Codex CLI, Gemini CLI &amp; OpenCode by <code>daily</code>, <code>projects</code>, or <code>models</code> over 1–30 days (sessions, tokens, cache hit %, and est. API equivalent; pair with <code>--json</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--status</code></td>
+                    <td>On-demand HTTPS check of official provider incident status pages (Anthropic, OpenAI, Google Cloud/Gemini, xAI, Sourcegraph; pair with <code>--json</code>). Never runs in the background.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--copilot</code></td>
+                    <td>Read-only check of GitHub Copilot premium-request, chat, and completion quotas via your already-signed-in local <code>gh</code> CLI (<code>gh api /copilot_internal/user</code>, zero tokens stored; pair with <code>--json</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>--watch</code><br /><code>--interval &lt;5..3600&gt;</code><br /><code>--on-warn / --on-crit / --on-reset</code><br /><code>--webhook &lt;HTTPS_URL&gt;</code></td>
+                    <td>Continuously poll local quota snapshots (default <code>60s</code>, or single-shot with <code>--once</code>) and emit reset-cycle-deduped events (plain text or NDJSON with <code>--json</code>). Local hooks execute directly (never via <code>/bin/sh</code>) after validating absolute path, non-symlink, ownership, and non-group/world-writable permissions, with a clean environment (<code>PULSARBAR_EVENT</code>, <code>PULSARBAR_PROVIDER</code>, <code>PULSARBAR_WINDOW</code>, <code>PULSARBAR_USED</code>, <code>PULSARBAR_REMAINING</code>, <code>PULSARBAR_RESETS_AT</code>). Opt-in <code>--webhook</code> enforces HTTPS with redirects disabled and sends zero emails or tokens.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--resets</code><br /><code>--ics</code></td>
+                    <td><code>--resets</code> prints upcoming quota resets, renewals, and expiring vouchers in chronological order (pair with <code>--json</code> or <code>--absolute</code>). <code>--ics</code> emits an RFC 5545 calendar with sanitized ASCII UIDs.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--check</code><br /><code>--warn-at &lt;N&gt;</code><br /><code>--crit-at &lt;N&gt;</code></td>
+                    <td>Evaluate current peak quota against warning (default <code>80%</code>) and critical (default <code>95%</code>) thresholds and exit with POSIX codes: <code>0</code> OK, <code>1</code> warn, <code>2</code> critical, <code>3</code> no data.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--best</code><br /><code>--digest</code></td>
+                    <td><code>--best</code> prints the provider ID with the most remaining headroom (pair with <code>--json</code> for full candidate ranking). <code>--digest</code> emits a share-safe Weekly Markdown Digest omitting private repository names, emails, and account IDs.</td>
+                  </tr>
+                  <tr>
+                    <td><code>--mcp</code></td>
+                    <td>Run a strictly read-only JSON-RPC 2.0 <strong>MCP server</strong> over stdio exposing 8 tools: <code>pulsarbar_usage_summary</code>, <code>pulsarbar_best_provider</code>, <code>pulsarbar_history_overview</code>, <code>pulsarbar_claude_code_stats</code>, <code>pulsarbar_local_agent_stats</code>, <code>pulsarbar_agents_daily</code>, <code>pulsarbar_upcoming_resets</code>, and <code>pulsarbar_copilot_quota</code>—never exposing emails or tokens (repository/project names are opt-in via <code>includeRepos</code>/<code>includeProjects</code>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="doc-subhead">Interactive TUI Keybindings</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table doc-table-keys">
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> / <kbd>←</kbd> <kbd>→</kbd> / <kbd>1</kbd>–<kbd>5</kbd></td>
+                    <td>Switch between <strong>Usage</strong>, <strong>History</strong>, <strong>Insights</strong>, <strong>Agents</strong>, and <strong>Resets</strong> pages.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>j</kbd> <kbd>k</kbd></td>
+                    <td>Select an account card; <kbd>PgUp</kbd> / <kbd>PgDn</kbd> / <kbd>Home</kbd> / <kbd>End</kbd> scroll longer provider lists.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>w</kbd></td>
+                    <td>Cycle the History peak intensity heatmap &amp; sparklines between <strong>8W</strong>, <strong>12W</strong>, and <strong>26W</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>u</kbd> / <kbd>d</kbd></td>
+                    <td>Toggle <strong>% Used ↔ % Left</strong> or <strong>Relative ↔ Local</strong> reset dates (switches to Usage).</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>r</kbd></td>
+                    <td>Refresh the current data source immediately.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>a</kbd></td>
+                    <td>Pause or resume cosmic starfield &amp; Braille Pulsar motion (displays a <code>PAUSED</code> pill in the banner).</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>?</kbd> / <kbd>Esc</kbd></td>
+                    <td>Open or close the framed <strong>Keyboard Shortcuts &amp; Telemetry Guide</strong> page (<kbd>Esc</kbd> returns to Usage, or quits from Usage).</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>q</kbd> / <kbd>Ctrl+C</kbd></td>
+                    <td>Quit cleanly, cancel any in-flight refresh, and restore the terminal.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="doc-subhead">Raycast Root Search Widgets (macOS &amp; Windows)</h3>
+            <p>
+              PULSARBAR includes a native <strong>Raycast v2.16+</strong> extension in <code>apps/raycast</code> with 4
+              glanceable Root Search widgets (<strong>AI Usage Limits</strong> rings/dials,{' '}
+              <strong>Quota Burn Trends</strong> charts with honest offline gaps, <strong>Local Coding Agents</strong>{' '}
+              stats for Claude Code, Codex CLI, Gemini CLI &amp; OpenCode, and <strong>Resets &amp; Most Headroom</strong>) plus an{' '}
+              <strong>AI Usage Dashboard</strong> and <strong>Copy Weekly Digest</strong> command—all reading local
+              PULSARBAR data with zero network calls.
+            </p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code># Build &amp; install into Raycast (~/.config/raycast/extensions/pulsarbar)
+npm install --prefix apps/raycast
+make build-raycast
+
+# Or run live dev mode once to auto-register, then open "Manage Widgets" in Raycast
+npm run dev --prefix apps/raycast</code></pre>
+              <button type="button" class="copy-mini" data-copy="make build-raycast">Copy</button>
+            </div>
+          </article>
+
+          <!-- 07. 26-WEEK HISTORY & PRIVACY -->
+          <article id="history-privacy" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">07</span>
+              <div>
+                <span class="mono-eyebrow">LOCAL ARCHIVE &amp; SECURITY</span>
+                <h2>26-Week Local History &amp; Zero-Telemetry Privacy</h2>
+              </div>
+            </div>
+
+            <p>
+              Click the clock icon in the dashboard footer to inspect Monday–Sunday week-over-week trends across every
+              tracked account.
+            </p>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Guarantee</th>
+                    <th>Implementation Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Retention &amp; Sampling</strong></td>
+                    <td>Snapshots stay strictly on disk for <strong>26 weeks</strong>, sampled at most once per 15 minutes while PulsarBar is running—quota drops and window resets are always preserved immediately.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Honest Coverage</strong></td>
+                    <td>Time offline is never guessed or fabricated. Weeks with no recorded samples stay transparently empty rather than plotting fake zeros.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>All-Providers Heatmap &amp; Burn Curves</strong></td>
+                    <td>Inspect 8W / 12W / 26W peak intensity across all 5 engines at once, roll up optional monthly subscription costs with AMP spend, and click any recorded week to view its 15-minute burn &amp; reset curve.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Local Export, Merge &amp; Zero-Cloud Sync</strong></td>
+                    <td>Export formula-safe <strong>CSV</strong>, sanitized <strong>JSON</strong>, or RFC 5545 <strong>.ics</strong> directly from History, <strong>Import / Merge JSON</strong> across macOS and Desktop archives, or enable optional <strong>Zero-Cloud Folder Sync</strong> (iCloud, Dropbox, Syncthing) with atomic <code>O_NOFOLLOW</code> / reparse-point guards.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plan Right-Sizing &amp; Burn Rhythm</strong></td>
+                    <td>Spots bottlenecked or over-provisioned subscriptions from observed weekly peaks and charts when you actually burn quota by day of week and time of day.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AMP Historical Cost</strong></td>
+                    <td>Imports up to 8, 12, or 26 weeks of recorded USD cost, tokens, and included Orb hours (updating current-week totals at most hourly).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Credential Isolation &amp; Memory Scrubbing</strong></td>
+                    <td>AMP and OpenRouter keys live in macOS Keychain / Windows Credential Manager / Linux <code>libsecret</code> (Rust <code>keyring</code>) and are zeroized in memory immediately after use. Browser logins use isolated per-account WebView stores.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Zero Telemetry &amp; CSP</strong></td>
+                    <td>Zero analytics SDKs, zero backend servers, zero license phone-homes. The Tauri UI limits connections to the local app bridge.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 08. BUILD FROM SOURCE -->
+          <article id="build-source" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">08</span>
+              <div>
+                <span class="mono-eyebrow">OPEN SOURCE COMPILATION</span>
+                <h2>Building from Source &amp; Packaging</h2>
+              </div>
+            </div>
+
+            <p>
+              The repository is organized as a clean monorepo (<code>apps/macos/</code>, <code>apps/desktop/</code>,{' '}
+              <code>apps/cli/</code>, <code>apps/raycast/</code>, <code>apps/vscode/</code>, <code>website/</code>) wired together by a root{' '}
+              <code>Makefile</code>. All downloadable builds and unified <code>SHA256SUMS</code> always output to root <code>dists/</code> with zero external build services (<code>make build-all</code>).
+            </p>
+
+            <h3 class="doc-subhead">macOS · Native Swift 6 App (<code>apps/macos/</code> → <code>dists/PULSARBAR-0.6.0-macos-arm64.dmg</code>)</h3>
+            <p class="doc-muted-note">Start in a trusted copy of the repository on macOS 14+ with Xcode Command Line Tools (Swift 6.0).</p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code>make test-macos
+make build-macos
+# Output: dists/PULSARBAR-0.6.0-macos-arm64.dmg (and local dist/PULSARBAR.app)</code></pre>
+              <button type="button" class="copy-mini" data-copy="make test-macos && make build-macos">Copy</button>
+            </div>
+
+            <h3 class="doc-subhead">Windows, Ubuntu &amp; Omarchy · Rust + Tauri v2 (<code>apps/desktop/</code> → <code>dists/</code>)</h3>
+            <p class="doc-muted-note">Requires Node 20+, Rust 1.92+, and Tauri v2 prerequisites (Docker optional for Linux cross-builds from macOS). Run <code>make icons</code> to regenerate all macOS + Desktop icon bundles.</p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code>make test-desktop
+
+# Build Windows NSIS installer (setup.exe) + portable zip
+make build-windows
+make build-portable
+
+# Build Ubuntu (.deb) + Omarchy (.pkg.tar.zst) + SHA256SUMS
+make build-linux
+
+# Optional: check &amp; build the Astro website or regenerate app icons
+make web-check &amp;&amp; make web-build
+make icons</code></pre>
+              <button type="button" class="copy-mini" data-copy="make test-desktop && make build-windows && make build-portable && make build-linux">Copy</button>
+            </div>
+
+            <h3 class="doc-subhead">Terminal TUI / CLI · Rust + Ratatui (<code>apps/cli/</code> → <code>dists/</code>)</h3>
+            <p class="doc-muted-note">Requires Rust 1.92+. Installs <code>pulsarbar</code> into Cargo's bin path, or cross-packages macOS Universal, static Linux <code>musl</code> (x64 &amp; arm64), Windows <code>.exe</code>, and <code>SHA256SUMS</code> on Apple Silicon.</p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code>make test-cli
+make install-cli
+
+# Or cross-package all standalone OS binaries into dists/
+make package-cli</code></pre>
+              <button type="button" class="copy-mini" data-copy="make test-cli && make install-cli">Copy</button>
+            </div>
+
+            <h3 class="doc-subhead">Raycast Root Search Widgets · TypeScript (<code>apps/raycast/</code> → <code>dists/</code>)</h3>
+            <p class="doc-muted-note">Requires Node 22+ and Raycast v2.16+ (macOS or Windows). Runs local unit tests and bundles all 4 Root Search widgets and dashboard commands.</p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code>npm install --prefix apps/raycast
+make test-raycast
+make build-raycast
+
+# Register locally in Raycast via live dev mode:
+npm run dev --prefix apps/raycast</code></pre>
+              <button type="button" class="copy-mini" data-copy="make test-raycast && make build-raycast">Copy</button>
+            </div>
+
+            <h3 class="doc-subhead">VS Code / Cursor / Antigravity Status Bar · Zero-Dependency JS (<code>apps/vscode/</code> → <code>dists/</code>)</h3>
+            <p class="doc-muted-note">Zero runtime npm dependencies and zero network calls. Reads local <code>latest-snapshot.json</code> / <code>widget-snapshot.json</code> with <code>O_NOFOLLOW</code> protection.</p>
+            <div class="doc-code-wrap">
+              <pre class="doc-code"><code>make test-vscode
+make build-vscode
+# Output: dists/PULSARBAR-0.6.0-vscode.vsix</code></pre>
+              <button type="button" class="copy-mini" data-copy="make test-vscode && make build-vscode">Copy</button>
+            </div>
+          </article>
+
+          <!-- 09. SHORTCUTS & TROUBLESHOOTING -->
+          <article id="troubleshooting" class="doc-section hud-panel" data-doc-section>
+            <div class="doc-sec-head">
+              <span class="doc-num tabular">09</span>
+              <div>
+                <span class="mono-eyebrow">OPERATIONS &amp; DIAGNOSTICS</span>
+                <h2>Keyboard Shortcuts &amp; Troubleshooting</h2>
+              </div>
+            </div>
+
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr>
+                    <th>Shortcut / Action</th>
+                    <th>Effect</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><kbd>⌥⌘P</kbd> / <kbd>⌥⌘W</kbd></td>
+                    <td>Global macOS hotkeys: toggle the Flight Deck dashboard (<kbd>⌥⌘P</kbd>) or Floating Desktop Widget HUD (<kbd>⌥⌘W</kbd>) from any app (zero Accessibility permissions needed).</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd></td>
+                    <td>Force an immediate refresh across all connected AI providers.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>u</kbd></td>
+                    <td>Quick-switch Desktop views (Usage, History, Settings) and toggle <code>% Used</code> / <code>% Left</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>⌘Q</kbd></td>
+                    <td>Cleanly stop background CLI processes and quit PulsarBar.</td>
+                  </tr>
+                  <tr>
+                    <td><kbd>Esc</kbd></td>
+                    <td>Dismiss the floating borderless dashboard window.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Click any reset / renewal date</strong></td>
+                    <td>Toggle that individual row in place between time remaining and exact date/time.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Footer <code>+</code> button</strong></td>
+                    <td>Jump straight into <code>Settings → Providers</code> with the Add Account form expanded.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Right-click Insights bar</strong></td>
+                    <td>Quick-toggle Insights visibility, swap Above/Below placement, or toggle the menu bar badge.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Right-click or drag provider card</strong></td>
+                    <td>Connect account, toggle provider details or relative dates, jump to Provider settings, or reorder up/down.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Claude or Grok says "Open the English Usage page"</summary>
+                <p>
+                  PulsarBar parses reported labels locally inside your browser session without scraping private APIs.
+                  Make sure your Claude or Grok interface language is set to English and that you are viewing{' '}
+                  <code>claude.ai/settings/usage</code> or <code>grok.com/dashboard/usage</code> before refreshing.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary><span>Codex, Antigravity (<code>agy</code>), or AMP CLI not detected</span></summary>
+                <p>
+                  GUI apps on macOS don't always inherit custom shell <code>PATH</code> exports from <code>.zshrc</code>.
+                  Symlink or install your CLIs into one of the standard locations PulsarBar checks:{' '}
+                  <code>~/.local/bin/</code>, <code>/opt/homebrew/bin/</code>, or <code>/usr/local/bin/</code>, then press{' '}
+                  <kbd>⌘R</kbd>.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Adding a second AMP account on Arch / Omarchy</summary>
+                <p>
+                  Additional AMP account tokens are saved securely via the Linux Secret Service API rather than plain JSON.
+                  Ensure <code>gnome-keyring</code> (or a compatible <code>org.freedesktop.secrets</code> daemon) is installed
+                  and unlocked in your desktop session.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>How do I change the automatic refresh cadence?</summary>
+                <p>
+                  Click the <code>Auto · 5m</code> button in the bottom-right footer of the dashboard to choose between{' '}
+                  <strong>1, 5, 10, 15, or 30 minutes</strong>. Manual refresh (<kbd>⌘R</kbd>) is always available anytime.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <div class="docs-empty-state hud-panel" id="docs-empty-state" hidden>
+            <p>No Flight Manual sections match your filter.</p>
+            <button type="button" class="btn btn-secondary btn-compact" id="docs-clear-filter">Clear filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .docs-hero {
+    padding-top: clamp(2.4rem, 5vw, 3.8rem);
+    padding-bottom: 2rem;
+  }
+
+  .docs-hero-inner {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  .docs-title {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .docs-lead {
+    margin: 1rem 0 0;
+    font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+    line-height: 1.66;
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+
+  .docs-lead strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .docs-search-card {
+    padding: 1.05rem 1.15rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .docs-search-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.12rem 0.44rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-secondary);
+  }
+
+  .docs-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  #docs-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 0.85rem 0 2.35rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(5, 6, 10, 0.78);
+    color: var(--text-primary);
+    font-size: 0.86rem;
+    transition: border-color 0.2s ease;
+  }
+
+  #docs-search-input::placeholder {
+    color: var(--text-dim);
+  }
+
+  #docs-search-input:focus {
+    border-color: var(--gemini);
+  }
+
+  #docs-search-input:focus-visible {
+    outline: 2px solid var(--gemini);
+    outline-offset: 2px;
+  }
+
+  .docs-search-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .mobile-toc-bar {
+    display: none;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    gap: 0.55rem;
+    flex-direction: column;
+  }
+
+  .mobile-toc-select {
+    width: 100%;
+    height: 38px;
+    padding: 0 0.75rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(5, 6, 10, 0.85);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+  }
+
+  /* Main 2-Column Layout */
+  .docs-shell {
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .docs-layout {
+    display: grid;
+    grid-template-columns: 262px minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .toc-panel {
+    padding: 1.15rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .toc-heading {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    padding-left: 0.55rem;
+  }
+
+  .toc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .toc-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.52rem 0.65rem;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .toc-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .toc-link.is-active {
+    color: #ffffff;
+    background: rgba(79, 142, 247, 0.14);
+    border-color: rgba(79, 142, 247, 0.34);
+  }
+
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    min-width: 18px;
+  }
+
+  .toc-link.is-active .toc-num {
+    color: var(--info);
+  }
+
+  .toc-foot {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .toc-btn {
+    width: 100%;
+  }
+
+  .toc-issue-link {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .toc-issue-link:hover {
+    color: var(--text-primary);
+  }
+
+  /* Article Cards */
+  .docs-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .doc-section {
+    padding: clamp(1.35rem, 3vw, 2.35rem);
+    border-radius: 20px;
+    scroll-margin-top: 6.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .doc-sec-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .doc-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--info);
+    background: rgba(79, 142, 247, 0.13);
+    border: 1px solid rgba(79, 142, 247, 0.28);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .doc-section h2 {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .doc-section h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .doc-subhead {
+    margin-top: 0.5rem !important;
+  }
+
+  .doc-section p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--text-secondary);
+  }
+
+  .doc-section strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .doc-section code,
+  .doc-section kbd {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e8eefc;
+  }
+
+  .inline-link {
+    color: var(--info);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .doc-muted-note {
+    font-size: 0.84rem !important;
+    color: var(--text-muted) !important;
+  }
+
+  /* OS Install Tabs */
+  .os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(5, 6, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .os-tab {
+    flex: 1 0 auto;
+    padding: 0.48rem 0.78rem;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.81rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .os-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .os-tab.is-active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .install-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doc-steps {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .callout-box {
+    padding: 1.05rem 1.15rem;
+    border-radius: 13px;
+    background: rgba(255, 179, 64, 0.07);
+    border: 1px solid rgba(255, 179, 64, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .callout-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warn);
+  }
+
+  .doc-callout {
+    padding: 1.05rem 1.15rem;
+    border-radius: 13px;
+    background: rgba(79, 142, 247, 0.08);
+    border: 1px solid rgba(79, 142, 247, 0.26);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doc-callout-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--info);
+  }
+
+  .doc-code-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: rgba(4, 5, 9, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .doc-code {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.68;
+    color: #e4eaf7;
+    flex: 1;
+  }
+
+  .doc-code code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* Provider Adapter Cards */
+  .provider-docs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pdoc-card {
+    padding: 1.25rem 1.35rem;
+    border-radius: 15px;
+    scroll-margin-top: 6.75rem;
+    background: rgba(6, 8, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .pdoc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .pdoc-id {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .pdoc-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 18%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .pdoc-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  .pdoc-icon.is-codex img {
+    filter: invert(1);
+    transform: scale(1.75);
+  }
+
+  .pdoc-vendor {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  .pdoc-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Two-Column Info Tiles */
+  .two-col-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .info-tile {
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    background: rgba(6, 8, 14, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Formula Banner */
+  .formula-banner {
+    padding: 1.1rem 1.25rem;
+    border-radius: 13px;
+    background: rgba(5, 7, 13, 0.88);
+    border: 1px solid rgba(79, 142, 247, 0.26);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    overflow-x: auto;
+  }
+
+  .formula-banner code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #dbeafe;
+  }
+
+  /* Tables */
+  .doc-table-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(5, 6, 10, 0.64);
+  }
+
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    padding: 0.78rem 0.95rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .doc-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .doc-table th {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .doc-table-flags td:first-child {
+    width: 225px;
+    white-space: nowrap;
+  }
+
+  .doc-table-flags td:first-child code,
+  .doc-table-keys td:first-child kbd {
+    white-space: nowrap;
+  }
+
+  .doc-table-flags td:first-child code + br + code {
+    display: inline-block;
+    margin-top: 0.3rem;
+  }
+
+  .doc-table-keys td:first-child {
+    width: 240px;
+  }
+
+  .text-warn {
+    color: var(--warn) !important;
+  }
+
+  .text-ok {
+    color: var(--ok) !important;
+  }
+
+  .text-info {
+    color: var(--info) !important;
+  }
+
+  /* 8 Themes Grid */
+  .themes-doc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .theme-doc-card {
+    padding: 1rem 1.1rem;
+    border-radius: 13px;
+    background: rgba(6, 8, 14, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .tdc-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tdc-swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1.5px solid;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tdc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+  }
+
+  .tdc-name {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .tdc-family {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .tdc-desc {
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* FAQ / Troubleshooting */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .faq-item {
+    border-radius: 13px;
+    background: rgba(6, 8, 14, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--info);
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .docs-empty-state {
+    padding: 2.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .docs-hero-inner {
+      grid-template-columns: 1fr;
+    }
+    .docs-layout {
+      grid-template-columns: 1fr;
+    }
+    .docs-sidebar {
+      display: none;
+    }
+    .mobile-toc-bar {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .two-col-info,
+    .themes-doc-grid {
+      grid-template-columns: 1fr;
+    }
+    .doc-code-wrap {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  // 1. OS Install Tabs
+  const osTabs = document.querySelectorAll<HTMLButtonElement>('[data-install-tab]');
+  const osPanes = document.querySelectorAll<HTMLElement>('[data-install-pane]');
+
+  const selectInstallTab = (id: string) => {
+    osTabs.forEach((t) => {
+      const active = t.dataset.installTab === id;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    osPanes.forEach((p) => {
+      p.hidden = p.dataset.installPane !== id;
+    });
+  };
+
+  osTabs.forEach((tab) => {
+    tab.addEventListener('click', () => selectInstallTab(tab.dataset.installTab || 'macos'));
+  });
+
+  // Auto-select visitor OS tab cleanly
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('windows')) selectInstallTab('windows');
+  else if (!ua.includes('android') && (ua.includes('ubuntu') || ua.includes('debian'))) selectInstallTab('ubuntu');
+  else if (!ua.includes('android') && ua.includes('linux')) selectInstallTab('omarchy');
+
+  // 2. Copy code buttons
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.dataset.copyOrig = btn.textContent || 'Copy';
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const existing = copyTimers.get(btn);
+        if (existing) window.clearTimeout(existing);
+        btn.textContent = 'Copied ✓';
+        const timer = window.setTimeout(() => {
+          btn.textContent = btn.dataset.copyOrig || 'Copy';
+          copyTimers.delete(btn);
+        }, 1500);
+        copyTimers.set(btn, timer);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+  });
+
+  // 3. Mobile Jump-To selector
+  const mobileSelect = document.getElementById('mobile-toc-select') as HTMLSelectElement | null;
+  mobileSelect?.addEventListener('change', () => {
+    const target = document.getElementById(mobileSelect.value);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // 4. Scroll-Spy active TOC highlight
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-doc-section]'));
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const activeId = visible[0].target.id;
+          tocLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.tocLink === activeId));
+          if (mobileSelect) mobileSelect.value = activeId;
+        }
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: [0, 0.25, 0.6] },
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  // 5. Instant Docs Search Filter + `/` shortcut
+  const searchInput = document.getElementById('docs-search-input') as HTMLInputElement | null;
+  const searchStatus = document.getElementById('docs-search-status');
+  const emptyState = document.getElementById('docs-empty-state');
+  const clearBtn = document.getElementById('docs-clear-filter');
+
+  const applyFilter = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let shown = 0;
+    let firstVisibleId = '';
+    sections.forEach((sec) => {
+      const match = !query || (sec.textContent || '').toLowerCase().includes(query);
+      sec.hidden = !match;
+      if (match) {
+        shown++;
+        if (!firstVisibleId) firstVisibleId = sec.id;
+      }
+    });
+    const currentActive = tocLinks.find((link) => link.classList.contains('is-active'));
+    const activeTargetHidden = currentActive
+      ? document.getElementById(currentActive.dataset.tocLink || '')?.hidden
+      : true;
+    tocLinks.forEach((link) => {
+      const target = document.getElementById(link.dataset.tocLink || '');
+      const hidden = Boolean(target?.hidden);
+      link.style.opacity = hidden ? '0.32' : '1';
+      if (hidden) {
+        link.classList.remove('is-active');
+      } else if (activeTargetHidden && link.dataset.tocLink === firstVisibleId) {
+        link.classList.add('is-active');
+      }
+    });
+    if (searchStatus) {
+      searchStatus.textContent = query
+        ? `Showing ${shown} of ${sections.length} matching sections`
+        : `Showing all ${sections.length} sections`;
+    }
+    if (emptyState) emptyState.hidden = shown > 0;
+  };
+
+  searchInput?.addEventListener('input', applyFilter);
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchInput.value) {
+      searchInput.value = '';
+      applyFilter();
+    }
+  });
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    applyFilter();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (
+      e.key === '/' &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)
+    ) {
+      e.preventDefault();
+      searchInput?.focus();
+    }
+  });
+</script>

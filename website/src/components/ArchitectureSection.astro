@@ -1,0 +1,330 @@
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="architecture" class="section-shell" aria-labelledby="arch-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="mono-eyebrow">
+        <span class="signal-dot" aria-hidden="true"></span>
+        05 / PRIVATE &amp; LOCAL
+      </span>
+      <h2 id="arch-title" class="section-title">
+        Zero telemetry.<br />26 weeks of honest history.
+      </h2>
+      <p class="section-lead">
+        PulsarBar talks straight from your machine to your AI providers—no cloud backend, no analytics, and
+        local JSON history you control.
+      </p>
+    </div>
+
+    <div class="privacy-split">
+      <!-- Left: 3 Crisp Trust Promises -->
+      <div class="trust-list reveal">
+        <div class="trust-item">
+          <span class="trust-num tabular">01</span>
+          <div>
+            <h3>Direct to providers</h3>
+            <p>
+              Quota checks go directly from your desktop to your providers over TLS. Zero PulsarBar servers,
+              zero proxies, zero tracking SDKs.
+            </p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-num tabular">02</span>
+          <div>
+            <h3>OS-native credential isolation</h3>
+            <p>
+              AMP and OpenRouter keys stay in your OS Keychain or Credential Manager and are scrubbed from memory after
+              use; Claude and Grok stay in isolated local sessions; Claude Code and Codex CLI stats stream strictly from
+              local JSONL logs with zero network calls.
+            </p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-num tabular">03</span>
+          <div>
+            <h3>Honest 26-week history &amp; zero-cloud sync</h3>
+            <p>
+              15-minute local snapshots power <strong>Plan Right-Sizing</strong>, <strong>Burn Rhythm</strong>,
+              clickable burn curves, sanitized <strong>CSV / JSON export</strong>, cross-platform{' '}
+              <strong>Import / Merge</strong>, and optional folder sync via iCloud or Syncthing. Offline weeks stay
+              blank—never faked as zero.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 12-Week Intensity Heatmap -->
+      <div class="archive-card hud-panel spotlight-card reveal reveal-delay-1">
+        <div class="archive-head">
+          <span class="pill-tag">12-WEEK PEAK INTENSITY</span>
+          <span class="zero-badge tabular">LOCAL JSON · 26 WKS</span>
+        </div>
+
+        <div class="archive-viz" role="img" aria-label="12-week multi-provider usage intensity visualization">
+          <div class="viz-rows">
+            <div class="viz-row" style="--c: var(--claude);">
+              <span class="viz-label">Claude</span>
+              <div class="viz-cells">
+                {
+                  [68, 84, 79, 96, 62, 91, 88, 74, 82, 95, 71, 74].map((v) => (
+                    <span class="viz-cell" style={`--v: ${v / 100};`} title={`Peak ${v}%`} />
+                  ))
+                }
+              </div>
+              <span class="viz-peak tabular">96%</span>
+            </div>
+
+            <div class="viz-row" style="--c: var(--codex);">
+              <span class="viz-label">Codex</span>
+              <div class="viz-cells">
+                {
+                  [44, 52, 38, 71, 65, 49, 58, 26, 60, 42, 55, 26].map((v) => (
+                    <span class="viz-cell" style={`--v: ${v / 100};`} title={`Peak ${v}%`} />
+                  ))
+                }
+              </div>
+              <span class="viz-peak tabular">71%</span>
+            </div>
+
+            <div class="viz-row" style="--c: var(--gemini);">
+              <span class="viz-label">Gemini</span>
+              <div class="viz-cells">
+                {
+                  [31, 48, 55, 42, 61, 39, 46, 14, 52, 67, 44, 14].map((v) => (
+                    <span class="viz-cell" style={`--v: ${v / 100};`} title={`Peak ${v}%`} />
+                  ))
+                }
+              </div>
+              <span class="viz-peak tabular">67%</span>
+            </div>
+
+            <div class="viz-row" style="--c: var(--grok);">
+              <span class="viz-label">Grok</span>
+              <div class="viz-cells">
+                {
+                  [54, 72, 61, 89, 47, 78, 83, 64, 58, 76, 69, 64].map((v) => (
+                    <span class="viz-cell" style={`--v: ${v / 100};`} title={`Peak ${v}%`} />
+                  ))
+                }
+              </div>
+              <span class="viz-peak tabular">89%</span>
+            </div>
+
+            <div class="viz-row" style="--c: var(--amp);">
+              <span class="viz-label">AMP</span>
+              <div class="viz-cells">
+                {
+                  [56, 78, 49, 86, 68, 92, 74, 38, 64, 72, 81, 38].map((v) => (
+                    <span class="viz-cell" style={`--v: ${v / 100};`} title={`Intensity ${v}%`} />
+                  ))
+                }
+              </div>
+              <span class="viz-peak tabular">$69.50</span>
+            </div>
+          </div>
+
+          <div class="viz-axis tabular">
+            <span>W-12</span>
+            <span>W-9</span>
+            <span>W-6</span>
+            <span>W-3</span>
+            <span>NOW</span>
+          </div>
+        </div>
+
+        <p class="archive-caption">
+          Stored strictly on disk with optional Launch at Login and opt-in <code>SHA256SUMS</code>-verified update checks.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .privacy-split {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+
+  .trust-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .trust-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .trust-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--info);
+    background: rgba(79, 142, 247, 0.12);
+    border: 1px solid rgba(79, 142, 247, 0.24);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .trust-item h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .trust-item p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .archive-card {
+    padding: clamp(1.35rem, 2.6vw, 1.9rem);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .archive-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .zero-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ok);
+    padding: 0.26rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  .archive-viz {
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: rgba(5, 7, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .viz-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.68rem;
+  }
+
+  .viz-row {
+    display: grid;
+    grid-template-columns: 56px 1fr 48px;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .viz-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .viz-cells {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+  }
+
+  .viz-cell {
+    height: 22px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--c) calc(18% + var(--v) * 82%), rgba(255, 255, 255, 0.04));
+    border: 1px solid color-mix(in srgb, var(--c) 26%, transparent);
+    transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+  }
+
+  .viz-cell:hover {
+    transform: scaleY(1.16);
+    filter: brightness(1.25);
+  }
+
+  .viz-peak {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  .viz-axis {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 64px;
+    padding-right: 56px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+  }
+
+  .trust-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .archive-caption {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .archive-caption code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 920px) {
+    .privacy-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .viz-axis {
+      padding-inline: 0;
+    }
+  }
+</style>

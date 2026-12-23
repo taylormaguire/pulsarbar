@@ -1,0 +1,915 @@
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="terminal" class="section-shell" aria-labelledby="terminal-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="mono-eyebrow">
+        <span class="signal-dot" aria-hidden="true"></span>
+        04 / TERMINAL TUI &amp; CLI
+      </span>
+      <h2 id="terminal-title" class="section-title">
+        Live in your terminal too.
+      </h2>
+      <p class="section-lead">
+        A cosmic Rust TUI, one-line status-bar presets, threshold checks, and a read-only MCP server—all inside
+        one 3–6 MB binary built for SSH, tmux, and AI coding agents.
+      </p>
+    </div>
+
+    <!-- Interactive Terminal Frame showing real TUI views -->
+    <div class="tui-stage hud-panel reticle-corners reveal">
+      <div class="tui-chrome">
+        <div class="tui-dots" aria-hidden="true">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+
+        <div class="tui-tabs" role="tablist" aria-label="PulsarBar terminal views">
+          <button type="button" class="tui-tab is-active" role="tab" aria-selected="true" data-tui-view="usage">
+            <span class="tui-tab-glyph" aria-hidden="true">◈</span> Usage
+          </button>
+          <button type="button" class="tui-tab" role="tab" aria-selected="false" data-tui-view="history">
+            <span class="tui-tab-glyph" aria-hidden="true">◷</span> History
+          </button>
+          <button type="button" class="tui-tab" role="tab" aria-selected="false" data-tui-view="insights">
+            <span class="tui-tab-glyph" aria-hidden="true">✦</span> Insights
+          </button>
+          <button type="button" class="tui-tab" role="tab" aria-selected="false" data-tui-view="help">
+            <span class="tui-tab-glyph" aria-hidden="true">?</span> Help
+          </button>
+        </div>
+
+        <span class="tui-spec tabular">RUST · RATATUI · 3–6 MB</span>
+      </div>
+
+      <div class="tui-viewport" id="tui-viewport">
+        <img
+          src="/tui/usage.webp"
+          width="2208"
+          height="1700"
+          alt="PulsarBar v0.6.0 cosmic terminal TUI Usage view showing the animated Braille Pulsar emblem, twinkling starfield sky, framed provider cards, gradient pace bars with vertical on-pace ticks, reset countdowns, credit balances, and keycap footer dock for Claude, ChatGPT/Codex, Gemini/Antigravity, AMP Code, and Grok"
+          class="tui-shot is-active"
+          data-tui-shot="usage"
+          decoding="async"
+        />
+        <img
+          src="/tui/history.webp"
+          width="2208"
+          height="1700"
+          alt="PulsarBar v0.6.0 cosmic terminal TUI History view showing the 12-week Peak Intensity Heatmap with honest offline gaps, inline trend sparklines, Monday-start peaks, and KPI summary rows"
+          class="tui-shot"
+          data-tui-shot="history"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/tui/insights.webp"
+          width="2208"
+          height="1700"
+          alt="PulsarBar v0.6.0 cosmic terminal TUI Insights view showing color-coded AHEAD, PACE, RESET, and OK status pills with projected run-out times and expiring manual reset vouchers across all five providers"
+          class="tui-shot"
+          data-tui-shot="insights"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/tui/help.webp"
+          width="2208"
+          height="1700"
+          alt="PulsarBar v0.6.0 cosmic terminal TUI Help view displaying framed Keyboard Shortcuts—including w for 8W/12W/26W history range and a to pause starfield motion—and the Telemetry Guide card"
+          class="tui-shot"
+          data-tui-shot="help"
+          decoding="async"
+          aria-hidden="true"
+        />
+
+        <!-- Interactive hotspots mirroring the TUI's own rendered nav pills & footer dock -->
+        <div class="tui-hotspots" aria-hidden="true">
+          <button type="button" class="tui-hotspot hs-usage" tabindex="-1" data-tui-jump="usage" title="Switch to Usage (1)"></button>
+          <button type="button" class="tui-hotspot hs-history" tabindex="-1" data-tui-jump="history" title="Switch to History (2)"></button>
+          <button type="button" class="tui-hotspot hs-insights" tabindex="-1" data-tui-jump="insights" title="Switch to Insights (3)"></button>
+          <button type="button" class="tui-hotspot hs-help" tabindex="-1" data-tui-jump="help" title="Open Keyboard Help (?)"></button>
+          <button type="button" class="tui-hotspot hs-back" tabindex="-1" data-tui-jump="usage" title="Return to Usage (Esc)" hidden></button>
+        </div>
+      </div>
+
+      <!-- Command Switcher & Copy Bar -->
+      <div class="tui-cmd-bar">
+        <div class="tui-cmd-pills" role="group" aria-label="Example CLI commands">
+          <button type="button" class="cmd-chip is-active" data-tui-cmd="pulsarbar --demo" data-tui-hint="Try the cosmic TUI offline with demo data">
+            Demo
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --live" data-tui-hint="Query signed-in codex, agy &amp; amp CLIs live">
+            Live
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --history --weeks 12 --once" data-tui-hint="12-week peaks, sparklines &amp; AMP Orb hours">
+            History
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --format claude-statusline" data-tui-hint="Drop-in Claude Code statusLine (model, ctx %, 5h/7d quota)">
+            Claude Status
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --agents daily --days 7" data-tui-hint="Daily, per-project &amp; per-model Claude Code, Codex, Gemini CLI &amp; OpenCode stats">
+            Agents
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --format prometheus" data-tui-hint="Prometheus / OpenMetrics gauges for local Grafana dashboards">
+            Prometheus
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --status" data-tui-hint="On-demand official provider status check over HTTPS">
+            Status
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --copilot" data-tui-hint="Read-only GitHub Copilot quota via local gh CLI (zero tokens stored)">
+            Copilot
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --watch --warn-at 80 --crit-at 95" data-tui-hint="Watch thresholds &amp; resets with zero-shell hooks or HTTPS webhooks">
+            Watch
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --format waybar" data-tui-hint="Waybar, SketchyBar, tmux &amp; Starship presets">
+            Status Bars
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --best" data-tui-hint="Print the provider with the most remaining headroom">
+            Best
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --digest" data-tui-hint="Emit a share-safe Weekly Markdown Digest">
+            Digest
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --check --warn-at 80 --crit-at 95" data-tui-hint="Exit codes (0 OK, 1 warn, 2 crit) for scripts">
+            Check
+          </button>
+          <button type="button" class="cmd-chip" data-tui-cmd="pulsarbar --mcp" data-tui-hint="8-tool read-only MCP server for AI coding agents">
+            MCP
+          </button>
+        </div>
+
+        <div class="tui-cmd-box">
+          <code class="tui-cmd-text tabular">
+            <span class="cmd-prompt">$</span> <span id="tui-cmd-value">pulsarbar --demo</span>
+          </code>
+          <span class="tui-cmd-hint" id="tui-cmd-hint">Try the cosmic TUI offline with demo data</span>
+          <div class="tui-cmd-actions">
+            <button
+              type="button"
+              class="copy-mini tui-preview-btn"
+              id="tui-output-toggle"
+              aria-expanded="false"
+              aria-controls="tui-output-drawer"
+            >
+              Output
+            </button>
+            <button type="button" class="copy-mini" id="tui-cmd-copy" data-tui-copy="pulsarbar --demo">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Authentic CLI Output Drawer -->
+      <div class="tui-output-drawer" id="tui-output-drawer" hidden>
+        <div class="tui-output-head">
+          <span class="tui-output-title tabular" id="tui-output-title">STDOUT · pulsarbar --demo</span>
+          <span class="tui-output-badge tabular" id="tui-output-badge">INTERACTIVE TTY</span>
+        </div>
+        <pre class="tui-output-pre tabular"><code id="tui-output-code"></code></pre>
+      </div>
+    </div>
+
+    <!-- 3 Concise CLI Value Pillars -->
+    <div class="tui-pillars">
+      <div class="tui-pillar hud-panel spotlight-card reveal">
+        <span class="tui-p-num tabular">01</span>
+        <h3>Cosmic TUI or <code>44×10</code> split</h3>
+        <p>
+          Braille pulsar banner, <code>8W / 12W / 26W</code> intensity heatmap (<code>w</code>), and sparklines—or
+          compact mode for narrow tmux panes, paused motion (<code>a</code>), and <code>NO_COLOR</code>.
+        </p>
+      </div>
+
+      <div class="tui-pillar hud-panel spotlight-card reveal reveal-delay-1">
+        <span class="tui-p-num tabular">02</span>
+        <h3>Status bars, Copilot &amp; <code>--watch</code></h3>
+        <p>
+          Drop-in <code>--format</code> presets for <strong>Claude Code statusLine</strong>, <strong>Prometheus</strong>,{' '}
+          <strong>Waybar</strong>, <strong>SketchyBar</strong>, <strong>tmux</strong>, and <strong>Starship</strong>, plus{' '}
+          <code>--agents</code>, <code>--copilot</code>, <code>--watch</code> hooks, <code>--resets</code>/<code>--ics</code>, and <code>--check</code>.
+        </p>
+      </div>
+
+      <div class="tui-pillar hud-panel spotlight-card reveal reveal-delay-2">
+        <span class="tui-p-num tabular">03</span>
+        <h3>Built-in 8-tool MCP server</h3>
+        <p>
+          Run <code>pulsarbar --mcp</code> so Claude Code, Cursor, or Codex can query headroom, local agent telemetry,
+          resets, or Copilot quota—strictly read-only, zero credentials exposed.
+        </p>
+      </div>
+    </div>
+
+    <div class="tui-footnote reveal">
+      <span>Keys: <code>1–5</code> / <code>Tab</code> (Usage · History · Insights · Agents · Resets), <code>w</code> 8W/12W/26W, <code>u</code> used/left, <code>d</code> dates, <code>r</code> refresh, <code>a</code> motion, <code>?</code> help —</span>
+      <a href="/docs/#terminal-cli" class="footnote-link">Read the CLI &amp; MCP Guide →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tui-stage {
+    border-radius: 22px;
+    padding: clamp(0.85rem, 2vw, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .tui-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .tui-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .tui-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    opacity: 0.85;
+  }
+
+  .dot-r {
+    background: #ff5f56;
+  }
+
+  .dot-y {
+    background: #ffbd2e;
+  }
+
+  .dot-g {
+    background: #27c93f;
+  }
+
+  .tui-tabs {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    gap: 2px;
+  }
+
+  .tui-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.36rem 0.86rem;
+    border-radius: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tui-tab-glyph {
+    opacity: 0.72;
+    font-size: 0.8em;
+  }
+
+  .tui-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .tui-tab.is-active {
+    background: rgba(108, 182, 255, 0.2);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .tui-tab.is-active .tui-tab-glyph {
+    opacity: 1;
+    color: var(--info);
+  }
+
+  .tui-tab[data-tui-view='help'].is-active {
+    background: rgba(167, 139, 250, 0.24);
+  }
+
+  .tui-tab[data-tui-view='help'].is-active .tui-tab-glyph {
+    color: var(--amp);
+  }
+
+  .tui-spec {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .tui-viewport {
+    position: relative;
+    aspect-ratio: 2208 / 1700;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #05070d;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .tui-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease-expo);
+  }
+
+  .tui-shot.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .tui-hotspots {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tui-hotspot {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  .tui-hotspot:hover {
+    background: rgba(108, 182, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(108, 182, 255, 0.45);
+  }
+
+  .hs-usage {
+    top: 8.3%;
+    left: 22.9%;
+    width: 7%;
+    height: 2.4%;
+  }
+
+  .hs-history {
+    top: 8.3%;
+    left: 30.1%;
+    width: 8.3%;
+    height: 2.4%;
+  }
+
+  .hs-insights {
+    top: 8.3%;
+    left: 38.7%;
+    width: 9.2%;
+    height: 2.4%;
+  }
+
+  .hs-help {
+    bottom: 0.4%;
+    left: 11.9%;
+    width: 6.9%;
+    height: 2.5%;
+  }
+
+  .hs-back {
+    bottom: 0.4%;
+    left: 4.5%;
+    width: 7.4%;
+    height: 2.5%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tui-shot {
+      transition: none;
+    }
+  }
+
+  .tui-cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    flex-wrap: wrap;
+    padding-top: 0.35rem;
+  }
+
+  .tui-cmd-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .cmd-chip {
+    padding: 0.34rem 0.72rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cmd-chip:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .cmd-chip.is-active {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .tui-cmd-box {
+    flex: 1;
+    min-width: min(100%, 300px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.5rem 0.65rem 0.5rem 0.95rem;
+    border-radius: 11px;
+    background: rgba(4, 6, 11, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .tui-cmd-text {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #f4f6fa;
+    white-space: nowrap;
+  }
+
+  .cmd-prompt {
+    color: var(--codex);
+    user-select: none;
+  }
+
+  .tui-cmd-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tui-cmd-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .tui-preview-btn[aria-expanded='true'] {
+    background: rgba(79, 142, 247, 0.22);
+    border-color: rgba(108, 182, 255, 0.45);
+    color: #ffffff;
+  }
+
+  .tui-output-drawer {
+    border-radius: 12px;
+    background: rgba(5, 7, 13, 0.94);
+    border: 1px solid rgba(108, 182, 255, 0.2);
+    overflow: hidden;
+  }
+
+  .tui-output-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.95rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+  }
+
+  .tui-output-title {
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+  }
+
+  .tui-output-badge {
+    color: var(--info);
+    letter-spacing: 0.1em;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+    background: rgba(79, 142, 247, 0.14);
+    border: 1px solid rgba(79, 142, 247, 0.28);
+  }
+
+  .tui-output-pre {
+    margin: 0;
+    padding: 0.95rem 1.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.62;
+    color: #dbe5f6;
+    overflow-x: auto;
+    max-height: 290px;
+  }
+
+  .tui-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .tui-pillar {
+    padding: 1.45rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+  }
+
+  .tui-p-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--info);
+    letter-spacing: 0.14em;
+  }
+
+  .tui-pillar h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .tui-pillar p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+  }
+
+  .tui-pillar code,
+  .tui-footnote code {
+    font-family: var(--font-mono);
+    font-size: 0.83em;
+    padding: 0.08rem 0.35rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .tui-footnote {
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem 0.7rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .footnote-link {
+    color: var(--info);
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .footnote-link:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 960px) {
+    .tui-pillars {
+      grid-template-columns: 1fr;
+    }
+    .tui-cmd-hint {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tui-spec {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const tuiTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tui-view]'));
+  const tuiShots = document.querySelectorAll<HTMLImageElement>('[data-tui-shot]');
+  const tuiJumps = document.querySelectorAll<HTMLButtonElement>('[data-tui-jump]');
+  const hsHelp = document.querySelector<HTMLButtonElement>('.hs-help');
+  const hsBack = document.querySelector<HTMLButtonElement>('.hs-back');
+  const cmdChips = document.querySelectorAll<HTMLButtonElement>('[data-tui-cmd]');
+  const cmdValue = document.getElementById('tui-cmd-value');
+  const cmdHint = document.getElementById('tui-cmd-hint');
+  const cmdCopy = document.getElementById('tui-cmd-copy') as HTMLButtonElement | null;
+  const outputToggle = document.getElementById('tui-output-toggle') as HTMLButtonElement | null;
+  const outputDrawer = document.getElementById('tui-output-drawer');
+  const outputTitle = document.getElementById('tui-output-title');
+  const outputBadge = document.getElementById('tui-output-badge');
+  const outputCode = document.getElementById('tui-output-code');
+
+  const CLI_SAMPLES: Record<string, { badge: string; body: string }> = {
+    'pulsarbar --demo': {
+      badge: 'INTERACTIVE TUI · DEMO',
+      body: `Launches the full-screen Ratatui cosmic observatory offline with 5 sample providers,
+animated Braille Pulsar emblem, 8W/12W/26W heatmap, sparklines, and pace alerts.
+
+Keys inside the dashboard:
+  Tab / 1 2 3   Switch Usage, History, Insights
+  w             Cycle History range (8W / 12W / 26W) & heatmap
+  ↑↓ / j k      Select an account card
+  u / d         Toggle % Used ↔ % Left and relative ↔ local reset dates
+  r / a / ?     Refresh, pause starfield motion, or open keyboard help`,
+    },
+    'pulsarbar --live': {
+      badge: 'LOCAL CLI PROBE · 5M REFRESH',
+      body: `Queries installed, signed-in primary accounts directly without touching the cloud:
+  • codex app-server  → account/rateLimits/read (JSON-RPC)
+  • agy usage --json  → Gemini & Claude/GPT partner buckets
+  • amp usage         → Personal & workspace USD credits
+
+Claude and Grok readings merge seamlessly from local PulsarBar desktop history.`,
+    },
+    'pulsarbar --history --weeks 12 --once': {
+      badge: 'PLAIN TEXT · 12W + ORB HRS',
+      body: `PULSARBAR  ·  DEMO DATA  ·  Weekly peaks and recorded costs
+
+Claude  ·  Ultra  ·  Saved · just now
+  Week of                TREND          Oct 19  Oct 26  Nov  2  Nov  9  Nov 16  Nov 23  Nov 30  Dec  7
+  All models · Weekly    ▄·▇▆▅▄▃▆▅▄▃▄      61%     44%     27%     88%     71%     54%     37%     42%
+  Fable · Weekly         ▆·▄▃▂▆▅▄▃▆▅▅      20%     81%     64%     47%     30%     91%     74%     67%
+  12W peak 95%  ·  avg 59%  ·  WoW −17 pts  ·  ≥90%: 1w
+
+AMP Code  ·  Saved · just now
+  Week of                TREND          Oct 19  Oct 26  Nov  2  Nov  9  Nov 16  Nov 23  Nov 30  Dec  7
+  Cost · USD             ▄·▃▇▆▆▅▅▄▃▃▂   $61.45  $54.45  $47.45  $40.45  $33.45  $26.45  $19.45  $12.45
+  Orb hrs                ▄·▃▇▆▆▅▅▄▄▃▃    49.5h   44.5h   39.5h   34.5h   29.5h   24.5h   19.5h   14.5h
+  12W total $412.95  ·  avg $37.54/wk  ·  WoW −$7.00  ·  351.5h Orb`,
+    },
+    'pulsarbar --format claude-statusline': {
+      badge: 'CLAUDE CODE STATUSLINE · SUB-5MS',
+      body: `# Drop-in ~/.claude/settings.json statusLine (packaging/claude-code/statusline.json):
+$ echo '{"model":{"display_name":"Opus 4.6"},"context_window":{"used_percentage":42}}' \\
+    | pulsarbar --format claude-statusline
+Opus 4.6 │ ctx 42% │ ◈ 7d 42% (3d 13h)
+
+# Standalone (no stdin): reads fast latest-snapshot.json in milliseconds
+$ pulsarbar --format claude-statusline
+◈ 7d 42% (3d 13h)`,
+    },
+    'pulsarbar --agents daily --days 7': {
+      badge: 'LOCAL CODING AGENTS · 1–30D',
+      body: `PULSARBAR · Local Coding Agents (7d · Claude Code + Codex + Gemini CLI + OpenCode)
+  Total: 18 sessions · 412.6M tokens (Claude 298.4M / Codex 114.2M) · 91% cache · ~$84.50 API equiv.
+
+  DATE        SESSIONS   CLAUDE     CODEX      TOTAL      CACHE    API EQ.
+  ─────────────────────────────────────────────────────────────────────────
+  2026-12-19         4     64.2M      22.8M      87.0M     92%   $  18.40
+  2026-12-18         5     81.5M      31.0M     112.5M     91%   $  23.15
+  2026-12-17         3     49.1M      19.4M      68.5M     89%   $  14.20
+
+# Switch dimensions or add --json:
+$ pulsarbar --agents projects --days 30
+$ pulsarbar --agents models --days 30`,
+    },
+    'pulsarbar --format prometheus': {
+      badge: 'PROMETHEUS / OPENMETRICS EXPOSITION',
+      body: `# TYPE pulsarbar_limit_used_percent gauge
+pulsarbar_limit_used_percent{provider="claude",account="1",window="All models · Weekly"} 42.00
+pulsarbar_limit_used_percent{provider="codex",account="1",window="Codex · Weekly"} 26.00
+pulsarbar_limit_used_percent{provider="grok",account="1",window="Grok · Weekly"} 82.00
+# TYPE pulsarbar_best_headroom_percent gauge
+pulsarbar_best_headroom_percent{provider="codex"} 74.00
+# Zero emails or account IDs — safe for local Prometheus / Grafana scraping.`,
+    },
+    'pulsarbar --status': {
+      badge: 'ON-DEMAND PROVIDER STATUS · HTTPS',
+      body: `PULSARBAR · Live Provider Status (On-Demand)
+
+  OK        Claude (Anthropic)             All Systems Operational
+  OK        ChatGPT / Codex (OpenAI)       All Systems Operational
+  OK        Gemini / Antigravity (Google)  No active Gemini / Vertex AI incidents
+  OK        Grok (xAI)                     No active incidents in status feed
+  OK        AMP Code (Sourcegraph)         All Systems Operational
+
+# Strictly on-demand (never runs in the background). Pair with --json for scripts.`,
+    },
+    'pulsarbar --copilot': {
+      badge: 'GITHUB COPILOT QUOTA · LOCAL GH CLI',
+      body: `PULSARBAR · GitHub Copilot (pro)
+  Quota resets: 11d 14h
+
+  Premium Requests        34.0% used  (198 / 300 remaining)
+  Copilot Chat           Unlimited
+  Code Completions       Unlimited
+
+# Reuses your existing local \`gh\` CLI auth — zero tokens stored in PulsarBar.
+# Pair with --json for scripts or call pulsarbar_copilot_quota via MCP.`,
+    },
+    'pulsarbar --watch --warn-at 80 --crit-at 95': {
+      badge: 'THRESHOLD WATCHER · ZERO-SHELL HOOKS',
+      body: `[WARN] 14:22:10 · Grok · Grok · Weekly (82% used / 18% left)
+
+# Deduped per reset cycle — fires local executables directly (no /bin/sh) or HTTPS webhooks:
+$ pulsarbar --watch --interval 60 --warn-at 80 --crit-at 95 \\
+    --on-warn /usr/local/bin/notify-warn \\
+    --on-reset /usr/local/bin/notify-reset \\
+    --webhook https://ntfy.sh/my-ai-alerts
+# Add --once --json for a single NDJSON pass in cron or CI.`,
+    },
+    'pulsarbar --format waybar': {
+      badge: 'STATUS BAR & PROMPT PRESETS',
+      body: `# Waybar (--format waybar)
+{"text":"◉ 82%","alt":"warn","class":["warn"],"percentage":82,"tooltip":"PULSARBAR\\nClaude · Weekly: 42% used\\nGrok · Weekly: 82% used"}
+
+# SketchyBar (--format sketchybar)
+icon=◉ label="82%" status=warn alerts=1 unused=4 provider="Grok" detail="Grok · Weekly 82%"
+
+# tmux (--format tmux)
+#[fg=colour214]◉ GRK 82%#[default]
+
+# Starship / shell prompt (--format starship)
+◉ GRK 82%`,
+    },
+    'pulsarbar --best': {
+      badge: 'HEADROOM ROUTER · SCRIPTING',
+      body: `codex
+
+# Or structured JSON with every ranked candidate:
+$ pulsarbar --best --json
+{"recommended":{"provider":"codex","providerName":"ChatGPT / Codex","headroomPercent":74.0,"peakUsedPercent":26.0,"tightestWindow":"Codex · Weekly","resetsAt":"2026-12-22T09:28:43Z"},"ranked":[...]}`,
+    },
+    'pulsarbar --digest': {
+      badge: 'SHARE-SAFE WEEKLY DIGEST',
+      body: `# PULSARBAR Weekly Digest (Dec 19, 2026)
+
+- **Window**: Last 8 calendar weeks (Monday – Sunday)
+- **Connected accounts**: 5
+
+## Provider Pressure (8W)
+| Provider | Peak | Average | Weeks | AMP Spend |
+| :--- | ---: | ---: | ---: | ---: |
+| Claude | 91% | 75% | 8 | — |
+| ChatGPT / Codex | 92% | 60% | 8 | — |
+| Gemini / Antigravity | 96% | 76% | 8 | — |
+| AMP Code | — | — | 8 | $295.60 |
+| Grok | 94% | 63% | 8 | — |`,
+    },
+    'pulsarbar --check --warn-at 80 --crit-at 95': {
+      badge: 'POSIX EXIT CODES · 0 / 1 / 2 / 3',
+      body: `WARNING: Grok · Weekly (82% used)
+# Exit code: 1  (0 = OK, 1 = warning, 2 = critical, 3 = no data)
+
+# Also inspect upcoming resets or export RFC 5545 calendar (.ics):
+$ pulsarbar --resets
+$ pulsarbar --ics > ai-resets.ics`,
+    },
+    'pulsarbar --mcp': {
+      badge: 'READ-ONLY STDIO MCP SERVER · 8 TOOLS',
+      body: `Exposes 8 strictly read-only tools over JSON-RPC 2.0 stdio (zero emails or tokens):
+  • pulsarbar_best_provider      Rank connected AI plans by highest remaining headroom
+  • pulsarbar_usage_summary      Live quota %, pace status & reset countdowns
+  • pulsarbar_history_overview   1–26 week peak pressure & AMP spend summary
+  • pulsarbar_claude_code_stats  24h & 7d local ~/.claude/projects sessions & tokens
+  • pulsarbar_local_agent_stats  Combined Claude Code, Codex, Gemini CLI & OpenCode stats
+  • pulsarbar_agents_daily       1–30 day daily, model & opt-in per-project breakdown
+  • pulsarbar_upcoming_resets    Upcoming quota resets, renewals & expiring vouchers
+  • pulsarbar_copilot_quota      Read-only GitHub Copilot quota via local signed-in gh CLI
+
+Drop-in config: packaging/mcp/pulsarbar-mcp.json`,
+    },
+  };
+
+  let currentCmd = 'pulsarbar --demo';
+
+  const syncOutputDrawer = (cmd: string) => {
+    const sample = CLI_SAMPLES[cmd] ?? CLI_SAMPLES['pulsarbar --demo'];
+    if (outputTitle) outputTitle.textContent = `STDOUT · ${cmd}`;
+    if (outputBadge) outputBadge.textContent = sample.badge;
+    if (outputCode) outputCode.textContent = sample.body;
+  };
+
+  const setCommand = (cmd: string, hint: string) => {
+    currentCmd = cmd;
+    if (cmdValue) cmdValue.textContent = cmd;
+    if (cmdHint) cmdHint.textContent = hint;
+    if (cmdCopy) cmdCopy.dataset.tuiCopy = cmd;
+    cmdChips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.tuiCmd === cmd));
+    syncOutputDrawer(cmd);
+  };
+
+  syncOutputDrawer(currentCmd);
+
+  outputToggle?.addEventListener('click', () => {
+    if (!outputDrawer) return;
+    const nextOpen = outputDrawer.hidden;
+    outputDrawer.hidden = !nextOpen;
+    outputToggle.setAttribute('aria-expanded', String(nextOpen));
+    outputToggle.textContent = nextOpen ? 'Hide' : 'Output';
+  });
+
+  const selectTuiView = (view: string) => {
+    tuiTabs.forEach((t) => {
+      const active = t.dataset.tuiView === view;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    tuiShots.forEach((img) => {
+      const active = img.dataset.tuiShot === view;
+      img.classList.toggle('is-active', active);
+      if (active) {
+        img.removeAttribute('aria-hidden');
+      } else {
+        img.setAttribute('aria-hidden', 'true');
+      }
+    });
+    if (hsHelp) hsHelp.hidden = view === 'help';
+    if (hsBack) hsBack.hidden = view !== 'help';
+    if (view === 'history') {
+      setCommand('pulsarbar --history --weeks 12 --once', '12-week peaks, sparklines & AMP Orb hours');
+    } else if (view === 'insights') {
+      setCommand('pulsarbar --live', 'Query signed-in codex, agy & amp CLIs live');
+    } else if (view === 'help') {
+      setCommand('pulsarbar --mcp', '8-tool read-only MCP server for AI coding agents');
+    } else {
+      setCommand('pulsarbar --demo', 'Try the cosmic TUI offline with demo data');
+    }
+  };
+
+  tuiTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTuiView(tab.dataset.tuiView || 'usage'));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const next = tuiTabs[(index + (event.key === 'ArrowRight' ? 1 : tuiTabs.length - 1)) % tuiTabs.length];
+        if (next) {
+          selectTuiView(next.dataset.tuiView || 'usage');
+          next.focus();
+        }
+      } else if (event.key === '1') {
+        selectTuiView('usage');
+      } else if (event.key === '2') {
+        selectTuiView('history');
+      } else if (event.key === '3') {
+        selectTuiView('insights');
+      } else if (event.key === '?') {
+        selectTuiView('help');
+      } else if (event.key === 'Escape') {
+        selectTuiView('usage');
+      }
+    });
+  });
+
+  tuiJumps.forEach((btn) => {
+    btn.addEventListener('click', () => selectTuiView(btn.dataset.tuiJump || 'usage'));
+  });
+
+  cmdChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      setCommand(chip.dataset.tuiCmd || 'pulsarbar --demo', chip.dataset.tuiHint || '');
+    });
+  });
+
+  cmdCopy?.addEventListener('click', async () => {
+    const text = cmdCopy.dataset.tuiCopy || 'pulsarbar --demo';
+    try {
+      await navigator.clipboard.writeText(text);
+      cmdCopy.textContent = 'Copied ✓';
+      setTimeout(() => {
+        cmdCopy.textContent = 'Copy';
+      }, 1500);
+    } catch {
+      // Clipboard blocked
+    }
+  });
+</script>

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-window",
+  "description": "Local dashboard events; remote sign-in pages receive no app permissions.",
+  "windows": ["main"],
+  "permissions": ["dashboard", "core:event:allow-listen", "core:event:allow-unlisten"]
+}

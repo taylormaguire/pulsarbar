@@ -1,0 +1,195 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "pulsarbar",
+  "title": "PULSARBAR",
+  "description": "Local-first AI usage limits, burn trends, upcoming resets, and local Claude Code / Codex CLI telemetry widgets.",
+  "icon": "extension-icon.png",
+  "author": "pulsarbar",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "preferences": [
+    {
+      "name": "displayMode",
+      "type": "dropdown",
+      "required": false,
+      "title": "Quota Display Mode",
+      "description": "Show quota percentages as % used or % remaining.",
+      "default": "used",
+      "data": [
+        {
+          "title": "% Used",
+          "value": "used"
+        },
+        {
+          "title": "% Remaining",
+          "value": "remaining"
+        }
+      ]
+    },
+    {
+      "name": "historyPath",
+      "type": "file",
+      "required": false,
+      "title": "Custom History File (Optional)",
+      "description": "Override the auto-detected PULSARBAR usage-history.json path."
+    }
+  ],
+  "commands": [
+    {
+      "name": "dashboard",
+      "title": "AI Usage Dashboard",
+      "description": "Inspect live AI quotas, Most Headroom ranking, upcoming resets, and local coding agent stats.",
+      "mode": "view"
+    },
+    {
+      "name": "copy-weekly-digest",
+      "title": "Copy Weekly Digest",
+      "description": "Copy a share-safe PULSARBAR Weekly Markdown Digest to the clipboard.",
+      "mode": "no-view"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "usage-gauges",
+      "title": "AI Usage Limits",
+      "description": "Glanceable quota rings or dials for Claude, ChatGPT/Codex, Gemini/Antigravity, Grok, and AMP Code.",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "gaugeStyle",
+          "type": "dropdown",
+          "required": false,
+          "title": "Gauge Style",
+          "description": "Draw gauges as rings with provider icons or precision dials.",
+          "default": "ring",
+          "data": [
+            {
+              "title": "Ring (with Provider Icons)",
+              "value": "ring"
+            },
+            {
+              "title": "Dial (Tick Arc)",
+              "value": "dial"
+            }
+          ]
+        },
+        {
+          "name": "colorMode",
+          "type": "dropdown",
+          "required": false,
+          "title": "Gauge Colors",
+          "description": "Color gauges by quota pressure or each provider's brand accent.",
+          "default": "pressure",
+          "data": [
+            {
+              "title": "Pressure (Brand → Amber → Red)",
+              "value": "pressure"
+            },
+            {
+              "title": "Provider Brand Accent",
+              "value": "provider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "usage-trends",
+      "title": "Quota Burn Trends",
+      "description": "Live 7-day or 24-hour quota burn line charts with honest offline gaps and an 80% warning threshold.",
+      "interval": "15m",
+      "preferences": [
+        {
+          "name": "trendWindow",
+          "type": "dropdown",
+          "required": false,
+          "title": "Chart Range",
+          "description": "Time span shown in each provider's burn chart.",
+          "default": "7d",
+          "data": [
+            {
+              "title": "Last 7 Days",
+              "value": "7d"
+            },
+            {
+              "title": "Last 24 Hours",
+              "value": "24h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "local-agents",
+      "title": "Local Coding Agents",
+      "description": "Local Claude Code, Codex CLI, Gemini CLI & OpenCode sessions, tokens, cache hit rate, API equivalent, and top repository.",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "agentWindow",
+          "type": "dropdown",
+          "required": false,
+          "title": "Stats Window",
+          "description": "Display rolling 7-day or 24-hour local coding agent metrics.",
+          "default": "7d",
+          "data": [
+            {
+              "title": "Last 7 Days",
+              "value": "7d"
+            },
+            {
+              "title": "Last 24 Hours",
+              "value": "24h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "upcoming-resets",
+      "title": "Resets & Most Headroom",
+      "description": "Highest-headroom AI provider recommendation and upcoming quota resets and expiring vouchers.",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "listLayout",
+          "type": "dropdown",
+          "required": false,
+          "title": "Layout",
+          "description": "Display upcoming resets as compact rows or wide tiles.",
+          "default": "rows",
+          "data": [
+            {
+              "title": "Rows",
+              "value": "rows"
+            },
+            {
+              "title": "Tiles",
+              "value": "tiles"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/run-tests.mjs"
+  }
+}

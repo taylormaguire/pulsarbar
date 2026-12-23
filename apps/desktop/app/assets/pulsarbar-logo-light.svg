@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" fill="none">
+  <!-- Orbital Pulsar Emblem -->
+  <g transform="translate(0 0)">
+    <rect width="64" height="64" rx="16" fill="#05060A"/>
+    <rect x="1" y="1" width="62" height="62" rx="15" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="21" stroke="rgba(255,255,255,0.16)" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <ellipse cx="32" cy="32" rx="22" ry="9.5" transform="rotate(-32 32 32)" stroke="url(#pb-beam)" stroke-width="2"/>
+    <path d="M12 52L52 12" stroke="url(#pb-jet)" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="32" cy="32" r="5.5" fill="#F4F6FA"/>
+    <circle cx="32" cy="32" r="9.5" stroke="#4F8EF7" stroke-width="1.5" opacity="0.55"/>
+  </g>
+  <!-- Two-Tone Wordmark -->
+  <text
+    x="82"
+    y="41"
+    font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif"
+    font-size="25"
+    letter-spacing="3.2"
+  >
+    <tspan font-weight="700" fill="#1D1D1F">PULSAR</tspan><tspan font-weight="500" fill="#1D4ED8">BAR</tspan>
+  </text>
+  <defs>
+    <linearGradient id="pb-beam" x1="10" y1="32" x2="54" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D97757"/>
+      <stop offset="0.38" stop-color="#FFB340"/>
+      <stop offset="0.7" stop-color="#4F8EF7"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="pb-jet" x1="12" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10A37F" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#F4F6FA"/>
+      <stop offset="1" stop-color="#4F8EF7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

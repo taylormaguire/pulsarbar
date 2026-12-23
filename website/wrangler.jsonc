@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pulsarbar-website",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "pulsarbar.dev",
+      "zone_name": "pulsarbar.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.pulsarbar.dev",
+      "zone_name": "pulsarbar.dev",
+      "custom_domain": true
+    }
+  ]
+}

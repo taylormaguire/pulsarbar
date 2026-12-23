@@ -1,0 +1,172 @@
+---
+import { SITE_CONFIG, getGitHubUrls } from '../config/site';
+
+const urls = getGitHubUrls();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-statement">
+          Stop guessing your AI limits. Track every quota, pace alert, and reset from your menu bar, desktop widget, or terminal.
+        </p>
+        <div class="footer-cta-inline">
+          <a href="/#downloads" class="btn btn-primary btn-compact">Download PulsarBar</a>
+          <a href="/docs" class="btn btn-secondary btn-compact">Read Flight Manual</a>
+          {urls && (
+            <a href={urls.repo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact" data-github-repo-link>
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="f-col">
+          <div class="f-col-title">PRODUCT</div>
+          <a href="/#simulator">Live Demo</a>
+          <a href="/#engines">Providers</a>
+          <a href="/#pace-engine">Burn Velocity</a>
+          <a href="/#widgets">Widgets &amp; Floating HUD</a>
+          <a href="/#terminal">Terminal TUI &amp; CLI</a>
+          <a href="/#architecture">Privacy &amp; History</a>
+        </div>
+
+        <div class="f-col">
+          <div class="f-col-title">RESOURCES</div>
+          <a href="/docs">Flight Manual</a>
+          <a href="/#downloads">Downloads</a>
+          {urls && (
+            <>
+              <a href={urls.repo} target="_blank" rel="noopener noreferrer" data-github-repo-link>GitHub</a>
+              <a href={urls.issues} target="_blank" rel="noopener noreferrer">Issues</a>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">PULSARBAR</div>
+
+    <div class="footer-bottom">
+      <span>© {year} {SITE_CONFIG.brand.displayName}. Open-source under {SITE_CONFIG.brand.license}.</span>
+      <span class="footer-edge tabular">LOCAL FIRST · ZERO TELEMETRY</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 2.25rem;
+    overflow: hidden;
+  }
+
+  .footer-top {
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    display: grid;
+    grid-template-columns: 1.4fr 0.85fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 460px;
+  }
+
+  .footer-statement {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .footer-cta-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .f-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+  }
+
+  .f-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+    margin-bottom: 0.2rem;
+  }
+
+  .f-col a {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  .f-col a:hover {
+    color: #ffffff;
+  }
+
+  .footer-watermark {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 11.8vw, 9.8rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: 0.05em;
+    text-align: center;
+    user-select: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.01) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .footer-bottom {
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footer-edge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 820px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

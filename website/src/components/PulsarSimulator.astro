@@ -1,0 +1,3116 @@
+<div class="sim-deck-shell" data-simulator-root>
+  <!-- Sleek Top Scenario Switcher -->
+  <div class="sim-preset-bar">
+    <div class="fc-scrubber-label">
+      <span class="fc-label">INTERACTIVE DEMO · PICK A SCENARIO</span>
+      <span class="fc-mission-brief" id="sim-mission-brief">Mid-week push · Claude &amp; Grok burning ahead of pace</span>
+    </div>
+    <div class="fc-preset-grid" role="group" aria-label="Simulator scenario presets">
+      <button type="button" class="fc-pill is-active" data-preset="sprint">Sprint Burn</button>
+      <button type="button" class="fc-pill" data-preset="multi">Multi-Account</button>
+      <button type="button" class="fc-pill" data-preset="balanced">Balanced Orbit</button>
+      <button type="button" class="fc-pill" data-preset="critical">Low Fuel</button>
+      <button type="button" class="fc-pill" data-preset="resetEve">Reset Eve</button>
+      <button type="button" class="fc-pill" data-preset="freshLaunch">Fresh Launch</button>
+      <button type="button" class="fc-pill" data-preset="grokOverdrive">Grok Overdrive</button>
+      <button type="button" class="fc-pill" data-preset="compactDeck">Compact Deck</button>
+    </div>
+  </div>
+
+  <!-- Orbital Stage Frame with Live macOS Menu Bar + Playable PulsarBar Window -->
+  <div class="sim-stage reticle-corners">
+    <!-- Subtle planetary horizon refraction behind the glass window -->
+    <div class="stage-backdrop" aria-hidden="true">
+      <div class="stage-orb orb-1"></div>
+      <div class="stage-orb orb-2"></div>
+      <div class="stage-orb orb-3"></div>
+    </div>
+
+    <!-- Simulated macOS Menu Bar showing the real PulsarStatusIcon (pulsar-menu.svg) -->
+    <div class="menubar-chrome" aria-hidden="true">
+      <div class="mb-left">
+        <span class="mb-apple">⌘</span>
+        <span class="mb-app-name">Xcode</span>
+        <span class="mb-muted">File</span>
+        <span class="mb-muted">Edit</span>
+        <span class="mb-muted">Build</span>
+      </div>
+      <div class="mb-right">
+        <span class="mb-tray-icon is-selected" id="sim-menubar-trigger" title="PulsarBar Menu Bar Extra">
+          <img src="/icons/pulsar-menu.svg" alt="" class="mb-pulsar-glyph" width="16" height="16" />
+          <span class="mb-insight-dot" id="sim-menubar-dot"></span>
+        </span>
+        <span class="mb-muted tabular">Wi-Fi</span>
+        <span class="mb-muted tabular">98%</span>
+        <span class="mb-time tabular" id="sim-menubar-time">Mon 2:42 PM</span>
+      </div>
+    </div>
+
+    <!-- Actual Playable PulsarBar Application Popover -->
+    <div
+      class="pulsar-app theme-pulsarProviderColors"
+      id="pulsar-window"
+      role="region"
+      aria-label="Interactive PulsarBar App Simulator"
+    >
+      <!-- USAGE PAGE -->
+      <div class="app-page" id="sim-page-usage">
+        <header class="app-header">
+          <div class="app-title-block">
+            <div class="app-title-row">
+              <img src="/favicon.svg" alt="" class="app-brand-tile" width="26" height="26" />
+              <span class="app-brand-wordmark">PULSAR<span class="app-brand-accent">BAR</span></span>
+              <span class="app-live-pill">v0.6 LIVE SIM</span>
+            </div>
+          </div>
+
+          <div class="app-segmented" role="tablist" aria-label="Overview layout">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-layout="onePage">One page</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-layout="tabs">Tabs</button>
+          </div>
+        </header>
+
+        <!-- Insights Telemetry Bar (Top Position) -->
+        <div class="app-box insights-box" id="sim-insights-top" aria-live="polite"></div>
+
+        <!-- Optional Provider Tabs (shown in Tabs mode) -->
+        <div class="provider-tabs" id="sim-provider-tabs" hidden></div>
+
+        <!-- Account Cards List -->
+        <div class="accounts-stack" id="sim-accounts-list"></div>
+
+        <!-- Insights Telemetry Bar (Bottom Position) -->
+        <div class="app-box insights-box" id="sim-insights-bottom" hidden aria-live="polite"></div>
+
+        <!-- Footer Controls -->
+        <footer class="app-footer">
+          <div class="footer-icons">
+            <button type="button" class="app-icon-btn" id="sim-btn-refresh" title="Refresh now (⌘R)" aria-label="Refresh telemetry">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <path d="M14.5 9a5.5 5.5 0 1 1-1.42-3.69M14.5 3.5v2.6h-2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="app-icon-btn" id="sim-btn-history" title="Week-over-week history" aria-label="Open usage history">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.45" />
+                <path d="M9 5.5v3.75l2.5 1.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="app-icon-btn" id="sim-btn-settings" title="Settings, 8 themes & renewals" aria-label="Open settings">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="2.25" stroke="currentColor" stroke-width="1.45" />
+                <path d="M9 2.5v1.6m0 9.8v1.6M2.5 9h1.6m9.8 0h1.6m-10.9-4.6 1.13 1.13m6.54 6.54 1.13 1.13m0-8.8-1.13 1.13m-6.54 6.54-1.13 1.13" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="button" class="app-icon-btn" id="sim-btn-add" title="Add account or provider" aria-label="Add account or provider">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <path d="M9 3.75v10.5M3.75 9h10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button type="button" class="app-icon-btn" id="sim-btn-mode" title="Toggle % Used vs % Remaining" aria-label="Toggle used or remaining percentages">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+                <path d="M4.5 6.5h9m0 0-2.5-2.5M13.5 6.5 11 9M13.5 11.5h-9m0 0L7 14m-2.5-2.5L7 9" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="footer-status tabular" id="sim-subtitle">Updated just now · 2 insights</div>
+
+          <div class="footer-right">
+            <span class="app-chip tabular">Auto · 5m</span>
+            <button type="button" class="app-chip-btn" id="sim-btn-mode-label">% Used</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- HISTORY PAGE -->
+      <div class="app-page" id="sim-page-history" hidden>
+        <div class="subpage-header">
+          <button type="button" class="app-chip-btn" data-back-usage>← Usage</button>
+          <span class="app-title">History · Week over week</span>
+          <div class="history-head-actions">
+            <div class="sim-range-pills" role="group" aria-label="History range">
+              <button type="button" class="sim-range-btn" data-hist-range="8">8W</button>
+              <button type="button" class="sim-range-btn is-active" data-hist-range="12">12W</button>
+              <button type="button" class="sim-range-btn" data-hist-range="26">26W</button>
+            </div>
+            <button type="button" class="app-chip-btn sim-export-btn" data-hist-export="csv">CSV</button>
+            <button type="button" class="app-chip-btn sim-export-btn" data-hist-export="json">JSON</button>
+            <button type="button" class="app-icon-btn" data-open-settings aria-label="Open Settings">⚙</button>
+          </div>
+        </div>
+
+        <div class="history-provider-bar" id="sim-history-providers"></div>
+        <div class="sim-history-kpis tabular" id="sim-history-kpis"></div>
+
+        <!-- ALL PROVIDERS PEAK INTENSITY HEATMAP -->
+        <div class="app-box history-card" id="sim-history-overview">
+          <div class="history-card-head">
+            <div>
+              <div class="history-card-title" id="sim-overview-title">12-week peak intensity</div>
+              <div class="history-card-sub">Highest weekly quota or AMP spend · offline gaps stay blank · click any row to drill in</div>
+            </div>
+            <div class="history-delta tabular">LOCAL JSON · 26W</div>
+          </div>
+          <div class="sim-heatmap-rows" id="sim-heatmap-rows"></div>
+          <div class="sim-heatmap-axis tabular" id="sim-heatmap-axis"></div>
+        </div>
+
+        <!-- SINGLE PROVIDER DETAIL + INTRA-WEEK BURN CURVE -->
+        <div class="app-box history-card" id="sim-history-detail" hidden>
+          <div class="history-card-head">
+            <div>
+              <div class="history-card-title" id="sim-history-title">AMP recorded cost</div>
+              <div class="history-card-sub" id="sim-history-sub">USD · 26-week local archive · Mondays</div>
+            </div>
+            <div class="history-delta tabular" id="sim-history-delta">Last full week: -$14.20 vs prior</div>
+          </div>
+
+          <div class="history-bars" id="sim-history-bars"></div>
+
+          <div class="sim-burn-card" id="sim-burn-card" hidden>
+            <div class="sim-burn-head">
+              <div>
+                <div class="sim-burn-title" id="sim-burn-title">Burn curve · Week of Nov 30</div>
+                <div class="history-card-sub" id="sim-burn-sub">15m local snapshots · amber markers show quota reset drops</div>
+              </div>
+              <span class="history-delta tabular" id="sim-burn-badge">Peak 88% · 2 resets</span>
+            </div>
+            <div id="sim-burn-svg-wrap"></div>
+          </div>
+
+          <div class="history-table-wrap">
+            <table class="history-table tabular">
+              <thead>
+                <tr id="sim-history-thead"></tr>
+              </thead>
+              <tbody id="sim-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="history-privacy-note" id="sim-history-footer">
+          Usage summaries stay on this machine. Snapshots are sampled locally every 15 minutes for 26 weeks; time offline is never inferred.
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE (Mirrors ThemeChooser.swift + InsightsPlacement.swift + Appearance toggles) -->
+      <div class="app-page" id="sim-page-settings" hidden>
+        <div class="subpage-header">
+          <button type="button" class="app-chip-btn" data-back-usage>← Usage</button>
+          <span class="app-title">Settings · Appearance &amp; Insights</span>
+          <button type="button" class="app-icon-btn" data-open-history aria-label="Open History">◷</button>
+        </div>
+
+        <!-- Miniature 8-Theme Visual Chooser -->
+        <div class="app-box settings-card">
+          <div class="settings-heading">Theme Chooser (All 8 Native Surfaces)</div>
+          <div class="mini-theme-grid" id="sim-mini-theme-grid"></div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="app-box settings-card">
+            <div class="settings-heading">Display &amp; Layout</div>
+            <label class="setting-row">
+              <span>Show percentage used</span>
+              <input type="checkbox" id="set-show-used" checked />
+            </label>
+            <label class="setting-row">
+              <span>Show provider details</span>
+              <input type="checkbox" id="set-show-details" checked />
+            </label>
+            <label class="setting-row">
+              <span>Use relative dates (e.g. 3d 8h left)</span>
+              <input type="checkbox" id="set-relative-dates" />
+            </label>
+            <label class="setting-row">
+              <span>Show Insights panel</span>
+              <input type="checkbox" id="set-show-insights" checked />
+            </label>
+            <label class="setting-row">
+              <span>Insights placement</span>
+              <select id="set-insights-placement" class="setting-select">
+                <option value="top" selected>Above providers</option>
+                <option value="bottom">Below providers</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span>Launch PULSARBAR at login</span>
+              <input type="checkbox" id="set-launch-login" checked />
+            </label>
+            <div class="setting-row">
+              <div>
+                <span>Updates (manual check only)</span>
+                <div class="setting-note" id="set-update-status" style="margin-top:2px;">Zero background network pings.</div>
+              </div>
+              <button type="button" class="app-chip-btn" id="set-check-updates">Check</button>
+            </div>
+          </div>
+
+          <div class="app-box settings-card">
+            <div class="settings-heading">Pace Insight Thresholds</div>
+            <label class="setting-row">
+              <span>Moving too fast</span>
+              <div class="setting-control">
+                <input type="range" min="4" max="30" value="10" id="set-ahead" />
+                <span class="tabular" id="set-ahead-val">+10 pts</span>
+              </div>
+            </label>
+            <label class="setting-row">
+              <span>Going unused</span>
+              <div class="setting-control">
+                <input type="range" min="5" max="35" value="15" id="set-behind" />
+                <span class="tabular" id="set-behind-val">-15 pts</span>
+              </div>
+            </label>
+            <label class="setting-row">
+              <span>Show menu bar insight dot</span>
+              <input type="checkbox" id="set-badge" checked />
+            </label>
+            <div class="setting-note">
+              Hiding the Insights panel keeps pace ticks and the menu bar badge active. Press <kbd>R</kbd> anywhere to pulse-refresh.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-controls-footer" id="sim-controls-footer">
+      <div class="fc-group" id="sim-outer-theme-group">
+        <span class="fc-label">THEME</span>
+        <div class="fc-pills" role="group" aria-label="PulsarBar surface theme">
+          <button type="button" class="fc-pill is-active" data-theme-pick="pulsarProviderColors">Pulsar</button>
+          <button type="button" class="fc-pill" data-theme-pick="omarchyProviderColors">Omarchy</button>
+          <button type="button" class="fc-pill" data-theme-pick="providerColorsGlass">Glass</button>
+          <button type="button" class="fc-pill" data-theme-pick="flat">Flat</button>
+        </div>
+      </div>
+
+      <div class="fc-scrubber-bar">
+        <label class="fc-scrubber-label" for="sim-elapsed-slider">
+          <span class="fc-label">SCRUB WEEKLY PACE</span>
+          <span class="fc-value tabular" id="sim-elapsed-readout">52% · Day 3.6 / 7</span>
+        </label>
+        <input
+          id="sim-elapsed-slider"
+          class="fc-slider"
+          type="range"
+          min="20"
+          max="95"
+          value="52"
+          aria-label="Simulate elapsed percentage of weekly window"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sim-deck-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .sim-preset-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0 0.25rem;
+  }
+
+  .fc-mission-brief {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .fc-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .fc-preset-grid .fc-pill {
+    text-align: center;
+    padding: 0.38rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .sim-controls-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 1.05rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.85rem 1.75rem;
+  }
+
+  .sim-controls-footer.is-single {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-scrubber-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    min-width: 220px;
+  }
+
+  .fc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .fc-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .fc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+  }
+
+  .fc-pill {
+    padding: 0.34rem 0.68rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .fc-pill:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .fc-pill.is-active {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .fc-scrubber-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .fc-value {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--info);
+  }
+
+  .fc-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .fc-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid var(--gemini);
+    box-shadow: 0 0 14px rgba(79, 142, 247, 0.65);
+    cursor: grab;
+  }
+
+  /* Orbital Stage Container */
+  .sim-stage {
+    position: relative;
+    padding: 0 1.25rem 1.25rem;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(12, 15, 25, 0.92), rgba(7, 9, 15, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 42px 110px rgba(0, 0, 0, 0.72),
+      0 0 90px rgba(79, 142, 247, 0.09);
+    overflow: hidden;
+  }
+
+  .stage-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .stage-orb {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(72px);
+    opacity: 0.42;
+  }
+
+  .orb-1 {
+    width: 340px;
+    height: 240px;
+    top: 12%;
+    left: 6%;
+    background: radial-gradient(circle, rgba(217, 119, 87, 0.48), transparent 72%);
+  }
+
+  .orb-2 {
+    width: 380px;
+    height: 280px;
+    top: 24%;
+    right: 4%;
+    background: radial-gradient(circle, rgba(79, 142, 247, 0.45), transparent 72%);
+  }
+
+  .orb-3 {
+    width: 320px;
+    height: 220px;
+    bottom: 6%;
+    left: 38%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.36), transparent 72%);
+  }
+
+  /* Simulated macOS Menu Bar */
+  .menubar-chrome {
+    position: relative;
+    z-index: 2;
+    margin: 0 -1.25rem 1rem;
+    padding: 0.48rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 12, 19, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    font-size: 0.74rem;
+    color: var(--text-primary);
+  }
+
+  .mb-left,
+  .mb-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .mb-apple {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  .mb-app-name {
+    font-weight: 600;
+  }
+
+  .mb-muted {
+    color: var(--text-muted);
+  }
+
+  .mb-tray-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.52rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .mb-pulsar-glyph {
+    width: 16px;
+    height: 16px;
+    filter: invert(1);
+    display: block;
+  }
+
+  .mb-insight-dot {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--warn);
+    box-shadow: 0 0 8px var(--warn);
+    transition: opacity 0.25s ease, background-color 0.25s ease;
+  }
+
+  /* Actual PulsarBar App Popover */
+  .pulsar-app {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 12px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    color: #f5f5f7;
+    --app-radius: 12px;
+    --app-warn: #ffb340;
+    --app-info: #6cb6ff;
+    transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .pulsar-app.is-pulsing {
+    animation: sim-refresh-flash 0.55s var(--ease-expo);
+  }
+
+  @keyframes sim-refresh-flash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 18px rgba(79, 142, 247, 0);
+    }
+  }
+
+  /* All 8 Real App Themes matching AppearanceTheme.swift & apps/desktop/app/style.css */
+  .pulsar-app.theme-flat,
+  .pulsar-app.theme-providerColors {
+    --app-root: #18181b;
+    --app-card: #232327;
+    --app-quiet: #1d1d21;
+    --app-track: #35353c;
+    --app-border: rgba(255, 255, 255, 0.09);
+    --app-muted: #a1a1aa;
+    background: var(--app-root);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  }
+
+  .pulsar-app.theme-glass,
+  .pulsar-app.theme-providerColorsGlass {
+    --app-root: rgba(21, 24, 34, 0.62);
+    --app-card: rgba(31, 36, 51, 0.64);
+    --app-quiet: rgba(25, 29, 42, 0.58);
+    --app-track: rgba(255, 255, 255, 0.14);
+    --app-border: rgba(255, 255, 255, 0.14);
+    --app-muted: rgba(244, 246, 250, 0.72);
+    background: var(--app-root);
+    backdrop-filter: blur(28px) saturate(145%);
+    -webkit-backdrop-filter: blur(28px) saturate(145%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 28px 70px rgba(0, 0, 0, 0.56);
+  }
+
+  /* Real Pulsar Night-Flight Sky theme */
+  .pulsar-app.theme-pulsar,
+  .pulsar-app.theme-pulsarProviderColors {
+    --app-root: #05060a;
+    --app-card: rgba(11, 14, 22, 0.88);
+    --app-quiet: rgba(17, 21, 33, 0.88);
+    --app-track: #252d40;
+    --app-border: rgba(255, 255, 255, 0.1);
+    --app-muted: #a4aec2;
+    background: #05060a url('/icons/pulsar-space.svg') center top / cover no-repeat;
+    border-color: rgba(108, 182, 255, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(108, 182, 255, 0.2),
+      0 28px 76px rgba(0, 0, 0, 0.68);
+  }
+
+  /* Real Omarchy Theme matching OmarchyPalette + desktop app CSS */
+  .pulsar-app.theme-omarchy,
+  .pulsar-app.theme-omarchyProviderColors {
+    --app-root: #1a1b26;
+    --app-card: #24283b;
+    --app-quiet: #24283b;
+    --app-track: #3b4261;
+    --app-border: rgba(122, 162, 247, 0.32);
+    --app-muted: #9aa5ce;
+    --app-radius: 7px;
+    --app-warn: #f7768e;
+    --app-info: #7aa2f7;
+    color: #c0caf5;
+    background: var(--app-root);
+    border-color: rgba(122, 162, 247, 0.36);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+  }
+
+  .app-page {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: page-fade-in 0.28s var(--ease-expo);
+  }
+
+  .app-page[hidden] {
+    display: none;
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 4px 2px;
+  }
+
+  .app-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .app-brand-tile {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    flex-shrink: 0;
+  }
+
+  .app-brand-wordmark {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: inherit;
+  }
+
+  .app-brand-accent {
+    font-weight: 500;
+    color: #93c5fd;
+  }
+
+  .app-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: inherit;
+  }
+
+  .app-live-pill {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(16, 163, 127, 0.18);
+    border: 1px solid rgba(16, 163, 127, 0.35);
+    color: #5eead4;
+  }
+
+  .app-subtitle {
+    font-size: 11px;
+    color: var(--app-muted);
+    margin-top: 2px;
+  }
+
+  .app-segmented {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--app-track);
+  }
+
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--app-muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 12px;
+    height: 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .seg-btn.is-active {
+    background: var(--app-card);
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .app-box {
+    border-radius: var(--app-radius);
+    background: var(--app-card);
+    border: 1px solid var(--app-border);
+  }
+
+  .insights-box {
+    padding: 12px 14px;
+  }
+
+  :global(.sim-insights-grid) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  :global(.sim-insight-col-head) {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  :global(.sim-insight-col-head.fast) {
+    color: var(--app-warn, var(--warn));
+  }
+
+  :global(.sim-insight-col-head.unused) {
+    color: var(--app-info, var(--info));
+  }
+
+  :global(.sim-insight-item) {
+    margin-top: 6px;
+  }
+
+  :global(.sim-insight-title) {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f5f5f7;
+    line-height: 1.3;
+  }
+
+  :global(.sim-insight-detail) {
+    font-size: 11px;
+    color: var(--app-muted);
+    margin-top: 1px;
+  }
+
+  :global(.sim-insight-empty) {
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+
+  /* Provider Tabs */
+  .provider-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  :global(.sim-ptab) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid var(--app-border);
+    background: transparent;
+    color: var(--app-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 0;
+  }
+
+  :global(.sim-ptab.is-active) {
+    background: var(--app-card);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  :global(.sim-ptab-icon) {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  :global(.sim-ptab-icon img) {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  :global(.sim-ptab[data-service='codex'] .sim-ptab-icon img) {
+    filter: invert(1);
+    transform: scale(1.65);
+  }
+
+  :global(.sim-ptab-dot) {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* Account Rows */
+  .accounts-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  :global(.sim-account-row) {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  :global(.sim-info-box) {
+    padding: 13px 14px;
+    border-radius: var(--app-radius);
+    border: 1px solid var(--app-border);
+    background: var(--app-quiet);
+    transition: background-color 0.35s ease, border-radius 0.25s ease;
+  }
+
+  :global(.sim-info-box.header-only) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  :global(.sim-info-box.header-only .sim-brand-head) {
+    margin-bottom: 0;
+  }
+
+  .pulsar-app.theme-providerColors :global(.sim-info-box),
+  .pulsar-app.theme-omarchyProviderColors :global(.sim-info-box) {
+    background: color-mix(in srgb, var(--accent) 20%, var(--app-quiet));
+  }
+
+  .pulsar-app.theme-providerColorsGlass :global(.sim-info-box),
+  .pulsar-app.theme-pulsarProviderColors :global(.sim-info-box) {
+    background: linear-gradient(
+      142deg,
+      color-mix(in srgb, var(--accent) 30%, var(--app-quiet)),
+      color-mix(in srgb, var(--accent) 11%, var(--app-card))
+    );
+  }
+
+  :global(.sim-brand-head) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  :global(.sim-vendor-icon) {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  :global(.sim-vendor-icon img) {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  :global(.sim-vendor-icon.is-codex img) {
+    width: 18px;
+    height: 18px;
+    filter: invert(1);
+    transform: scale(1.7);
+  }
+
+  :global(.sim-identity) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  :global(.sim-service-name) {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f5f5f7;
+    line-height: 1.2;
+  }
+
+  :global(.sim-account-email) {
+    font-size: 11px;
+    color: var(--app-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.sim-plan-pill) {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--app-muted);
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--app-border);
+    white-space: nowrap;
+  }
+
+  :global(.sim-detail-line) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    padding: 3.5px 0;
+    border-top: 1px solid var(--app-border);
+  }
+
+  :global(.sim-detail-line:first-child) {
+    border-top: 0;
+  }
+
+  :global(.sim-detail-label) {
+    color: var(--app-muted);
+    white-space: nowrap;
+  }
+
+  :global(.sim-detail-val) {
+    color: #f5f5f7;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.sim-date-toggle) {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #f5f5f7;
+    font-size: inherit;
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.24);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  :global(.sim-date-toggle:hover) {
+    color: var(--info);
+    border-bottom-color: var(--info);
+  }
+
+  /* Usage Meters Box */
+  :global(.sim-usage-box) {
+    padding: 13px 14px;
+    border-radius: var(--app-radius);
+    border: 1px solid var(--app-border);
+    background: var(--app-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+  }
+
+  :global(.sim-meter-head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  :global(.sim-meter-title) {
+    font-weight: 500;
+    color: #f5f5f7;
+  }
+
+  :global(.sim-meter-pct) {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  :global(.sim-track) {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--app-track);
+    margin: 5px 0;
+  }
+
+  :global(.sim-fill) {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.35s var(--ease-expo);
+  }
+
+  :global(.sim-tick) {
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 14px;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    transition: left 0.25s ease;
+  }
+
+  :global(.sim-meter-foot) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+
+  :global(.sim-meter-foot.fast) {
+    color: var(--app-warn, var(--warn));
+    font-weight: 600;
+  }
+
+  :global(.sim-meter-foot.unused) {
+    color: var(--app-info, var(--info));
+    font-weight: 600;
+  }
+
+  :global(.sim-gemini-group-title) {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--app-muted);
+    margin-bottom: 6px;
+  }
+
+  :global(.sim-gemini-pair) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  :global(.sim-amp-grid) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  :global(.sim-amp-label) {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #f5f5f7;
+  }
+
+  :global(.sim-amp-val) {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+
+  :global(.sim-amp-sub) {
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+
+  /* Footer */
+  .app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .footer-icons,
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .app-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--app-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .app-icon-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--app-border);
+  }
+
+  .footer-status {
+    font-size: 11px;
+    color: var(--app-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app-chip,
+  .app-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--app-card);
+    border: 1px solid var(--app-border);
+    color: #f5f5f7;
+  }
+
+  .app-chip-btn {
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .app-chip-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Subpages (History & Settings) */
+  .subpage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .history-provider-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--app-track);
+  }
+
+  .history-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .sim-range-pills {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--app-track);
+  }
+
+  .sim-range-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    background: transparent;
+    color: var(--app-muted);
+    cursor: pointer;
+  }
+
+  .sim-range-btn.is-active {
+    background: var(--app-card);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .sim-export-btn {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+  }
+
+  .sim-history-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  :global(.sim-kpi-box) {
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--app-card);
+    border: 1px solid var(--app-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  :global(.sim-kpi-label) {
+    font-size: 10px;
+    color: var(--app-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.sim-kpi-val) {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.sim-kpi-val.warn) {
+    color: var(--app-warn, var(--warn));
+  }
+
+  :global(.sim-kpi-val.info) {
+    color: var(--app-info, var(--info));
+  }
+
+  :global(.sim-kpi-sub) {
+    font-size: 10px;
+    color: var(--app-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sim-heatmap-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.sim-hm-row) {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) 56px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  :global(.sim-hm-row:hover) {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--app-border);
+  }
+
+  :global(.sim-hm-brand) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  :global(.sim-hm-brand img) {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  :global(.sim-hm-brand-name) {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.sim-hm-brand-sub) {
+    font-size: 9.5px;
+    color: var(--app-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.sim-hm-cells) {
+    display: grid;
+    grid-template-columns: repeat(var(--hm-cols, 12), minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  :global(.sim-hm-cell) {
+    height: 22px;
+    border-radius: 4px;
+    background: var(--hm-color);
+    opacity: var(--hm-alpha, 1);
+    border: 1px solid transparent;
+  }
+
+  :global(.sim-hm-cell.is-empty) {
+    background: transparent;
+    opacity: 1;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+
+  :global(.sim-hm-cell.is-partial) {
+    border-color: var(--hm-color);
+  }
+
+  :global(.sim-hm-peak) {
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .sim-heatmap-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--app-muted);
+    padding: 0 64px 0 138px;
+  }
+
+  .sim-burn-card {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(5, 7, 13, 0.55);
+    border: 1px solid var(--app-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sim-burn-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sim-burn-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  :global(.sim-burn-svg) {
+    width: 100%;
+    height: 102px;
+    display: block;
+    overflow: visible;
+  }
+
+  :global(.sim-hbar) {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  :global(.sim-hbar.is-selected .sim-hbar-fill) {
+    box-shadow: 0 0 0 1.5px #ffffff;
+  }
+
+  :global(.sim-hbar-fill.is-empty) {
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+
+  .history-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .history-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .history-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .history-card-sub {
+    font-size: 11px;
+    color: var(--app-muted);
+  }
+
+  .history-delta {
+    font-size: 11.5px;
+    color: var(--app-info, var(--info));
+    font-family: var(--font-mono);
+  }
+
+  .history-bars {
+    height: 150px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    align-items: end;
+    padding: 16px 8px 26px;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  :global(.sim-hbar) {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+  }
+
+  :global(.sim-hbar-fill) {
+    width: 100%;
+    max-width: 44px;
+    border-radius: 5px 5px 0 0;
+    background: var(--bar-color);
+    transition: height 0.45s var(--ease-expo);
+    position: relative;
+  }
+
+  :global(.sim-hbar-val) {
+    font-size: 10px;
+    color: var(--app-muted);
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+  }
+
+  :global(.sim-hbar-label) {
+    position: absolute;
+    bottom: -22px;
+    font-size: 10px;
+    color: var(--app-muted);
+    white-space: nowrap;
+  }
+
+  .history-table-wrap {
+    overflow-x: auto;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .history-table :global(th),
+  .history-table :global(td) {
+    padding: 6px 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .history-table :global(th:first-child),
+  .history-table :global(td:first-child) {
+    text-align: left;
+  }
+
+  .history-table :global(th) {
+    font-size: 10.5px;
+    color: var(--app-muted);
+    font-weight: 600;
+  }
+
+  .history-privacy-note {
+    font-size: 11px;
+    color: var(--app-muted);
+    text-align: left;
+    padding-inline: 4px;
+  }
+
+  /* Miniature 8-Theme Visual Chooser (ThemeChooser.swift) */
+  .mini-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  :global(.mini-theme-btn) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 10px;
+    border: 1px solid var(--app-border);
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  :global(.mini-theme-btn.is-active) {
+    border-color: var(--info);
+    background: rgba(79, 142, 247, 0.12);
+  }
+
+  :global(.mini-canvas) {
+    height: 44px;
+    border-radius: 6px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  :global(.mini-canvas-row) {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 4px;
+    height: 10px;
+  }
+
+  :global(.mini-cell-l),
+  :global(.mini-cell-r) {
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    padding: 0 3px;
+  }
+
+  :global(.mini-bar) {
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+  }
+
+  :global(.mini-theme-label) {
+    font-size: 11px;
+    font-weight: 500;
+    color: #f5f5f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  :global(.mini-theme-check) {
+    color: var(--info);
+    font-size: 11px;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .settings-card {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .settings-heading {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: #e4e7ef;
+  }
+
+  .setting-select {
+    background: var(--app-quiet);
+    border: 1px solid var(--app-border);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    color: #f5f5f7;
+  }
+
+  .setting-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--info);
+  }
+
+  .setting-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--app-muted);
+  }
+
+  .setting-note kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--app-border);
+    background: rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #ffffff;
+  }
+
+  @media (max-width: 960px) {
+    .fc-preset-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .sim-controls-footer {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .fc-preset-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fc-mission-brief {
+      display: none;
+    }
+    .sim-stage {
+      padding: 0 0.75rem 0.9rem;
+    }
+    .menubar-chrome {
+      margin: 0 -0.75rem 0.85rem;
+      padding: 0.45rem 0.75rem;
+    }
+    .mb-left .mb-muted {
+      display: none;
+    }
+    :global(.sim-account-row) {
+      grid-template-columns: 1fr;
+    }
+    :global(.sim-insights-grid),
+    .settings-grid {
+      grid-template-columns: 1fr;
+    }
+    .mini-theme-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .provider-tabs,
+    .history-provider-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-status {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    :global(.sim-gemini-pair) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulsar-app.is-pulsing,
+    .app-page {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type ServiceId = 'claude' | 'codex' | 'gemini' | 'grok' | 'amp';
+  type ThemeId =
+    | 'pulsarProviderColors'
+    | 'pulsar'
+    | 'omarchyProviderColors'
+    | 'omarchy'
+    | 'providerColorsGlass'
+    | 'glass'
+    | 'providerColors'
+    | 'flat';
+  type PresetId =
+    | 'sprint'
+    | 'multi'
+    | 'balanced'
+    | 'critical'
+    | 'resetEve'
+    | 'freshLaunch'
+    | 'grokOverdrive'
+    | 'compactDeck';
+
+  const PRESET_META: Record<
+    PresetId,
+    { elapsed: number; brief: string; compact?: boolean; placement?: 'top' | 'bottom'; relativeDates?: boolean }
+  > = {
+    sprint: {
+      elapsed: 52,
+      brief: 'Mid-week push · Claude & Grok burning ahead of pace',
+    },
+    multi: {
+      elapsed: 52,
+      brief: 'Personal + Work isolation · dual Claude & Codex accounts',
+    },
+    balanced: {
+      elapsed: 54,
+      brief: 'Nominal orbit · all 5 engines aligned with elapsed clock',
+    },
+    critical: {
+      elapsed: 86,
+      brief: 'Late-cycle crunch · multiple limits approaching exhaustion',
+    },
+    resetEve: {
+      elapsed: 91,
+      brief: 'Final 14 hours · huge unused quota + expiring reset vouchers',
+    },
+    freshLaunch: {
+      elapsed: 24,
+      brief: 'Day 1.7 post-reset · fresh fuel tanks & full credit pools',
+    },
+    grokOverdrive: {
+      elapsed: 46,
+      brief: 'Heavy xAI & AMP coding burst · Grok Build + Weekly running hot',
+    },
+    compactDeck: {
+      elapsed: 58,
+      brief: 'Compact header-only rows · relative dates · bottom Insights',
+      compact: true,
+      placement: 'bottom',
+      relativeDates: true,
+    },
+  };
+
+  const ALL_THEMES: { id: ThemeId; name: string; bg: string; card: string; tint: boolean; glass?: boolean }[] = [
+    { id: 'pulsarProviderColors', name: 'Pulsar + Spectrum', bg: '#05060a', card: '#111521', tint: true },
+    { id: 'pulsar', name: 'Pulsar', bg: '#05060a', card: '#111521', tint: false },
+    { id: 'omarchyProviderColors', name: 'Omarchy + Spectrum', bg: '#1a1b26', card: '#24283b', tint: true },
+    { id: 'omarchy', name: 'Omarchy', bg: '#1a1b26', card: '#24283b', tint: false },
+    { id: 'providerColorsGlass', name: 'Spectrum + Glass', bg: '#202638', card: 'rgba(255,255,255,0.14)', tint: true, glass: true },
+    { id: 'glass', name: 'Glass', bg: '#202638', card: 'rgba(255,255,255,0.14)', tint: false, glass: true },
+    { id: 'providerColors', name: 'Spectrum', bg: '#18181b', card: '#232327', tint: true },
+    { id: 'flat', name: 'Flat', bg: '#18181b', card: '#232327', tint: false },
+  ];
+
+  interface MeterSpec {
+    id: string;
+    title: string;
+    used: number;
+    windowType: 'weekly' | '5h';
+    resetLabel: string;
+    group?: 'Gemini Models' | 'Claude & GPT Partner';
+  }
+
+  interface AccountSpec {
+    id: string;
+    service: ServiceId;
+    name: string;
+    color: string;
+    icon: string;
+    email: string;
+    plan: string;
+    details: [string, string, string?][];
+    meters?: MeterSpec[];
+    ampCredits?: { title: string; value: string; sub?: string }[];
+    expiringReset?: { title: string; daysLeft: number };
+  }
+
+  interface InsightItem {
+    service: ServiceId;
+    accountId: string;
+    windowId?: string;
+    kind: 'fast' | 'unused';
+    title: string;
+    detail: string;
+    delta?: number;
+    runOutLabel?: string;
+  }
+
+  const SERVICE_META: Record<ServiceId, { name: string; color: string; icon: string }> = {
+    claude: { name: 'Claude', color: '#D97757', icon: '/icons/claude-icon.ico' },
+    codex: { name: 'ChatGPT / Codex', color: '#10A37F', icon: '/icons/codex-icon.png' },
+    gemini: { name: 'Gemini / Antigravity', color: '#4F8EF7', icon: '/icons/gemini-icon.png' },
+    grok: { name: 'Grok', color: '#B4C0D4', icon: '/icons/grok-icon.svg' },
+    amp: { name: 'AMP Code', color: '#A78BFA', icon: '/icons/amp-icon.png' },
+  };
+
+  function getPresetAccounts(preset: PresetId): AccountSpec[] {
+    const cfg = {
+      sprint: {
+        claudeSession: 34, claudeWeekly: 74, codexWeekly: 26, gptReserve: 12,
+        gemWeekly: 14, gem5h: 18, partWeekly: 28, part5h: 9,
+        grokWeekly: 64, grokBuild: 38, ampAgent: '$14.86 of $20.00 left', ampOrb: '528.6h of 750h',
+        ampPersonal: '$48.20', ampTeam: '$192.40', resetDays: 5, resetLabel: 'in 3d 8h',
+      },
+      multi: {
+        claudeSession: 34, claudeWeekly: 68, codexWeekly: 26, gptReserve: 12,
+        gemWeekly: 14, gem5h: 18, partWeekly: 28, part5h: 9,
+        grokWeekly: 64, grokBuild: 38, ampAgent: '$14.86 of $20.00 left', ampOrb: '528.6h of 750h',
+        ampPersonal: '$48.20', ampTeam: '$192.40', resetDays: 5, resetLabel: 'in 3d 8h',
+      },
+      balanced: {
+        claudeSession: 44, claudeWeekly: 54, codexWeekly: 51, gptReserve: 48,
+        gemWeekly: 50, gem5h: 46, partWeekly: 52, part5h: 45,
+        grokWeekly: 53, grokBuild: 49, ampAgent: '$10.40 of $20.00 left', ampOrb: '412.0h of 750h',
+        ampPersonal: '$48.20', ampTeam: '$192.40', resetDays: 0, resetLabel: 'in 3d 5h',
+      },
+      critical: {
+        claudeSession: 88, claudeWeekly: 96, codexWeekly: 91, gptReserve: 79,
+        gemWeekly: 84, gem5h: 72, partWeekly: 68, part5h: 44,
+        grokWeekly: 94, grokBuild: 89, ampAgent: '$0.42 of $20.00 left', ampOrb: '44.2h of 750h',
+        ampPersonal: '$2.15', ampTeam: '$14.80', resetDays: 3, resetLabel: 'in 23h',
+      },
+      resetEve: {
+        claudeSession: 24, claudeWeekly: 86, codexWeekly: 31, gptReserve: 8,
+        gemWeekly: 22, gem5h: 12, partWeekly: 19, part5h: 6,
+        grokWeekly: 41, grokBuild: 18, ampAgent: '$16.90 of $20.00 left', ampOrb: '618.4h of 750h',
+        ampPersonal: '$62.00', ampTeam: '$240.00', resetDays: 2, resetLabel: 'in 14h',
+      },
+      freshLaunch: {
+        claudeSession: 14, claudeWeekly: 18, codexWeekly: 16, gptReserve: 12,
+        gemWeekly: 15, gem5h: 9, partWeekly: 14, part5h: 4,
+        grokWeekly: 19, grokBuild: 15, ampAgent: '$19.64 of $20.00 left', ampOrb: '744.2h of 750h',
+        ampPersonal: '$50.00', ampTeam: '$250.00', resetDays: 0, resetLabel: 'in 5d 7h',
+      },
+      grokOverdrive: {
+        claudeSession: 18, claudeWeekly: 24, codexWeekly: 42, gptReserve: 18,
+        gemWeekly: 39, gem5h: 22, partWeekly: 31, part5h: 11,
+        grokWeekly: 82, grokBuild: 77, ampAgent: '$1.12 of $20.00 left', ampOrb: '184.5h of 750h',
+        ampPersonal: '$6.40', ampTeam: '$41.90', resetDays: 6, resetLabel: 'in 3d 18h',
+      },
+      compactDeck: {
+        claudeSession: 41, claudeWeekly: 72, codexWeekly: 34, gptReserve: 16,
+        gemWeekly: 29, gem5h: 21, partWeekly: 55, part5h: 14,
+        grokWeekly: 61, grokBuild: 48, ampAgent: '$9.10 of $20.00 left', ampOrb: '390.0h of 750h',
+        ampPersonal: '$36.80', ampTeam: '$158.00', resetDays: 4, resetLabel: 'in 2d 22h',
+      },
+    }[preset];
+
+    const base: AccountSpec[] = [
+      {
+        id: 'claude-primary',
+        service: 'claude',
+        name: 'Claude',
+        color: '#D97757',
+        icon: '/icons/claude-icon.ico',
+        email: 'taylor@orbital.dev',
+        plan: 'Max (20x)',
+        details: [
+          ['Subscription renewal', 'Dec 24, 2026', '14 days left'],
+          ['Weekly reset', 'Thu, Dec 10 · 6:00 PM', cfg.resetLabel],
+          ['Spend this month', preset === 'critical' ? '$32.40' : '$0.00'],
+          ['Usage credits', preset === 'critical' ? 'On · $67.60' : 'Off · $0'],
+          ['Cloud credits', preset === 'critical' ? '$42 of $250 left' : '$250 of $250 left'],
+        ],
+        meters: [
+          { id: 'session', title: 'Current session', used: cfg.claudeSession, windowType: '5h', resetLabel: 'in 2h 18m' },
+          { id: 'weekly-all', title: 'All models · weekly', used: cfg.claudeWeekly, windowType: 'weekly', resetLabel: cfg.resetLabel },
+          { id: 'weekly-fable', title: 'Fable · weekly', used: Math.max(4, Math.round(cfg.claudeWeekly * 0.34)), windowType: 'weekly', resetLabel: cfg.resetLabel },
+        ],
+      },
+      {
+        id: 'codex-primary',
+        service: 'codex',
+        name: 'ChatGPT / Codex',
+        color: '#10A37F',
+        icon: '/icons/codex-icon.png',
+        email: 'taylor@orbital.dev',
+        plan: 'Pro',
+        details: [
+          ['Subscription renewal', 'Dec 19, 2026', '9 days left'],
+          ['Weekly reset', 'Fri, Dec 11 · 9:00 AM', cfg.resetLabel],
+          ['Manual resets', cfg.resetDays ? '2 available' : 'None available'],
+          ...(cfg.resetDays ? [['Full reset 1', `Expires Dec ${7 + cfg.resetDays} · ${cfg.resetDays}d`, `${cfg.resetDays} days left`] as [string, string, string]] : []),
+          ['Codex credits', preset === 'critical' ? '18 remaining' : '420 remaining'],
+        ],
+        meters: [
+          { id: 'codex-wk', title: 'Codex · weekly', used: cfg.codexWeekly, windowType: 'weekly', resetLabel: cfg.resetLabel },
+          { id: 'gpt-res', title: 'GPT reserve · weekly', used: cfg.gptReserve, windowType: 'weekly', resetLabel: cfg.resetLabel },
+        ],
+        expiringReset: cfg.resetDays ? { title: 'Full reset 1', daysLeft: cfg.resetDays } : undefined,
+      },
+      {
+        id: 'gemini-primary',
+        service: 'gemini',
+        name: 'Gemini / Antigravity',
+        color: '#4F8EF7',
+        icon: '/icons/gemini-icon.png',
+        email: 'taylor@orbital.dev',
+        plan: 'Ultra',
+        details: [
+          ['Subscription renewal', 'Jan 1, 2027', '22 days left'],
+          ['Gemini reset', 'Thu, Dec 10 · 8:00 PM', cfg.resetLabel],
+          ['Partner reset', 'Thu, Dec 10 · 8:00 PM', cfg.resetLabel],
+          ['Allowance', 'Separate Google quota'],
+        ],
+        meters: [
+          { id: 'gem-wk', title: 'Weekly', used: cfg.gemWeekly, windowType: 'weekly', resetLabel: cfg.resetLabel, group: 'Gemini Models' },
+          { id: 'gem-5h', title: '5-hour session', used: cfg.gem5h, windowType: '5h', resetLabel: 'in 3h 40m', group: 'Gemini Models' },
+          { id: 'part-wk', title: 'Weekly', used: cfg.partWeekly, windowType: 'weekly', resetLabel: cfg.resetLabel, group: 'Claude & GPT Partner' },
+          { id: 'part-5h', title: '5-hour session', used: cfg.part5h, windowType: '5h', resetLabel: 'in 4h 12m', group: 'Claude & GPT Partner' },
+        ],
+      },
+      {
+        id: 'grok-primary',
+        service: 'grok',
+        name: 'Grok',
+        color: '#B4C0D4',
+        icon: '/icons/grok-icon.svg',
+        email: 'taylor@orbital.dev',
+        plan: 'SuperGrok',
+        details: [
+          ['Subscription renewal', 'Dec 28, 2026', '18 days left'],
+          ['Weekly reset', 'Fri, Dec 11 · 12:00 PM', cfg.resetLabel],
+          ['Extra credits', preset === 'grokOverdrive' ? '$4.10 remaining' : '$24.50 remaining'],
+          ['Source', 'grok.com/dashboard/usage'],
+        ],
+        meters: [
+          {
+            id: 'grok-weekly',
+            title: 'Grok · Weekly',
+            used: cfg.grokWeekly,
+            windowType: 'weekly',
+            resetLabel: cfg.resetLabel,
+          },
+          {
+            id: 'grok-build',
+            title: 'Grok Build Models',
+            used: cfg.grokBuild,
+            windowType: 'weekly',
+            resetLabel: cfg.resetLabel,
+          },
+        ],
+      },
+      {
+        id: 'amp-primary',
+        service: 'amp',
+        name: 'AMP Code',
+        color: '#A78BFA',
+        icon: '/icons/amp-icon.png',
+        email: 'taylor@orbital.dev',
+        plan: 'Megawatt',
+        details: [
+          ['Subscription renewal', 'Dec 22, 2026', '12 days left'],
+          ['Workspace', 'Orbital Labs'],
+          ['Agent usage', cfg.ampAgent],
+          ['Orb hours', cfg.ampOrb],
+          ['Shown as', 'Credit balance · USD'],
+        ],
+        ampCredits: [
+          { title: 'Personal credits', value: cfg.ampPersonal, sub: 'Individual balance' },
+          { title: 'Orbital Labs', value: cfg.ampTeam, sub: 'Shared workspace' },
+        ],
+      },
+    ];
+
+    if (preset === 'multi') {
+      base.splice(1, 0, {
+        id: 'claude-work',
+        service: 'claude',
+        name: 'Claude',
+        color: '#D97757',
+        icon: '/icons/claude-icon.ico',
+        email: 'taylor@acme-aerospace.io',
+        plan: 'Team',
+        details: [
+          ['Weekly reset', 'Sat, Dec 12 · 12:00 PM', 'in 4d 20h'],
+          ['Spend this month', '$18.40'],
+          ['Usage credits', 'On · $81.60'],
+        ],
+        meters: [
+          { id: 'work-session', title: 'Current session', used: 22, windowType: '5h', resetLabel: 'in 3h 05m' },
+          { id: 'work-weekly', title: 'All models · weekly', used: 19, windowType: 'weekly', resetLabel: 'in 4d 20h' },
+        ],
+      });
+      base.splice(3, 0, {
+        id: 'codex-work',
+        service: 'codex',
+        name: 'ChatGPT / Codex',
+        color: '#10A37F',
+        icon: '/icons/codex-icon.png',
+        email: 'eng@acme-aerospace.io',
+        plan: 'Business',
+        details: [
+          ['Weekly reset', 'Mon, Dec 14 · 8:00 AM', 'in 6d 12h'],
+          ['Manual resets', '1 available'],
+          ['Codex credits', 'Unlimited'],
+        ],
+        meters: [
+          { id: 'work-codex-wk', title: 'Codex · weekly', used: 71, windowType: 'weekly', resetLabel: 'in 6d 12h' },
+          { id: 'work-gpt-res', title: 'GPT reserve · weekly', used: 33, windowType: 'weekly', resetLabel: 'in 6d 12h' },
+        ],
+      });
+    }
+
+    return base;
+  }
+
+  const HISTORY_DATA: Record<
+    ServiceId,
+    {
+      title: string;
+      sub: string;
+      delta: string;
+      headers: string[];
+      unit: string;
+      bars: { week: string; value: number; max: number; label: string; cols: string[] }[];
+    }
+  > = {
+    amp: {
+      title: 'AMP recorded cost',
+      sub: 'USD · current week is partial · includes covered & paid credits',
+      delta: 'Last full week: -$14.20 vs prior week',
+      headers: ['Week', 'Recorded cost', 'Tokens', 'Included Orb hrs'],
+      unit: 'USD',
+      bars: [
+        { week: 'Oct 19', value: 42.1, max: 75, label: '$42', cols: ['Oct 19', '$42.10', '18.4M', '41.2h'] },
+        { week: 'Oct 26', value: 58.6, max: 75, label: '$59', cols: ['Oct 26', '$58.60', '26.1M', '52.8h'] },
+        { week: 'Nov 2', value: 36.4, max: 75, label: '$36', cols: ['Nov 2', '$36.40', '15.9M', '33.5h'] },
+        { week: 'Nov 9', value: 64.8, max: 75, label: '$65', cols: ['Nov 9', '$64.80', '29.7M', '60.1h'] },
+        { week: 'Nov 16', value: 51.2, max: 75, label: '$51', cols: ['Nov 16', '$51.20', '22.3M', '46.4h'] },
+        { week: 'Nov 23', value: 69.5, max: 75, label: '$70', cols: ['Nov 23', '$69.50', '31.8M', '64.9h'] },
+        { week: 'Nov 30', value: 55.3, max: 75, label: '$55', cols: ['Nov 30', '$55.30', '24.6M', '49.0h'] },
+        { week: 'Dec 7', value: 28.4, max: 75, label: '$28', cols: ['Dec 7 · so far', '$28.40', '12.1M', '24.6h'] },
+      ],
+    },
+    claude: {
+      title: 'Peak observed limit usage · Weekly all models',
+      sub: 'Highest quota percentage seen each calendar week (sampled locally every 15m)',
+      delta: '26-week local retention active',
+      headers: ['Week', 'Peak used', 'Readings', 'Observed coverage'],
+      unit: '%',
+      bars: [
+        { week: 'Oct 19', value: 68, max: 100, label: '68%', cols: ['Oct 19', '68%', '412', 'Oct 19 – Oct 25'] },
+        { week: 'Oct 26', value: 84, max: 100, label: '84%', cols: ['Oct 26', '84%', '468', 'Oct 26 – Nov 1'] },
+        { week: 'Nov 2', value: 79, max: 100, label: '79%', cols: ['Nov 2', '79%', '451', 'Nov 2 – Nov 8'] },
+        { week: 'Nov 9', value: 96, max: 100, label: '96%', cols: ['Nov 9', '96%', '502', 'Nov 9 – Nov 15'] },
+        { week: 'Nov 16', value: 62, max: 100, label: '62%', cols: ['Nov 16', '62%', '390', 'Nov 16 – Nov 22'] },
+        { week: 'Nov 23', value: 91, max: 100, label: '91%', cols: ['Nov 23', '91%', '489', 'Nov 23 – Nov 29'] },
+        { week: 'Nov 30', value: 88, max: 100, label: '88%', cols: ['Nov 30', '88%', '476', 'Nov 30 – Dec 6'] },
+        { week: 'Dec 7', value: 74, max: 100, label: '74%', cols: ['Dec 7 · so far', '74%', '214', 'Dec 7 – Dec 7'] },
+      ],
+    },
+    codex: {
+      title: 'Peak observed limit usage · Codex Weekly',
+      sub: 'Observed weekly quota peaks · quota reset drops automatically preserved',
+      delta: '2 manual full resets untouched',
+      headers: ['Week', 'Peak used', 'Readings', 'Observed coverage'],
+      unit: '%',
+      bars: [
+        { week: 'Oct 19', value: 44, max: 100, label: '44%', cols: ['Oct 19', '44%', '398', 'Oct 19 – Oct 25'] },
+        { week: 'Oct 26', value: 52, max: 100, label: '52%', cols: ['Oct 26', '52%', '440', 'Oct 26 – Nov 1'] },
+        { week: 'Nov 2', value: 38, max: 100, label: '38%', cols: ['Nov 2', '38%', '410', 'Nov 2 – Nov 8'] },
+        { week: 'Nov 9', value: 71, max: 100, label: '71%', cols: ['Nov 9', '71%', '488', 'Nov 9 – Nov 15'] },
+        { week: 'Nov 16', value: 65, max: 100, label: '65%', cols: ['Nov 16', '65%', '435', 'Nov 16 – Nov 22'] },
+        { week: 'Nov 23', value: 49, max: 100, label: '49%', cols: ['Nov 23', '49%', '452', 'Nov 23 – Nov 29'] },
+        { week: 'Nov 30', value: 58, max: 100, label: '58%', cols: ['Nov 30', '58%', '470', 'Nov 30 – Dec 6'] },
+        { week: 'Dec 7', value: 26, max: 100, label: '26%', cols: ['Dec 7 · so far', '26%', '214', 'Dec 7 – Dec 7'] },
+      ],
+    },
+    grok: {
+      title: 'Peak observed limit usage · Grok Weekly',
+      sub: 'Weekly SuperGrok & Build Models peaks read from grok.com/dashboard/usage',
+      delta: 'Isolated persistent Grok sign-in window',
+      headers: ['Week', 'Peak used', 'Readings', 'Observed coverage'],
+      unit: '%',
+      bars: [
+        { week: 'Oct 19', value: 54, max: 100, label: '54%', cols: ['Oct 19', '54%', '374', 'Oct 19 – Oct 25'] },
+        { week: 'Oct 26', value: 72, max: 100, label: '72%', cols: ['Oct 26', '72%', '448', 'Oct 26 – Nov 1'] },
+        { week: 'Nov 2', value: 61, max: 100, label: '61%', cols: ['Nov 2', '61%', '422', 'Nov 2 – Nov 8'] },
+        { week: 'Nov 9', value: 89, max: 100, label: '89%', cols: ['Nov 9', '89%', '496', 'Nov 9 – Nov 15'] },
+        { week: 'Nov 16', value: 47, max: 100, label: '47%', cols: ['Nov 16', '47%', '401', 'Nov 16 – Nov 22'] },
+        { week: 'Nov 23', value: 78, max: 100, label: '78%', cols: ['Nov 23', '78%', '465', 'Nov 23 – Nov 29'] },
+        { week: 'Nov 30', value: 83, max: 100, label: '83%', cols: ['Nov 30', '83%', '479', 'Nov 30 – Dec 6'] },
+        { week: 'Dec 7', value: 64, max: 100, label: '64%', cols: ['Dec 7 · so far', '64%', '214', 'Dec 7 – Dec 7'] },
+      ],
+    },
+    gemini: {
+      title: 'Peak observed limit usage · Gemini Weekly',
+      sub: 'Antigravity CLI local quota snapshots (zero prompt traffic)',
+      delta: 'Separate partner model bucket tracked',
+      headers: ['Week', 'Peak used', 'Readings', 'Observed coverage'],
+      unit: '%',
+      bars: [
+        { week: 'Oct 19', value: 31, max: 100, label: '31%', cols: ['Oct 19', '31%', '312', 'Oct 19 – Oct 25'] },
+        { week: 'Oct 26', value: 48, max: 100, label: '48%', cols: ['Oct 26', '48%', '392', 'Oct 26 – Nov 1'] },
+        { week: 'Nov 2', value: 55, max: 100, label: '55%', cols: ['Nov 2', '55%', '418', 'Nov 2 – Nov 8'] },
+        { week: 'Nov 9', value: 42, max: 100, label: '42%', cols: ['Nov 9', '42%', '440', 'Nov 9 – Nov 15'] },
+        { week: 'Nov 16', value: 61, max: 100, label: '61%', cols: ['Nov 16', '61%', '425', 'Nov 16 – Nov 22'] },
+        { week: 'Nov 23', value: 39, max: 100, label: '39%', cols: ['Nov 23', '39%', '430', 'Nov 23 – Nov 29'] },
+        { week: 'Nov 30', value: 46, max: 100, label: '46%', cols: ['Nov 30', '46%', '462', 'Nov 30 – Dec 6'] },
+        { week: 'Dec 7', value: 14, max: 100, label: '14%', cols: ['Dec 7 · so far', '14%', '214', 'Dec 7 – Dec 7'] },
+      ],
+    },
+  };
+
+  const state = {
+    preset: 'sprint' as PresetId,
+    theme: 'pulsarProviderColors' as ThemeId,
+    layout: 'onePage' as 'onePage' | 'tabs',
+    selectedTab: 'claude' as ServiceId,
+    historyTab: 'all' as 'all' | ServiceId,
+    historyRange: 12 as 8 | 12 | 26,
+    historySelectedIdx: -1,
+    page: 'usage' as 'usage' | 'history' | 'settings',
+    elapsedWeekly: 52,
+    showUsed: true,
+    showDetails: true,
+    relativeDates: false,
+    invertedDates: new Set<string>(),
+    showInsights: true,
+    insightsPlacement: 'top' as 'top' | 'bottom',
+    aheadThreshold: 10,
+    behindThreshold: 15,
+    badgeEnabled: true,
+  };
+
+  const pulsarWin = document.getElementById('pulsar-window');
+  const subtitleEl = document.getElementById('sim-subtitle');
+  const insightsTopEl = document.getElementById('sim-insights-top');
+  const insightsBottomEl = document.getElementById('sim-insights-bottom');
+  const tabsEl = document.getElementById('sim-provider-tabs');
+  const accountsEl = document.getElementById('sim-accounts-list');
+  const modeLabelEl = document.getElementById('sim-btn-mode-label');
+  const dotEl = document.getElementById('sim-menubar-dot');
+  const elapsedSlider = document.getElementById('sim-elapsed-slider') as HTMLInputElement | null;
+  const elapsedReadout = document.getElementById('sim-elapsed-readout');
+
+  const pageUsage = document.getElementById('sim-page-usage');
+  const pageHistory = document.getElementById('sim-page-history');
+  const pageSettings = document.getElementById('sim-page-settings');
+  const outerThemeGroup = document.getElementById('sim-outer-theme-group');
+  const controlsFooter = document.getElementById('sim-controls-footer');
+
+  function formatRunOut(used: number, elapsedPct: number, windowHours = 168): string {
+    if (used >= 100) return 'limit reached';
+    if (used <= 0 || elapsedPct <= 0) return 'later this cycle';
+    const remainingHours = ((100 - used) / used) * ((elapsedPct / 100) * windowHours);
+    if (remainingHours < 1) {
+      const mins = Math.max(5, Math.round(remainingHours * 60));
+      return `~${mins}m left at this pace`;
+    }
+    const hours = Math.max(1, Math.round(remainingHours));
+    if (hours < 24) return `~${hours}h left at this pace`;
+    const days = Math.floor(hours / 24);
+    const remH = hours % 24;
+    return remH > 0 ? `runs out in ~${days}d ${remH}h` : `runs out in ~${days}d`;
+  }
+
+  function computeInsights(accounts: AccountSpec[]): InsightItem[] {
+    const items: InsightItem[] = [];
+    for (const acc of accounts) {
+      if (acc.meters) {
+        for (const m of acc.meters) {
+          const elapsed = m.windowType === 'weekly' ? state.elapsedWeekly : 48;
+          const delta = Math.round(m.used - elapsed);
+          const displayName = m.title.toLowerCase().startsWith(acc.name.toLowerCase())
+            ? m.title
+            : `${acc.name} · ${m.title}`;
+          if (delta >= state.aheadThreshold) {
+            const runOut = formatRunOut(m.used, elapsed, m.windowType === 'weekly' ? 168 : 5);
+            items.push({
+              service: acc.service,
+              accountId: acc.id,
+              windowId: m.id,
+              kind: 'fast',
+              title: `${displayName} is ${delta} pts ahead of pace`,
+              detail: `${acc.email} · ${runOut}`,
+              delta,
+              runOutLabel: runOut,
+            });
+          } else if (delta <= -state.behindThreshold && elapsed >= 20 && m.windowType === 'weekly') {
+            items.push({
+              service: acc.service,
+              accountId: acc.id,
+              windowId: m.id,
+              kind: 'unused',
+              title: `${displayName} is ${Math.abs(delta)} pts behind pace`,
+              detail: `${acc.email} · ${Math.round(m.used)}% used · resets ${m.resetLabel}`,
+              delta,
+            });
+          }
+        }
+      }
+      if (acc.expiringReset && acc.expiringReset.daysLeft <= 7) {
+        items.push({
+          service: acc.service,
+          accountId: acc.id,
+          kind: 'unused',
+          title: `${acc.name} ${acc.expiringReset.title} expires in ${acc.expiringReset.daysLeft}d`,
+          detail: `${acc.email} · manual reset voucher still unused`,
+        });
+      }
+    }
+    return items;
+  }
+
+  function renderMeterHTML(m: MeterSpec, color: string, insight?: InsightItem): string {
+    const elapsed = m.windowType === 'weekly' ? state.elapsedWeekly : 48;
+    const displayPct = state.showUsed ? m.used : 100 - m.used;
+    const tickPos = state.showUsed ? elapsed : 100 - elapsed;
+    const delta = Math.round(m.used - elapsed);
+
+    let footClass = '';
+    let statusText = 'On track';
+    let caption = `Resets ${m.resetLabel}`;
+
+    if (insight?.kind === 'fast') {
+      footClass = 'fast';
+      statusText = `↗ ${Math.abs(delta)} pts ahead`;
+      caption = insight.runOutLabel ? insight.runOutLabel[0].toUpperCase() + insight.runOutLabel.slice(1) : caption;
+    } else if (insight?.kind === 'unused') {
+      footClass = 'unused';
+      statusText = `↘ ${Math.abs(delta)} pts behind`;
+    }
+
+    return `
+      <div class="sim-meter">
+        <div class="sim-meter-head">
+          <span class="sim-meter-title">${m.title}</span>
+          <span class="sim-meter-pct tabular">${Math.round(displayPct)}%</span>
+        </div>
+        <div class="sim-track">
+          <div class="sim-fill" style="width:${displayPct}%;--accent:${color};"></div>
+          <div class="sim-tick" style="left:calc(${tickPos}% - 1px);" title="On-pace marker (${Math.round(tickPos)}%)"></div>
+        </div>
+        <div class="sim-meter-foot ${footClass}">
+          <span>${caption}</span>
+          <span>${statusText}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function syncTopThemePills() {
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-pick]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.themePick === state.theme);
+    });
+  }
+
+  let miniThemeRendered = false;
+  let lastMiniTheme: ThemeId | null = null;
+
+  function renderMiniThemeChooser() {
+    const grid = document.getElementById('sim-mini-theme-grid');
+    if (!grid) return;
+    if (!miniThemeRendered) {
+      const colors = ['#D97757', '#10A37F', '#4F8EF7'];
+      const widths = [70, 38, 82];
+      grid.innerHTML = ALL_THEMES.map((t) => {
+        const rows = colors
+          .map(
+            (c, i) => `
+          <div class="mini-canvas-row">
+            <div class="mini-cell-l" style="background:${t.tint ? `color-mix(in srgb, ${c} 28%, ${t.card})` : t.card};${t.glass ? 'border:1px solid rgba(255,255,255,0.22);' : ''}"></div>
+            <div class="mini-cell-r" style="background:${t.card};${t.glass ? 'border:1px solid rgba(255,255,255,0.22);' : ''}">
+              <div class="mini-bar" style="background:linear-gradient(90deg, ${c} ${widths[i]}%, rgba(255,255,255,0.12) ${widths[i]}%);"></div>
+            </div>
+          </div>`,
+          )
+          .join('');
+        return `
+        <button type="button" class="mini-theme-btn ${state.theme === t.id ? 'is-active' : ''}" data-mini-theme="${t.id}">
+          <div class="mini-canvas" style="background:${t.bg};${t.id.startsWith('pulsar') ? "background-image:url('/icons/pulsar-space.svg');background-size:cover;" : ''}">${rows}</div>
+          <div class="mini-theme-label">
+            <span>${t.name}</span>
+            <span class="mini-theme-check">${state.theme === t.id ? '✓' : ''}</span>
+          </div>
+        </button>
+      `;
+      }).join('');
+
+      grid.querySelectorAll<HTMLButtonElement>('[data-mini-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.miniTheme as ThemeId;
+          syncTopThemePills();
+          render();
+        });
+      });
+      miniThemeRendered = true;
+      lastMiniTheme = state.theme;
+      return;
+    }
+
+    if (lastMiniTheme === state.theme) return;
+    lastMiniTheme = state.theme;
+    grid.querySelectorAll<HTMLButtonElement>('[data-mini-theme]').forEach((btn) => {
+      const active = btn.dataset.miniTheme === state.theme;
+      btn.classList.toggle('is-active', active);
+      const check = btn.querySelector('.mini-theme-check');
+      if (check) check.textContent = active ? '✓' : '';
+    });
+  }
+
+  function buildRangeSeries(svc: ServiceId, range: 8 | 12 | 26) {
+    const base = HISTORY_DATA[svc];
+    const extraWeeks = range - base.bars.length;
+    const out: { week: string; value: number | null; max: number; label: string; resets: number; cols: string[] }[] = [];
+    const monthNames = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
+    for (let i = extraWeeks; i > 0; i--) {
+      const idx = extraWeeks - i;
+      const isGap = i === 10;
+      const month = monthNames[Math.min(monthNames.length - 1, Math.floor(idx / 4))];
+      const day = 1 + ((idx * 7) % 28);
+      const wk = `${month} ${day}`;
+      if (isGap) {
+        out.push({
+          week: wk,
+          value: null,
+          max: base.bars[0].max,
+          label: '—',
+          resets: 0,
+          cols: [wk, 'Not recorded', '—', '—'],
+        });
+      } else {
+        const seed = (idx * 19 + svc.charCodeAt(0) * 13) % 58;
+        const val = svc === 'amp' ? Number((26 + seed * 0.72).toFixed(2)) : Math.min(98, 28 + seed);
+        const lbl = svc === 'amp' ? `$${Math.round(val)}` : `${Math.round(val)}%`;
+        out.push({
+          week: wk,
+          value: val,
+          max: base.bars[0].max,
+          label: lbl,
+          resets: svc === 'amp' ? 0 : (seed % 3 === 0 ? 2 : 1),
+          cols: svc === 'amp'
+            ? [wk, `$${val.toFixed(2)}`, `${(val * 0.43).toFixed(1)}M`, `${(val * 0.88).toFixed(1)}h`]
+            : [wk, `${Math.round(val)}%`, String(340 + seed * 3), `${wk} – +6d`],
+        });
+      }
+    }
+    for (const b of base.bars) {
+      out.push({ ...b, resets: svc === 'amp' ? 0 : (b.value >= 75 ? 2 : 1) });
+    }
+    return out.slice(-range);
+  }
+
+  function renderBurnSVG(svc: ServiceId, peak: number, resets: number, color: string): string {
+    const W = 560;
+    const H = 86;
+    const padT = 8;
+    const padB = 16;
+    const plotH = H - padT - padB;
+    const rawPts: [number, number, boolean][] = [
+      [0.02, 8, false],
+      [0.14, Math.round(peak * 0.42), false],
+      [0.27, Math.round(peak * 0.76), false],
+      [0.36, Math.round(peak * 0.92), false],
+      [0.39, 9, true],
+      [0.54, Math.round(peak * 0.55), false],
+      [0.71, peak, false],
+      [0.76, resets > 1 ? 14 : Math.round(peak * 0.95), resets > 1],
+      [0.92, Math.round(peak * 0.68), false],
+    ];
+    const pts = rawPts.map(([ox, u, drop]) => ({
+      x: (ox * W).toFixed(1),
+      y: (padT + (1 - Math.min(100, u) / 100) * plotH).toFixed(1),
+      drop,
+    }));
+    const line = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const area = `${pts[0].x},${padT + plotH} ${line} ${pts[pts.length - 1].x},${padT + plotH}`;
+    const drops = pts
+      .filter((p) => p.drop)
+      .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--warn)" stroke="#0b0e16" stroke-width="1.2" />`)
+      .join('');
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+      .map((d, i) => `<text x="${(i / 6 * (W - 24) + 12).toFixed(1)}" y="${H - 2}" fill="var(--app-muted)" font-size="9" text-anchor="middle">${d}</text>`)
+      .join('');
+    return `<svg class="sim-burn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${SERVICE_META[svc].name} intra-week burn curve"><line x1="0" y1="${padT}" x2="${W}" y2="${padT}" stroke="rgba(255,255,255,0.09)" stroke-dasharray="3 3" /><line x1="0" y1="${(padT + plotH / 2).toFixed(1)}" x2="${W}" y2="${(padT + plotH / 2).toFixed(1)}" stroke="rgba(255,255,255,0.09)" stroke-dasharray="3 3" /><line x1="0" y1="${padT + plotH}" x2="${W}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.14)" /><polygon points="${area}" fill="${color}" fill-opacity="0.18" /><polyline points="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />${drops}${days}</svg>`;
+  }
+
+  function renderHistory() {
+    const barWrap = document.getElementById('sim-history-providers');
+    const kpisEl = document.getElementById('sim-history-kpis');
+    const overviewEl = document.getElementById('sim-history-overview');
+    const overviewTitleEl = document.getElementById('sim-overview-title');
+    const heatmapRowsEl = document.getElementById('sim-heatmap-rows');
+    const heatmapAxisEl = document.getElementById('sim-heatmap-axis');
+    const detailEl = document.getElementById('sim-history-detail');
+    const titleEl = document.getElementById('sim-history-title');
+    const subEl = document.getElementById('sim-history-sub');
+    const deltaEl = document.getElementById('sim-history-delta');
+    const barsEl = document.getElementById('sim-history-bars');
+    const burnCardEl = document.getElementById('sim-burn-card');
+    const burnTitleEl = document.getElementById('sim-burn-title');
+    const burnBadgeEl = document.getElementById('sim-burn-badge');
+    const burnSvgWrap = document.getElementById('sim-burn-svg-wrap');
+    const theadEl = document.getElementById('sim-history-thead');
+    const tbodyEl = document.getElementById('sim-history-tbody');
+
+    document.querySelectorAll<HTMLButtonElement>('[data-hist-range]').forEach((b) => {
+      b.classList.toggle('is-active', Number(b.dataset.histRange) === state.historyRange);
+    });
+
+    if (barWrap) {
+      const allBtn = `<button type="button" class="sim-ptab ${state.historyTab === 'all' ? 'is-active' : ''}" data-hist-svc="all"><span>All</span></button>`;
+      const svcBtns = (['claude', 'codex', 'gemini', 'grok', 'amp'] as ServiceId[])
+        .map((svc) => {
+          const meta = SERVICE_META[svc];
+          return `<button type="button" class="sim-ptab ${state.historyTab === svc ? 'is-active' : ''}" data-service="${svc}" data-hist-svc="${svc}">
+            <span class="sim-ptab-icon"><img src="${meta.icon}" alt="" /></span>
+            <span>${meta.name.split(' / ')[0]}</span>
+          </button>`;
+        })
+        .join('');
+      barWrap.innerHTML = allBtn + svcBtns;
+      barWrap.querySelectorAll<HTMLButtonElement>('[data-hist-svc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.historyTab = btn.dataset.histSvc as 'all' | ServiceId;
+          state.historySelectedIdx = -1;
+          renderHistory();
+        });
+      });
+    }
+
+    const planPrices: Record<ServiceId, number> = { claude: 100, codex: 20, gemini: 20, grok: 30, amp: 0 };
+
+    if (state.historyTab === 'all') {
+      if (overviewEl) overviewEl.hidden = false;
+      if (detailEl) detailEl.hidden = true;
+      const ampSeries = buildRangeSeries('amp', state.historyRange);
+      const ampVals = ampSeries.map((b) => b.value).filter((v): v is number => v != null);
+      const ampAvg = ampVals.length ? ampVals.reduce((s, v) => s + v, 0) / ampVals.length : 0;
+      const estMonthly = 170 + ampAvg * 4.33;
+
+      if (kpisEl) {
+        kpisEl.innerHTML = [
+          ['Range', `${state.historyRange} weeks`, 'Monday – Sunday', ''],
+          ['Tracked series', '5 / 5', 'All engines active', ''],
+          ['Local snapshots', (state.historyRange * 412).toLocaleString(), '15m · reset-safe', ''],
+          ['Est. monthly spend', `$${estMonthly.toFixed(0)}/mo`, `Plans $170 + AMP ~$${(ampAvg * 4.33).toFixed(0)}`, 'info'],
+        ]
+          .map(([l, v, s, c]) => `<div class="sim-kpi-box"><span class="sim-kpi-label">${l}</span><span class="sim-kpi-val ${c}">${v}</span><span class="sim-kpi-sub">${s}</span></div>`)
+          .join('');
+      }
+      if (overviewTitleEl) overviewTitleEl.textContent = `${state.historyRange}-week peak intensity`;
+      if (heatmapRowsEl) {
+        heatmapRowsEl.innerHTML = (['claude', 'codex', 'gemini', 'grok', 'amp'] as ServiceId[])
+          .map((svc) => {
+            const meta = SERVICE_META[svc];
+            const series = buildRangeSeries(svc, state.historyRange);
+            const vals = series.map((b) => b.value).filter((v): v is number => v != null);
+            const maxVal = svc === 'amp' ? Math.max(1, ...vals) : 100;
+            const peak = vals.length ? Math.max(...vals) : 0;
+            const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
+            const peakStr = svc === 'amp' ? `$${peak.toFixed(2)}` : `${Math.round(peak)}%`;
+            const sub = svc === 'amp' ? `$${avg.toFixed(0)}/wk avg` : `$${planPrices[svc]}/mo · avg ${Math.round(avg)}%`;
+            const cells = series
+              .map((b, idx) => {
+                const isPartial = idx === series.length - 1;
+                if (b.value == null) return `<span class="sim-hm-cell is-empty" title="${meta.name} · ${b.week}: Not recorded (offline)"></span>`;
+                const alpha = (0.18 + Math.min(1, b.value / maxVal) * 0.82).toFixed(2);
+                return `<span class="sim-hm-cell ${isPartial ? 'is-partial' : ''}" style="--hm-color:${meta.color};--hm-alpha:${alpha};" title="${meta.name} · ${b.week}: ${b.label}"></span>`;
+              })
+              .join('');
+            return `<button type="button" class="sim-hm-row" data-hm-open="${svc}">
+              <div class="sim-hm-brand"><img src="${meta.icon}" alt="" /><div><div class="sim-hm-brand-name">${meta.name.split(' / ')[0]}</div><div class="sim-hm-brand-sub">${sub}</div></div></div>
+              <div class="sim-hm-cells" style="--hm-cols:${state.historyRange};">${cells}</div>
+              <div class="sim-hm-peak tabular">${peakStr}</div>
+            </button>`;
+          })
+          .join('');
+        heatmapRowsEl.querySelectorAll<HTMLButtonElement>('[data-hm-open]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.historyTab = btn.dataset.hmOpen as ServiceId;
+            state.historySelectedIdx = -1;
+            renderHistory();
+          });
+        });
+      }
+      if (heatmapAxisEl) {
+        const sample = buildRangeSeries('claude', state.historyRange);
+        const mid = sample[Math.floor(sample.length / 2)]?.week ?? '';
+        heatmapAxisEl.innerHTML = `<span>${sample[0]?.week ?? ''}</span><span>${mid}</span><span>This week</span>`;
+      }
+      return;
+    }
+
+    if (overviewEl) overviewEl.hidden = true;
+    if (detailEl) detailEl.hidden = false;
+
+    const svc = state.historyTab;
+    const data = HISTORY_DATA[svc];
+    const color = SERVICE_META[svc].color;
+    const series = buildRangeSeries(svc, state.historyRange);
+    const vals = series.map((b) => b.value).filter((v): v is number => v != null);
+    const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
+    const peak = vals.length ? Math.max(...vals) : 0;
+    const lastFull = series.length >= 2 ? series[series.length - 2].value : null;
+    const prevFull = series.length >= 3 ? series[series.length - 3].value : null;
+    const wow = lastFull != null && prevFull != null ? lastFull - prevFull : null;
+
+    if (kpisEl) {
+      const cards = svc === 'amp'
+        ? [
+            [`Period total (${state.historyRange}W)`, `$${vals.reduce((s, v) => s + v, 0).toFixed(2)}`, `${vals.length} of ${state.historyRange} weeks`, ''],
+            ['Weekly average', `$${avg.toFixed(2)}`, `Peak $${peak.toFixed(2)}`, ''],
+            ['Week over week', wow != null ? `${wow >= 0 ? '+' : '−'}$${Math.abs(wow).toFixed(2)}` : '—', 'Last full vs prior', wow != null && wow > 0 ? 'warn' : 'info'],
+            ['Tokens & Orb hrs', `${(vals.reduce((s, v) => s + v, 0) * 0.44).toFixed(0)}M`, `${(vals.reduce((s, v) => s + v, 0) * 0.89).toFixed(0)}h Orb included`, ''],
+          ]
+        : [
+            ['Week over week', wow != null ? `${wow >= 0 ? '+' : '−'}${Math.abs(Math.round(wow))} pts` : '—', 'Last full vs prior', wow != null && wow >= 10 ? 'warn' : 'info'],
+            ['Period average', `${Math.round(avg)}%`, `${vals.length} of ${state.historyRange} weeks`, ''],
+            ['Period peak', `${Math.round(peak)}%`, `$${planPrices[svc]}/mo plan`, ''],
+            ['Pressure & resets', `${vals.filter((v) => v >= 90).length} wk ≥90%`, `${series.reduce((s, b) => s + b.resets, 0)} reset drops`, vals.filter((v) => v >= 90).length >= 2 ? 'warn' : ''],
+          ];
+      kpisEl.innerHTML = cards
+        .map(([l, v, s, c]) => `<div class="sim-kpi-box"><span class="sim-kpi-label">${l}</span><span class="sim-kpi-val ${c}">${v}</span><span class="sim-kpi-sub">${s}</span></div>`)
+        .join('');
+    }
+
+    if (titleEl) titleEl.textContent = data.title;
+    if (subEl) subEl.textContent = data.sub;
+    if (deltaEl) deltaEl.textContent = data.delta;
+
+    const selIdx = state.historySelectedIdx >= 0 && series[state.historySelectedIdx]?.value != null
+      ? state.historySelectedIdx
+      : Math.max(0, series.length - 2);
+    const stride = state.historyRange >= 26 ? 4 : state.historyRange >= 12 ? 2 : 1;
+
+    if (barsEl) {
+      barsEl.style.gridTemplateColumns = `repeat(${series.length}, minmax(0, 1fr))`;
+      barsEl.style.gap = state.historyRange >= 26 ? '3px' : '8px';
+      barsEl.innerHTML = series
+        .map((b, i) => {
+          const isPartial = i === series.length - 1;
+          const isSelected = svc !== 'amp' && i === selIdx && b.value != null;
+          const pct = b.value == null ? 6 : Math.max(8, Math.round((b.value / b.max) * 100));
+          const showLbl = i % stride === 0 || i === series.length - 1;
+          return `<button type="button" class="sim-hbar ${isSelected ? 'is-selected' : ''}" data-hist-bar="${i}" ${b.value == null ? 'disabled' : ''} title="${b.week}: ${b.label}">
+            ${state.historyRange < 26 && b.value != null ? `<span class="sim-hbar-val">${b.label}</span>` : ''}
+            <div class="sim-hbar-fill ${b.value == null ? 'is-empty' : ''}" style="height:${pct}%;--bar-color:${color};opacity:${b.value == null ? 1 : isPartial ? 0.58 : isSelected ? 1 : 0.82};"></div>
+            ${showLbl ? `<span class="sim-hbar-label">${b.week}</span>` : ''}
+          </button>`;
+        })
+        .join('');
+      barsEl.querySelectorAll<HTMLButtonElement>('[data-hist-bar]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.historySelectedIdx = Number(btn.dataset.histBar);
+          renderHistory();
+        });
+      });
+    }
+
+    if (burnCardEl) {
+      const chosen = series[selIdx];
+      if (svc === 'amp' || !chosen || chosen.value == null) {
+        burnCardEl.hidden = true;
+      } else {
+        burnCardEl.hidden = false;
+        if (burnTitleEl) burnTitleEl.textContent = `Burn curve · Week of ${chosen.week}`;
+        if (burnBadgeEl) burnBadgeEl.textContent = `Peak ${Math.round(chosen.value)}% · ${chosen.resets} reset${chosen.resets === 1 ? '' : 's'}`;
+        if (burnSvgWrap) burnSvgWrap.innerHTML = renderBurnSVG(svc, chosen.value, chosen.resets, color);
+      }
+    }
+
+    if (theadEl) {
+      theadEl.innerHTML = data.headers.map((h) => `<th>${h}</th>`).join('');
+    }
+    if (tbodyEl) {
+      tbodyEl.innerHTML = [...series]
+        .reverse()
+        .slice(0, 5)
+        .map((b) => `<tr>${b.cols.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+        .join('');
+    }
+  }
+
+  function buildInsightsHTML(insights: InsightItem[]): string {
+    const fastItems = insights.filter((i) => i.kind === 'fast');
+    const unusedItems = insights.filter((i) => i.kind === 'unused');
+    if (insights.length === 0) {
+      return `<div class="sim-insight-empty">No limits running hot and nothing going unused — all orbits nominal.</div>`;
+    }
+    return `
+      <div class="sim-insights-grid">
+        <div>
+          <div class="sim-insight-col-head fast">↗ Moving too fast</div>
+          ${
+            fastItems.length
+              ? fastItems
+                  .slice(0, 2)
+                  .map(
+                    (i) => `<div class="sim-insight-item">
+                      <div class="sim-insight-title">${i.title}</div>
+                      <div class="sim-insight-detail">${i.detail}</div>
+                    </div>`,
+                  )
+                  .join('')
+              : `<div class="sim-insight-empty">Nothing running hot</div>`
+          }
+        </div>
+        <div>
+          <div class="sim-insight-col-head unused">↘ Going unused</div>
+          ${
+            unusedItems.length
+              ? unusedItems
+                  .slice(0, 2)
+                  .map(
+                    (i) => `<div class="sim-insight-item">
+                      <div class="sim-insight-title">${i.title}</div>
+                      <div class="sim-insight-detail">${i.detail}</div>
+                    </div>`,
+                  )
+                  .join('')
+              : `<div class="sim-insight-empty">Nothing going to waste</div>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    if (!pulsarWin) return;
+    pulsarWin.className = `pulsar-app theme-${state.theme}`;
+
+    if (pageUsage) pageUsage.hidden = state.page !== 'usage';
+    if (pageHistory) pageHistory.hidden = state.page !== 'history';
+    if (pageSettings) pageSettings.hidden = state.page !== 'settings';
+    if (outerThemeGroup) outerThemeGroup.hidden = state.page === 'settings';
+    if (controlsFooter) controlsFooter.classList.toggle('is-single', state.page === 'settings');
+
+    const accounts = getPresetAccounts(state.preset);
+    const insights = computeInsights(accounts);
+    const fastItems = insights.filter((i) => i.kind === 'fast');
+
+    // Menu bar insight badge dot stays synced across Usage, History, and Settings
+    if (dotEl) {
+      if (!state.badgeEnabled || insights.length === 0) {
+        dotEl.style.opacity = '0';
+      } else {
+        dotEl.style.opacity = '1';
+        const isWarn = fastItems.length > 0;
+        dotEl.style.background = isWarn ? 'var(--warn)' : 'var(--info)';
+        dotEl.style.boxShadow = isWarn ? '0 0 8px var(--warn)' : '0 0 8px var(--info)';
+      }
+    }
+
+    if (state.page === 'history') {
+      renderHistory();
+      return;
+    }
+
+    if (state.page === 'settings') {
+      renderMiniThemeChooser();
+      return;
+    }
+
+    if (subtitleEl) {
+      subtitleEl.textContent = `Updated just now${insights.length ? ` · ${insights.length} insight${insights.length === 1 ? '' : 's'}` : ' · All nominal'}`;
+    }
+
+    // Insights Bar (configurable visibility + top/bottom placement)
+    const insightsHTML = buildInsightsHTML(insights);
+    if (insightsTopEl) {
+      insightsTopEl.hidden = !state.showInsights || state.insightsPlacement !== 'top';
+      if (!insightsTopEl.hidden) insightsTopEl.innerHTML = insightsHTML;
+    }
+    if (insightsBottomEl) {
+      insightsBottomEl.hidden = !state.showInsights || state.insightsPlacement !== 'bottom';
+      if (!insightsBottomEl.hidden) insightsBottomEl.innerHTML = insightsHTML;
+    }
+
+    // Provider Tabs
+    if (tabsEl) {
+      tabsEl.hidden = state.layout !== 'tabs';
+      if (state.layout === 'tabs') {
+        const services: ServiceId[] = ['claude', 'codex', 'gemini', 'grok', 'amp'];
+        tabsEl.innerHTML = services
+          .map((svc) => {
+            const count = accounts.filter((a) => a.service === svc).length;
+            const svcInsights = insights.filter((i) => i.service === svc);
+            const dotColor = svcInsights.some((i) => i.kind === 'fast')
+              ? 'var(--app-warn, var(--warn))'
+              : svcInsights.length
+                ? 'var(--app-info, var(--info))'
+                : '';
+            const meta = SERVICE_META[svc];
+            return `<button type="button" class="sim-ptab ${state.selectedTab === svc ? 'is-active' : ''}" data-service="${svc}" data-tab-svc="${svc}">
+              <span class="sim-ptab-icon"><img src="${meta.icon}" alt="" /></span>
+              <span>${meta.name.split(' / ')[0]}${count > 1 ? ` · ${count}` : ''}</span>
+              ${dotColor ? `<span class="sim-ptab-dot" style="background:${dotColor};"></span>` : ''}
+            </button>`;
+          })
+          .join('');
+        tabsEl.querySelectorAll<HTMLButtonElement>('[data-tab-svc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedTab = btn.dataset.tabSvc as ServiceId;
+            render();
+          });
+        });
+      }
+    }
+
+    // Account Rows
+    const visibleAccounts =
+      state.layout === 'tabs' ? accounts.filter((a) => a.service === state.selectedTab) : accounts;
+
+    if (accountsEl) {
+      accountsEl.innerHTML = visibleAccounts
+        .map((acc) => {
+          let usageHTML = '';
+          if (acc.ampCredits) {
+            usageHTML = `<div class="sim-amp-grid">
+              ${acc.ampCredits
+                .map(
+                  (c) => `<div>
+                    <div class="sim-amp-label">${c.title}</div>
+                    <div class="sim-amp-val tabular">${c.value}</div>
+                    ${c.sub ? `<div class="sim-amp-sub">${c.sub}</div>` : ''}
+                  </div>`,
+                )
+                .join('')}
+            </div>`;
+          } else if (acc.service === 'gemini' && acc.meters) {
+            const groups = ['Gemini Models', 'Claude & GPT Partner'] as const;
+            usageHTML = groups
+              .map((g) => {
+                const gm = acc.meters!.filter((m) => m.group === g);
+                return `<div>
+                  <div class="sim-gemini-group-title">${g}</div>
+                  <div class="sim-gemini-pair">
+                    ${gm
+                      .map((m) =>
+                        renderMeterHTML(
+                          m,
+                          acc.color,
+                          insights.find((i) => i.accountId === acc.id && i.windowId === m.id),
+                        ),
+                      )
+                      .join('')}
+                  </div>
+                </div>`;
+              })
+              .join('');
+          } else if (acc.meters) {
+            usageHTML = acc.meters
+              .map((m) =>
+                renderMeterHTML(
+                  m,
+                  acc.color,
+                  insights.find((i) => i.accountId === acc.id && i.windowId === m.id),
+                ),
+              )
+              .join('');
+          }
+
+          const detailsHTML = state.showDetails
+            ? `<div class="sim-details">
+                ${acc.details
+                  .map(([k, absVal, relVal], dIdx) => {
+                    const key = `${acc.id}:${dIdx}`;
+                    if (relVal) {
+                      const useRel = state.relativeDates !== state.invertedDates.has(key);
+                      return `<div class="sim-detail-line">
+                        <span class="sim-detail-label">${k}</span>
+                        <button type="button" class="sim-date-toggle tabular" data-date-key="${key}" title="Click to switch between time remaining and date/time">${useRel ? relVal : absVal}</button>
+                      </div>`;
+                    }
+                    return `<div class="sim-detail-line">
+                      <span class="sim-detail-label">${k}</span>
+                      <span class="sim-detail-val tabular">${absVal}</span>
+                    </div>`;
+                  })
+                  .join('')}
+              </div>`
+            : '';
+
+          return `
+            <div class="sim-account-row" style="--accent:${acc.color};">
+              <div class="sim-info-box ${state.showDetails ? '' : 'header-only'}">
+                <div class="sim-brand-head">
+                  <div class="sim-vendor-icon ${acc.service === 'codex' ? 'is-codex' : ''}">
+                    <img src="${acc.icon}" alt="${acc.name} icon" />
+                  </div>
+                  <div class="sim-identity">
+                    <div class="sim-service-name">${acc.name}</div>
+                    <div class="sim-account-email">${acc.email}</div>
+                  </div>
+                  <span class="sim-plan-pill">${acc.plan}</span>
+                </div>
+                ${detailsHTML}
+              </div>
+              <div class="sim-usage-box">
+                ${usageHTML}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+      accountsEl.querySelectorAll<HTMLButtonElement>('[data-date-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.dateKey || '';
+          if (state.invertedDates.has(key)) state.invertedDates.delete(key);
+          else state.invertedDates.add(key);
+          render();
+        });
+      });
+    }
+
+    if (modeLabelEl) {
+      modeLabelEl.textContent = state.showUsed ? '% Used' : '% Left';
+    }
+    if (elapsedReadout) {
+      const days = ((state.elapsedWeekly / 100) * 7).toFixed(1);
+      elapsedReadout.textContent = `${state.elapsedWeekly}% · Day ${days} / 7`;
+    }
+  }
+
+  // Bind preset controls (syncs elapsed clock, mission brief, and compact/placement preview)
+  const missionBriefEl = document.getElementById('sim-mission-brief');
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const preset = btn.dataset.preset as PresetId;
+      const meta = PRESET_META[preset];
+      state.preset = preset;
+      state.page = 'usage';
+      state.elapsedWeekly = meta.elapsed;
+      state.showDetails = !meta.compact;
+      state.insightsPlacement = meta.placement ?? 'top';
+      state.relativeDates = Boolean(meta.relativeDates);
+      state.invertedDates.clear();
+
+      if (elapsedSlider) elapsedSlider.value = String(meta.elapsed);
+      if (missionBriefEl) missionBriefEl.textContent = meta.brief;
+      if (showDetailsCb) showDetailsCb.checked = state.showDetails;
+      if (relDatesCb) relDatesCb.checked = state.relativeDates;
+      if (placementSel) placementSel.value = state.insightsPlacement;
+
+      render();
+    });
+  });
+
+  // Bind top theme pills
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.themePick as ThemeId;
+      syncTopThemePills();
+      render();
+    });
+  });
+
+  // Bind layout segmented control
+  document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-layout]').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      state.layout = btn.dataset.layout as 'onePage' | 'tabs';
+      render();
+    });
+  });
+
+  // rAF-coalesced render for high-frequency range slider drags
+  let sliderRenderRaf = 0;
+  const scheduleSliderRender = () => {
+    if (sliderRenderRaf) return;
+    sliderRenderRaf = requestAnimationFrame(() => {
+      sliderRenderRaf = 0;
+      render();
+    });
+  };
+
+  // Elapsed scrubber
+  elapsedSlider?.addEventListener('input', () => {
+    state.elapsedWeekly = Number(elapsedSlider.value);
+    scheduleSliderRender();
+  });
+
+  // Pulse refresh
+  const triggerRefresh = () => {
+    if (!pulsarWin) return;
+    pulsarWin.classList.remove('is-pulsing');
+    void pulsarWin.offsetWidth;
+    pulsarWin.classList.add('is-pulsing');
+  };
+
+  document.getElementById('sim-btn-refresh')?.addEventListener('click', triggerRefresh);
+  document.getElementById('sim-btn-history')?.addEventListener('click', () => {
+    state.page = 'history';
+    render();
+  });
+  document.getElementById('sim-btn-settings')?.addEventListener('click', () => {
+    state.page = 'settings';
+    render();
+  });
+  document.getElementById('sim-btn-add')?.addEventListener('click', () => {
+    state.page = 'settings';
+    render();
+  });
+
+  const toggleUsed = () => {
+    state.showUsed = !state.showUsed;
+    const cb = document.getElementById('set-show-used') as HTMLInputElement | null;
+    if (cb) cb.checked = state.showUsed;
+    render();
+  };
+  document.getElementById('sim-btn-mode')?.addEventListener('click', toggleUsed);
+  document.getElementById('sim-btn-mode-label')?.addEventListener('click', toggleUsed);
+
+  document.querySelectorAll('[data-back-usage]').forEach((el) =>
+    el.addEventListener('click', () => {
+      state.page = 'usage';
+      render();
+    }),
+  );
+  document.querySelectorAll('[data-open-history]').forEach((el) =>
+    el.addEventListener('click', () => {
+      state.page = 'history';
+      render();
+    }),
+  );
+  document.querySelectorAll('[data-open-settings]').forEach((el) =>
+    el.addEventListener('click', () => {
+      state.page = 'settings';
+      render();
+    }),
+  );
+
+  // Settings interactive bindings
+  const aheadInput = document.getElementById('set-ahead') as HTMLInputElement | null;
+  const aheadVal = document.getElementById('set-ahead-val');
+  aheadInput?.addEventListener('input', () => {
+    state.aheadThreshold = Number(aheadInput.value);
+    if (aheadVal) aheadVal.textContent = `+${state.aheadThreshold} pts`;
+    scheduleSliderRender();
+  });
+
+  const behindInput = document.getElementById('set-behind') as HTMLInputElement | null;
+  const behindVal = document.getElementById('set-behind-val');
+  behindInput?.addEventListener('input', () => {
+    state.behindThreshold = Number(behindInput.value);
+    if (behindVal) behindVal.textContent = `-${state.behindThreshold} pts`;
+    scheduleSliderRender();
+  });
+
+  const badgeCb = document.getElementById('set-badge') as HTMLInputElement | null;
+  badgeCb?.addEventListener('change', () => {
+    state.badgeEnabled = badgeCb.checked;
+    render();
+  });
+
+  const showUsedCb = document.getElementById('set-show-used') as HTMLInputElement | null;
+  showUsedCb?.addEventListener('change', () => {
+    state.showUsed = showUsedCb.checked;
+    render();
+  });
+
+  const showDetailsCb = document.getElementById('set-show-details') as HTMLInputElement | null;
+  showDetailsCb?.addEventListener('change', () => {
+    state.showDetails = showDetailsCb.checked;
+    render();
+  });
+
+  const relDatesCb = document.getElementById('set-relative-dates') as HTMLInputElement | null;
+  relDatesCb?.addEventListener('change', () => {
+    state.relativeDates = relDatesCb.checked;
+    state.invertedDates.clear();
+    render();
+  });
+
+  const showInsightsCb = document.getElementById('set-show-insights') as HTMLInputElement | null;
+  showInsightsCb?.addEventListener('change', () => {
+    state.showInsights = showInsightsCb.checked;
+    render();
+  });
+
+  const placementSel = document.getElementById('set-insights-placement') as HTMLSelectElement | null;
+  placementSel?.addEventListener('change', () => {
+    state.insightsPlacement = placementSel.value as 'top' | 'bottom';
+    render();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-hist-range]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.historyRange = Number(btn.dataset.histRange) as 8 | 12 | 26;
+      state.historySelectedIdx = -1;
+      renderHistory();
+    });
+  });
+
+  const histFooterEl = document.getElementById('sim-history-footer');
+  document.querySelectorAll<HTMLButtonElement>('[data-hist-export]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fmt = (btn.dataset.histExport || 'csv').toUpperCase();
+      if (histFooterEl) {
+        histFooterEl.textContent = `Simulated export: pulsarbar-history-${state.historyRange}w.${fmt.toLowerCase()} (sanitized — zero tokens or account IDs).`;
+      }
+    });
+  });
+
+  const checkUpdBtn = document.getElementById('set-check-updates') as HTMLButtonElement | null;
+  const updStatusEl = document.getElementById('set-update-status');
+  checkUpdBtn?.addEventListener('click', () => {
+    if (updStatusEl) updStatusEl.textContent = 'Up to date (v0.6.0) · SHA256SUMS verification ready.';
+  });
+
+  // Easter egg keyboard shortcut: press R to pulse refresh
+  window.addEventListener('keydown', (e) => {
+    if (
+      e.key.toLowerCase() === 'r' &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey &&
+      !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)
+    ) {
+      triggerRefresh();
+    }
+  });
+
+  render();
+</script>

@@ -1,0 +1,623 @@
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="pace-engine" class="section-shell" aria-labelledby="pace-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="mono-eyebrow">
+        <span class="signal-dot amber" aria-hidden="true"></span>
+        02 / BURN VELOCITY
+      </span>
+      <h2 id="pace-title" class="section-title">
+        Percentages lie.<br />Burn velocity tells the truth.
+      </h2>
+      <p class="section-lead">
+        60% used on Monday is a warning; on Friday it's paid headroom. Every bar marks the exact{' '}
+        <strong>on-pace tick</strong> so you know whether to slow down or lean in.
+      </p>
+    </div>
+
+    <div class="pace-lab hud-panel reticle-corners reveal">
+      <div class="pace-lab-left">
+        <div class="tactical-meter-card">
+          <div class="tm-header">
+            <span class="tm-name">Claude · All models · Weekly</span>
+            <span class="tm-pct tabular" id="lab-used-big">76%</span>
+          </div>
+
+          <div class="tm-track-wrap">
+            <div class="tm-track">
+              <div class="tm-fill" id="lab-bar-fill" style="width: 76%;"></div>
+              <div class="tm-tick" id="lab-bar-tick" style="left: 50%;">
+                <span class="tm-tick-callout tabular" id="lab-tick-callout">On-pace · 50%</span>
+              </div>
+            </div>
+            <div class="tm-scale tabular" aria-hidden="true">
+              <span>0%</span>
+              <span>25%</span>
+              <span>50%</span>
+              <span>75%</span>
+              <span>100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-presets" role="group" aria-label="Try a pace scenario">
+          <span class="lab-presets-label">TRY SCENARIO</span>
+          <div class="lab-preset-pills">
+            <button type="button" class="lab-preset is-active" data-pace-preset="76,50">Burning hot</button>
+            <button type="button" class="lab-preset" data-pace-preset="52,50">On track</button>
+            <button type="button" class="lab-preset" data-pace-preset="24,62">Going unused</button>
+          </div>
+        </div>
+
+        <div class="lab-sliders">
+          <div class="lab-slider-block">
+            <div class="lab-slider-head">
+              <label for="lab-used-slider">Quota Used</label>
+              <span class="tabular" id="lab-used-val">76%</span>
+            </div>
+            <input id="lab-used-slider" type="range" min="0" max="100" value="76" class="lab-range range-used" />
+          </div>
+
+          <div class="lab-slider-block">
+            <div class="lab-slider-head">
+              <label for="lab-elapsed-slider">Week Elapsed</label>
+              <span class="tabular" id="lab-elapsed-val">50% · Day 3.5</span>
+            </div>
+            <input id="lab-elapsed-slider" type="range" min="20" max="95" value="50" class="lab-range range-elapsed" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pace-lab-right">
+        <div class="lab-verdict-row">
+          <span class="lab-verdict tabular" id="lab-verdict">MOVING TOO FAST</span>
+          <span class="lab-badge-chip tabular" id="lab-badge-status">Amber tray dot</span>
+        </div>
+
+        <div class="lab-readout-grid tabular">
+          <div class="lab-readout-box">
+            <span class="tm-meta-label">PACE DELTA</span>
+            <span class="tm-meta-val" id="lab-delta">+26 pts ahead</span>
+          </div>
+          <div class="lab-readout-box">
+            <span class="tm-meta-label">PROJECTED</span>
+            <span class="tm-meta-val" id="lab-runout">Runs out 2.4d early</span>
+          </div>
+        </div>
+
+        <p class="lab-explain" id="lab-explain">
+          At this rate your weekly cap empties ~2.4 days before reset. PulsarBar adds a subtle amber dot to your menu bar so you can shift workloads early.
+        </p>
+
+        <div class="threshold-legend tabular">
+          <span class="thresh-chip"><i class="thresh-swatch warn" aria-hidden="true"></i> Too fast (≥ +10 pts)</span>
+          <span class="thresh-chip"><i class="thresh-swatch nominal" aria-hidden="true"></i> On track</span>
+          <span class="thresh-chip"><i class="thresh-swatch unused" aria-hidden="true"></i> Unused (≤ -15 pts)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Crisp Value Pillars -->
+    <div class="pillars-grid">
+      <div class="pillar-card hud-panel spotlight-card reveal">
+        <span class="pillar-num tabular">01</span>
+        <h3>Everywhere you glance</h3>
+        <p>
+          Show live <code>%</code> right in your menu bar, pin native <strong>macOS Desktop Widgets</strong> or
+          a <strong>Floating HUD</strong> (<code>⌥⌘W</code>), summon the dashboard anywhere (<code>⌥⌘P</code>),
+          or pin on top on Windows &amp; Linux.
+        </p>
+      </div>
+
+      <div class="pillar-card hud-panel spotlight-card reveal reveal-delay-1">
+        <span class="pillar-num tabular">02</span>
+        <h3>Quiet until it helps</h3>
+        <p>
+          Stay distraction-free while on track. Opt in to local OS alerts when you cross your warning threshold,
+          hit 100%, or the exact moment a capped limit resets.
+        </p>
+      </div>
+
+      <div class="pillar-card hud-panel spotlight-card reveal reveal-delay-2">
+        <span class="pillar-num tabular">03</span>
+        <h3>Right-size what you pay for</h3>
+        <p>
+          26-week history flags bottlenecked or over-provisioned plans, reveals your weekly <strong>Burn Rhythm</strong>,
+          and rolls optional plan prices + AMP usage into one monthly spend view.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pace-lab {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    border-radius: 22px;
+    margin-bottom: 1.25rem;
+    align-items: center;
+  }
+
+  .pace-lab-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .tactical-meter-card {
+    padding: 1.35rem 1.45rem;
+    border-radius: 16px;
+    background: rgba(6, 8, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .tm-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tm-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .tm-pct {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .tm-track-wrap {
+    padding-top: 1.75rem;
+  }
+
+  .tm-track {
+    position: relative;
+    height: 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .tm-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #d97757, #f0956f);
+    box-shadow: 0 0 22px rgba(217, 119, 87, 0.42);
+    transition: width 0.14s ease-out;
+  }
+
+  .tm-tick {
+    position: absolute;
+    top: -6px;
+    width: 3px;
+    height: 25px;
+    border-radius: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    transform: translateX(-50%);
+    transition: left 0.14s ease-out;
+  }
+
+  .tm-tick-callout {
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    padding: 0.2rem 0.48rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .tm-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--text-dim);
+  }
+
+  .lab-presets {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .lab-presets-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+  }
+
+  .lab-preset-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .lab-preset {
+    padding: 0.3rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .lab-preset:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .lab-preset.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+
+  .lab-sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .lab-slider-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lab-slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .lab-slider-head span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-primary);
+  }
+
+  .lab-range {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .lab-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid var(--claude);
+    box-shadow: 0 0 14px rgba(217, 119, 87, 0.55);
+  }
+
+  .lab-range::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 2px solid var(--claude);
+    box-shadow: 0 0 14px rgba(217, 119, 87, 0.55);
+  }
+
+  .range-elapsed::-webkit-slider-thumb {
+    border-color: var(--gemini);
+    box-shadow: 0 0 14px rgba(79, 142, 247, 0.6);
+  }
+
+  .range-elapsed::-moz-range-thumb {
+    border-color: var(--gemini);
+    box-shadow: 0 0 14px rgba(79, 142, 247, 0.6);
+  }
+
+  .pace-lab-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .lab-verdict-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .lab-verdict {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background: rgba(255, 179, 64, 0.15);
+    border: 1px solid rgba(255, 179, 64, 0.38);
+    color: var(--warn);
+    transition: all 0.25s ease;
+  }
+
+  .lab-verdict.is-nominal {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.36);
+    color: var(--ok);
+  }
+
+  .lab-verdict.is-unused {
+    background: rgba(108, 182, 255, 0.14);
+    border-color: rgba(108, 182, 255, 0.38);
+    color: var(--info);
+  }
+
+  .lab-badge-chip {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .lab-readout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .lab-readout-box {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+  }
+
+  .tm-meta-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.28rem;
+  }
+
+  .tm-meta-val {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .lab-explain {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+  }
+
+  .threshold-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .thresh-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .thresh-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .thresh-swatch.warn {
+    background: var(--warn);
+    box-shadow: 0 0 10px var(--warn);
+  }
+
+  .thresh-swatch.nominal {
+    background: var(--ok);
+    box-shadow: 0 0 10px var(--ok);
+  }
+
+  .thresh-swatch.unused {
+    background: var(--info);
+    box-shadow: 0 0 10px var(--info);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .pillar-card {
+    padding: 1.5rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--info);
+    letter-spacing: 0.14em;
+  }
+
+  .pillar-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .pillar-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+  }
+
+  .pillar-card strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .pillar-card code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.08rem 0.34rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .pace-lab {
+      grid-template-columns: 1fr;
+    }
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .lab-sliders,
+    .lab-readout-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const usedSlider = document.getElementById('lab-used-slider') as HTMLInputElement | null;
+  const elapsedSlider = document.getElementById('lab-elapsed-slider') as HTMLInputElement | null;
+  const usedBig = document.getElementById('lab-used-big');
+  const usedVal = document.getElementById('lab-used-val');
+  const elapsedVal = document.getElementById('lab-elapsed-val');
+  const barFill = document.getElementById('lab-bar-fill');
+  const barTick = document.getElementById('lab-bar-tick');
+  const tickCallout = document.getElementById('lab-tick-callout');
+  const deltaEl = document.getElementById('lab-delta');
+  const runoutEl = document.getElementById('lab-runout');
+  const badgeEl = document.getElementById('lab-badge-status');
+  const verdictEl = document.getElementById('lab-verdict');
+  const explainEl = document.getElementById('lab-explain');
+
+  const updatePaceLab = () => {
+    const used = Number(usedSlider?.value ?? 76);
+    const elapsed = Number(elapsedSlider?.value ?? 50);
+    const delta = Math.round(used - elapsed);
+    const dayElapsed = ((elapsed / 100) * 7).toFixed(1);
+
+    if (usedBig) usedBig.textContent = `${used}%`;
+    if (usedVal) usedVal.textContent = `${used}%`;
+    if (elapsedVal) elapsedVal.textContent = `${elapsed}% · Day ${dayElapsed}`;
+    if (barFill) barFill.style.width = `${used}%`;
+    if (barTick) barTick.style.left = `${elapsed}%`;
+    if (tickCallout) tickCallout.textContent = `On-pace · ${elapsed}%`;
+    syncPacePresetState(used, elapsed);
+
+    const sign = delta > 0 ? '+' : '';
+
+    if (delta >= 10) {
+      const totalDaysAtRate = used > 0 ? (100 / used) * ((elapsed / 100) * 7) : 7;
+      const earlyDays = Math.max(0.1, 7 - totalDaysAtRate);
+      if (verdictEl) {
+        verdictEl.textContent = 'MOVING TOO FAST';
+        verdictEl.className = 'lab-verdict tabular';
+      }
+      if (deltaEl) deltaEl.textContent = `+${delta} pts ahead`;
+      if (runoutEl) runoutEl.textContent = `Runs out ${earlyDays.toFixed(1)}d early`;
+      if (badgeEl) badgeEl.textContent = 'Amber tray dot';
+      if (explainEl) {
+        explainEl.textContent = `At this rate your weekly cap empties ~${earlyDays.toFixed(1)} days before reset. PulsarBar adds a subtle amber dot to your menu bar so you can shift workloads early.`;
+      }
+    } else if (delta <= -15) {
+      if (verdictEl) {
+        verdictEl.textContent = 'GOING UNUSED';
+        verdictEl.className = 'lab-verdict tabular is-unused';
+      }
+      if (deltaEl) deltaEl.textContent = `${Math.abs(delta)} pts behind`;
+      if (runoutEl) runoutEl.textContent = 'Surplus at reset';
+      if (badgeEl) badgeEl.textContent = 'Blue tray dot';
+      if (explainEl) {
+        explainEl.textContent = `You're ${Math.abs(delta)} points under pace with ${(7 - Number(dayElapsed)).toFixed(1)} days left. PulsarBar shows a calm blue cue so paid capacity doesn't expire unused.`;
+      }
+    } else {
+      if (verdictEl) {
+        verdictEl.textContent = 'ON TRACK';
+        verdictEl.className = 'lab-verdict tabular is-nominal';
+      }
+      if (deltaEl) deltaEl.textContent = `${sign}${delta} pts · Balanced`;
+      if (runoutEl) runoutEl.textContent = 'Aligns with reset';
+      if (badgeEl) badgeEl.textContent = 'Tray stays quiet';
+      if (explainEl) {
+        explainEl.textContent = `Usage tracks smoothly with the weekly clock. PulsarBar hides the indicator dot and stays out of your way.`;
+      }
+    }
+  };
+
+  const pacePresets = document.querySelectorAll<HTMLButtonElement>('[data-pace-preset]');
+
+  const syncPacePresetState = (used: number, elapsed: number) => {
+    pacePresets.forEach((btn) => {
+      const [pu, pe] = (btn.dataset.pacePreset || '').split(',').map(Number);
+      btn.classList.toggle('is-active', pu === used && pe === elapsed);
+    });
+  };
+
+  pacePresets.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [pu, pe] = (btn.dataset.pacePreset || '').split(',');
+      if (usedSlider && pu) usedSlider.value = pu;
+      if (elapsedSlider && pe) elapsedSlider.value = pe;
+      updatePaceLab();
+    });
+  });
+
+  usedSlider?.addEventListener('input', updatePaceLab);
+  elapsedSlider?.addEventListener('input', updatePaceLab);
+  updatePaceLab();
+</script>

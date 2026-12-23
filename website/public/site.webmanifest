@@ -1,0 +1,22 @@
+{
+  "name": "PulsarBar",
+  "short_name": "PulsarBar",
+  "description": "Orbital telemetry for every AI limit. Open-source menu bar and system tray usage radar for Claude, ChatGPT/Codex, Gemini/Antigravity, Grok, and AMP Code.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060A",
+  "theme_color": "#05060A",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

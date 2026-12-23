@@ -1,0 +1,13 @@
+// Waybar custom module snippet for PULSARBAR
+// Add "custom/pulsarbar" to modules-right in ~/.config/waybar/config.jsonc
+{
+  "custom/pulsarbar": {
+    "exec": "pulsarbar --format waybar",
+    "return-type": "json",
+    "interval": 60,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "alacritty -e pulsarbar",
+    "on-click-right": "alacritty -e pulsarbar --history --weeks 12"
+  }
+}

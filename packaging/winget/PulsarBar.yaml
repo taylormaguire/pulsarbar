@@ -1,0 +1,18 @@
+# Winget single-file manifest template for PULSARBAR Windows Installer
+# Replace <SHA256_UPPERCASE> from your GitHub Release SHA256SUMS.
+PackageIdentifier: PulsarBar.PulsarBar
+PackageVersion: 0.6.0
+PackageLocale: en-US
+Publisher: PULSARBAR Contributors
+PublisherUrl: https://pulsarbar.dev/
+PackageName: PULSARBAR
+PackageUrl: https://pulsarbar.dev/
+License: MIT
+ShortDescription: Local-first system tray radar for AI usage limits, burn pace, and 26-week history.
+InstallerType: nullsoft
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/taylormaguire/pulsarbar/releases/download/v0.6.0/PULSARBAR-0.6.0-windows-x64-setup.exe
+    InstallerSha256: <SHA256_UPPERCASE>
+ManifestType: singleton
+ManifestVersion: 1.6.0

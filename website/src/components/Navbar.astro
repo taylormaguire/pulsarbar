@@ -1,0 +1,477 @@
+---
+import { SITE_CONFIG, getGitHubUrls } from '../config/site';
+
+const urls = getGitHubUrls();
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isDocs = pathname === '/docs';
+---
+
+<header class="hud-nav-wrap" id="top-nav">
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+  <div class="container">
+    <nav class="hud-nav" aria-label="Primary navigation">
+      <a href="/" class="brand-lockup" aria-label="PulsarBar Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="rgba(255,255,255,0.18)" stroke-width="1" stroke-dasharray="2.5 3.5" />
+            <ellipse
+              class="emblem-orbit"
+              cx="18"
+              cy="18"
+              rx="14.5"
+              ry="6"
+              transform="rotate(-30 18 18)"
+              stroke="url(#nav-beam)"
+              stroke-width="1.6"
+            />
+            <circle cx="18" cy="18" r="3.2" fill="#F4F6FA" />
+            <circle cx="18" cy="18" r="6" stroke="#4F8EF7" stroke-width="1" opacity="0.6" />
+            <defs>
+              <linearGradient id="nav-beam" x1="4" y1="18" x2="32" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D97757" />
+                <stop offset="0.4" stop-color="#FFB340" />
+                <stop offset="0.72" stop-color="#4F8EF7" />
+                <stop offset="1" stop-color="#A78BFA" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PULSAR<span class="brand-name-accent">BAR</span></span>
+          <span class="brand-version tabular" data-live-version>v{SITE_CONFIG.brand.version}</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="/#engines" class="nav-link" data-nav-section="engines">Providers</a>
+        <a href="/#pace-engine" class="nav-link" data-nav-section="pace-engine">Pace</a>
+        <a href="/#widgets" class="nav-link" data-nav-section="widgets">Widgets</a>
+        <a href="/#terminal" class="nav-link" data-nav-section="terminal">Terminal</a>
+        <a href="/#architecture" class="nav-link" data-nav-section="architecture">Privacy</a>
+        <a href="/docs" class={`nav-link ${isDocs ? 'is-active' : ''}`} aria-current={isDocs ? 'page' : undefined}>
+          Docs
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        {urls && (<a
+          href={urls.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-pill"
+          data-github-repo-link
+          aria-label="Inspect PulsarBar source code on GitHub"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51v-1.78c-2.92.64-3.54-1.41-3.54-1.41-.48-1.22-1.17-1.54-1.17-1.54-.96-.65.07-.64.07-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.79.67.73 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.72.97.72 1.96v2.9c0 .28.19.62.73.51A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>)}
+
+        <a href="/#downloads" class="btn btn-primary btn-compact">
+          <span>Download</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.5v8m0 0-3-3m3 3 3-3M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg class="menu-icon-open" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <svg class="menu-icon-close" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <a href="/#engines" class="mobile-nav-link" data-mobile-nav-link>
+        <span>Providers</span>
+        <span class="mobile-nav-meta">01</span>
+      </a>
+      <a href="/#pace-engine" class="mobile-nav-link" data-mobile-nav-link>
+        <span>Pace Velocity</span>
+        <span class="mobile-nav-meta">02</span>
+      </a>
+      <a href="/#widgets" class="mobile-nav-link" data-mobile-nav-link>
+        <span>Desktop Widgets &amp; HUD</span>
+        <span class="mobile-nav-meta">03</span>
+      </a>
+      <a href="/#terminal" class="mobile-nav-link" data-mobile-nav-link>
+        <span>Terminal TUI &amp; CLI</span>
+        <span class="mobile-nav-meta">04</span>
+      </a>
+      <a href="/#architecture" class="mobile-nav-link" data-mobile-nav-link>
+        <span>Privacy &amp; History</span>
+        <span class="mobile-nav-meta">05</span>
+      </a>
+      <a href="/docs" class={`mobile-nav-link ${isDocs ? 'is-active' : ''}`} data-mobile-nav-link aria-current={isDocs ? 'page' : undefined}>
+        <span>Flight Manual Docs</span>
+        <span class="mobile-nav-meta">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hud-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding-block: 0.9rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .scroll-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 50;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .scroll-rail-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--claude) 0%, var(--gemini) 55%, var(--amp) 100%);
+    box-shadow: 0 0 10px rgba(79, 142, 247, 0.65);
+  }
+
+  .hud-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.7rem 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(9, 11, 18, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .emblem-orbit {
+    transform-origin: 18px 18px;
+    animation: emblem-spin 18s linear infinite;
+  }
+
+  @keyframes emblem-spin {
+    from {
+      transform: rotate(-30deg);
+    }
+    to {
+      transform: rotate(330deg);
+    }
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--text-primary);
+  }
+
+  .brand-name-accent {
+    font-weight: 500;
+    color: #93c5fd;
+  }
+
+  .brand-version {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.16rem 0.46rem;
+    border-radius: 999px;
+    background: rgba(79, 142, 247, 0.14);
+    border: 1px solid rgba(79, 142, 247, 0.28);
+    color: var(--info);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.62rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-link.is-active {
+    color: #ffffff;
+    background: rgba(79, 142, 247, 0.16);
+    border: 1px solid rgba(79, 142, 247, 0.34);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .github-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 36px;
+    padding: 0 0.82rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .github-pill:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.085);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .mobile-menu-btn .menu-icon-close {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .menu-icon-open {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .menu-icon-close {
+    display: block;
+  }
+
+  .mobile-nav-drawer {
+    margin-top: 0.55rem;
+    padding: 0.55rem;
+    border-radius: 18px;
+    background: rgba(9, 12, 21, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.9rem;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.is-active {
+    color: #ffffff;
+    background: rgba(79, 142, 247, 0.16);
+  }
+
+  .mobile-nav-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 920px) {
+    .nav-links {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 921px) {
+    .mobile-nav-drawer {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .github-pill span {
+      display: none;
+    }
+    .github-pill {
+      padding: 0 0.62rem;
+    }
+    .brand-version {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emblem-orbit {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // 1. Mobile navigation drawer
+  const menuBtn = document.getElementById('mobile-menu-toggle') as HTMLButtonElement | null;
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  const setDrawerOpen = (open: boolean) => {
+    if (!menuBtn || !drawer) return;
+    drawer.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setDrawerOpen(!isOpen);
+  });
+
+  drawer?.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!drawer || drawer.hidden || !menuBtn) return;
+    const target = event.target as Node;
+    if (!drawer.contains(target) && !menuBtn.contains(target)) {
+      setDrawerOpen(false);
+    }
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer && !drawer.hidden) {
+      setDrawerOpen(false);
+      menuBtn?.focus();
+    }
+  });
+
+  // 2. Orbital top scroll progress rail + homepage scroll-spy top reset (rAF-throttled)
+  const railFill = document.getElementById('scroll-rail-fill');
+  const sectionNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
+  const observedSections = sectionNavLinks
+    .map((link) => ({ link, el: document.getElementById(link.dataset.navSection || '') }))
+    .filter((item): item is { link: HTMLAnchorElement; el: HTMLElement } => Boolean(item.el));
+
+  let cachedScrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  let scrollRaf = 0;
+
+  const updateScrollUI = () => {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    if (railFill) {
+      const ratio = Math.min(1, Math.max(0, y / cachedScrollable));
+      railFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    if (observedSections.length > 0 && y < 320) {
+      sectionNavLinks.forEach((link) => link.classList.remove('is-active'));
+    }
+  };
+
+  const scheduleScrollUI = () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUI);
+  };
+
+  window.addEventListener('scroll', scheduleScrollUI, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      cachedScrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      scheduleScrollUI();
+    },
+    { passive: true },
+  );
+  updateScrollUI();
+
+  // 3. Homepage section scroll-spy highlight on desktop nav links
+  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
+    const navSpy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const activeId = visible[0].target.id;
+          sectionNavLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.dataset.navSection === activeId);
+          });
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] },
+    );
+    observedSections.forEach(({ el }) => navSpy.observe(el));
+  }
+</script>

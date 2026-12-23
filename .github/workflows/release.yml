@@ -1,0 +1,227 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tag:
+    name: Verify tag matches package manifests
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assert tag matches app versions & check existing release
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          EXPECTED="${TAG#v}"
+          DESKTOP_VER="$(node -p "require('./apps/desktop/package.json').version")"
+          VSCODE_VER="$(node -p "require('./apps/vscode/package.json').version")"
+          CLI_VER="$(awk -F'"' '/^version =/{print $2; exit}' apps/cli/Cargo.toml)"
+          MAC_VER="$(grep -m1 -o '<key>CFBundleShortVersionString</key><string>[^<]*' apps/macos/Scripts/build.sh | sed 's/.*<string>//')"
+          echo "Tag: $EXPECTED | Desktop: $DESKTOP_VER | CLI: $CLI_VER | macOS: $MAC_VER | VSCode: $VSCODE_VER"
+          [[ "$DESKTOP_VER" == "$EXPECTED" && "$CLI_VER" == "$EXPECTED" && "$MAC_VER" == "$EXPECTED" && "$VSCODE_VER" == "$EXPECTED" ]] || {
+            echo "Version mismatch between git tag $TAG and app manifests!" >&2
+            exit 1
+          }
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Release $TAG already published; skipping duplicate automated build."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-macos:
+    name: Build macOS app & universal CLI
+    needs: [verify-tag]
+    if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Run macOS Swift tests
+        run: ./apps/macos/Scripts/test.sh
+      - name: Build macOS app bundle
+        env:
+          PULSARBAR_MAC_OUTPUT: ${{ github.workspace }}/release-artifacts
+          PULSARBAR_DISTS_DIR: ${{ github.workspace }}/release-artifacts
+          PULSARBAR_GITHUB_OWNER: ${{ github.repository_owner }}
+          PULSARBAR_MAC_SIGN_IDENTITY: ${{ secrets.PULSARBAR_MAC_SIGN_IDENTITY }}
+          PULSARBAR_MAC_NOTARY_PROFILE: ${{ secrets.PULSARBAR_MAC_NOTARY_PROFILE }}
+          IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          mkdir -p "$PULSARBAR_MAC_OUTPUT"
+          if [ -n "${PULSARBAR_MAC_SIGN_IDENTITY:-}" ] && [ -n "${PULSARBAR_MAC_NOTARY_PROFILE:-}" ]; then
+            ./apps/macos/Scripts/build.sh --distribution
+          elif [ "$IS_TAG" = "true" ]; then
+            echo "Tagged release requires PULSARBAR_MAC_SIGN_IDENTITY and PULSARBAR_MAC_NOTARY_PROFILE." >&2
+            exit 1
+          else
+            ./apps/macos/Scripts/build.sh
+            VERSION="$(node -p "require('./apps/desktop/package.json').version")"
+            ditto -c -k --sequesterRsrc --keepParent "$PULSARBAR_MAC_OUTPUT/PULSARBAR.app" "$PULSARBAR_MAC_OUTPUT/PULSARBAR-${VERSION}-macos-local.zip"
+          fi
+      - name: Build universal macOS CLI
+        run: |
+          cargo build --locked --release --target aarch64-apple-darwin --manifest-path apps/cli/Cargo.toml
+          cargo build --locked --release --target x86_64-apple-darwin --manifest-path apps/cli/Cargo.toml
+          lipo -create \
+            apps/cli/target/aarch64-apple-darwin/release/pulsarbar \
+            apps/cli/target/x86_64-apple-darwin/release/pulsarbar \
+            -output release-artifacts/pulsarbar-macos-universal
+          chmod 0755 release-artifacts/pulsarbar-macos-universal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: release-artifacts/*
+
+  build-linux:
+    name: Build Linux desktop packages & static CLI
+    needs: [verify-tag]
+    if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev pkg-config musl-tools zstd
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl,aarch64-unknown-linux-musl
+      - run: npm ci --prefix apps/desktop
+      - name: Build Linux Tauri desktop & packages
+        env:
+          PULSARBAR_GITHUB_OWNER: ${{ github.repository_owner }}
+        run: |
+          cargo build --locked --release --manifest-path apps/desktop/src-tauri/Cargo.toml
+          mkdir -p dists release-artifacts
+          AI_BAR_LINUX_BINARY="$PWD/apps/desktop/src-tauri/target/release/ai-bar-desktop" node apps/desktop/scripts/packages.mjs
+          cp dists/PULSARBAR-*-ubuntu-amd64.deb dists/PULSARBAR-*-omarchy-x86_64.pkg.tar.zst dists/ai-bar-linux-x64 release-artifacts/
+      - name: Build static Linux musl CLIs (x64 & arm64)
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+        run: |
+          cargo build --locked --release --target x86_64-unknown-linux-musl --manifest-path apps/cli/Cargo.toml
+          cp apps/cli/target/x86_64-unknown-linux-musl/release/pulsarbar release-artifacts/pulsarbar-linux-x64
+          chmod 0755 release-artifacts/pulsarbar-linux-x64
+          cargo build --locked --release --target aarch64-unknown-linux-musl --manifest-path apps/cli/Cargo.toml
+          cp apps/cli/target/aarch64-unknown-linux-musl/release/pulsarbar release-artifacts/pulsarbar-linux-arm64
+          chmod 0755 release-artifacts/pulsarbar-linux-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: release-artifacts/*
+
+  build-windows:
+    name: Build Windows installer, portable ZIP & CLI
+    needs: [verify-tag]
+    if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --prefix apps/desktop
+      - name: Build Windows installer & portable ZIP
+        shell: pwsh
+        env:
+          PULSARBAR_GITHUB_OWNER: ${{ github.repository_owner }}
+          PULSARBAR_WINDOWS_CERT_THUMBPRINT: ${{ secrets.PULSARBAR_WINDOWS_CERT_THUMBPRINT }}
+          IS_TAG: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          if ($env:PULSARBAR_WINDOWS_CERT_THUMBPRINT) {
+            npm run build:windows --prefix apps/desktop -- --distribution
+            npm run build:windows:portable --prefix apps/desktop -- --distribution
+          } elseif ($env:IS_TAG -eq "true") {
+            Write-Error "Tagged release requires PULSARBAR_WINDOWS_CERT_THUMBPRINT for signed Windows artifacts."
+            exit 1
+          } else {
+            npm run build:windows --prefix apps/desktop
+            npm run build:windows:portable --prefix apps/desktop
+          }
+          New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
+          if ($env:PULSARBAR_WINDOWS_CERT_THUMBPRINT) {
+            Copy-Item dists/release/PULSARBAR-*-windows-x64-setup.exe release-artifacts/
+            Copy-Item dists/release/PULSARBAR-*-windows-x64-portable.zip release-artifacts/
+          } else {
+            Copy-Item dists/PULSARBAR-*-windows-x64-setup.exe release-artifacts/
+            Copy-Item dists/PULSARBAR-*-windows-x64-portable.zip release-artifacts/
+          }
+      - name: Build Windows CLI
+        shell: pwsh
+        run: |
+          cargo build --locked --release --manifest-path apps/cli/Cargo.toml
+          Copy-Item apps/cli/target/release/pulsarbar.exe release-artifacts/pulsarbar-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: release-artifacts/*
+
+  publish:
+    name: Generate SHA256SUMS, SLSA provenance & publish GitHub Release
+    needs: [verify-tag, build-macos, build-linux, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v') && needs.verify-tag.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: staged
+          merge-multiple: true
+      - name: Generate and verify unified SHA256SUMS
+        run: |
+          rm -f staged/SHA256SUMS SHA256SUMS.tmp
+          (cd staged && LC_ALL=C shasum -a 256 -- *) > SHA256SUMS.tmp
+          mv SHA256SUMS.tmp staged/SHA256SUMS
+          (cd staged && shasum -a 256 -c SHA256SUMS)
+          cat staged/SHA256SUMS
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: staged/*
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" staged/* \
+            --title "PULSARBAR $TAG" \
+            --generate-notes

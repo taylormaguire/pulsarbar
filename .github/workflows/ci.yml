@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "CHANGELOG.md"
+      - "SECURITY.md"
+      - "LICENSE"
+  pull_request:
+    paths-ignore:
+      - "README.md"
+      - "CHANGELOG.md"
+      - "SECURITY.md"
+      - "LICENSE"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop-and-cli:
+    name: Apps & CLI (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run macOS Swift tests
+        if: runner.os == 'macOS'
+        run: ./apps/macos/Scripts/test.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install Linux WebKit/GTK dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev pkg-config
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install desktop JS dependencies
+        run: npm ci --prefix apps/desktop
+      - name: Run Desktop JS & packaging tests
+        run: |
+          npm test --prefix apps/desktop
+          node --test apps/desktop/test/packaging.test.mjs
+      - name: Run Tauri Rust tests & Clippy
+        run: |
+          cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+          cargo clippy --locked --all-targets --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
+      - name: Run CLI Rust tests & Clippy
+        run: |
+          cargo test --locked --manifest-path apps/cli/Cargo.toml
+          cargo clippy --locked --all-targets --manifest-path apps/cli/Cargo.toml -- -D warnings
+
+  raycast:
+    name: Raycast & VS Code tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/raycast/package-lock.json
+      - run: npm ci --prefix apps/raycast
+      - run: make test-raycast
+      - run: make test-vscode
+
+  website:
+    name: Website check & build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --prefix website
+      - run: make web-check
+      - run: make web-build
+
+  security-audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: npm audit
+        run: |
+          npm audit --prefix website
+          npm audit --prefix apps/desktop
+          npm audit --prefix apps/raycast
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@cargo-audit
+      - name: cargo audit (CLI & Desktop)
+        run: |
+          cargo audit --file apps/cli/Cargo.lock
+          cargo audit --file apps/desktop/src-tauri/Cargo.lock

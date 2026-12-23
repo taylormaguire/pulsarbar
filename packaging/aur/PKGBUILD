@@ -1,0 +1,27 @@
+# Maintainer: PULSARBAR Contributors
+# Arch Linux / Omarchy AUR PKGBUILD template (replace sha256sums on release)
+
+pkgname=pulsarbar-bin
+pkgver=0.6.0
+pkgrel=1
+pkgdesc="Local-first AI usage limit, burn pace, and 26-week history monitor (Tauri tray app + Ratatui CLI)"
+arch=('x86_64')
+url="https://pulsarbar.dev/"
+license=('MIT')
+depends=('gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'libsecret')
+provides=('pulsarbar')
+conflicts=('pulsarbar')
+source=(
+  "https://github.com/taylormaguire/pulsarbar/releases/download/v${pkgver}/PULSARBAR-${pkgver}-omarchy-x86_64.pkg.tar.zst"
+  "https://github.com/taylormaguire/pulsarbar/releases/download/v${pkgver}/pulsarbar-linux-x64"
+)
+sha256sums=(
+  '<SHA256_OMARCHY_PKG>'
+  '<SHA256_CLI_LINUX>'
+)
+noextract=("PULSARBAR-${pkgver}-omarchy-x86_64.pkg.tar.zst")
+
+package() {
+  tar --zstd -xf "${srcdir}/PULSARBAR-${pkgver}-omarchy-x86_64.pkg.tar.zst" -C "${pkgdir}" usr/
+  install -Dm755 "${srcdir}/pulsarbar-linux-x64" "${pkgdir}/usr/bin/pulsarbar"
+}

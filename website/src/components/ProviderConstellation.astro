@@ -1,0 +1,290 @@
+---
+import { PROVIDERS } from '../config/site';
+---
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="engines" class="section-shell" aria-labelledby="engines-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="mono-eyebrow">
+        <span class="signal-dot" aria-hidden="true"></span>
+        01 / PROVIDERS
+      </span>
+      <h2 id="engines-title" class="section-title">
+        Five AI engines, one glance.
+      </h2>
+      <p class="section-lead">
+        Real provider quotas—not token estimates. Track every subscription passively in the background, plus
+        optional local <strong>Claude Code</strong> activity and <strong>OpenRouter</strong> API credits.
+      </p>
+    </div>
+
+    <div class="constellation-grid">
+      {
+        PROVIDERS.map((provider, idx) => (
+          <article
+            class={`engine-card hud-panel spotlight-card reveal reveal-delay-${(idx % 3) + 1}`}
+            style={`--accent: ${provider.color}; --spot-color: ${provider.glow};`}
+          >
+            <div class="engine-id-group">
+              <div class={`engine-icon ${'invertInDark' in provider && provider.invertInDark ? 'is-codex' : ''}`}>
+                <img src={provider.icon} alt={`${provider.name} logo`} width="26" height="26" loading="lazy" />
+              </div>
+              <div>
+                <div class="engine-vendor">{provider.vendor}</div>
+                <h3 class="engine-name">{provider.name}</h3>
+              </div>
+            </div>
+
+            <p class="engine-summary">{provider.summary}</p>
+
+            <div class="engine-tags">
+              {provider.tags.map((tag) => (
+                <span class="engine-tag">{tag}</span>
+              ))}
+            </div>
+
+            <div class="engine-footer">
+              <span class="auth-dot" aria-hidden="true" />
+              <span>{provider.authModel}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="companions-strip reveal">
+      <div class="companion-tile hud-panel">
+        <span class="companion-dot" style="background: var(--claude);" aria-hidden="true"></span>
+        <div>
+          <strong>Claude Code local pulse</strong>
+          <span>24h &amp; 7d sessions, tokens, cache hit rate, and est. API value—read directly from <code>~/.claude/projects</code> with zero network calls.</span>
+        </div>
+      </div>
+
+      <div class="companion-tile hud-panel">
+        <span class="companion-dot" style="background: var(--info);" aria-hidden="true"></span>
+        <div>
+          <strong>OpenRouter credit watch</strong>
+          <span>Opt-in API balance &amp; weekly spend tracking alongside your subscriptions—key stored strictly in your OS Keychain.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-footnote reveal">
+      <span>Want setup steps, multi-account isolation, or CLI specifics?</span>
+      <a href="/docs/#providers" class="footnote-link">Read the Flight Manual →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .constellation-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .engine-card {
+    grid-column: span 2;
+    padding: clamp(1.35rem, 2.2vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-radius: 20px;
+  }
+
+  .engine-card:nth-child(1),
+  .engine-card:nth-child(2) {
+    grid-column: span 3;
+  }
+
+  .engine-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 28px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .engine-id-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .engine-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 18%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .engine-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+
+  .engine-icon.is-codex img {
+    filter: invert(1);
+    transform: scale(1.75);
+  }
+
+  .engine-vendor {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .engine-name {
+    margin: 0.12rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .engine-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .engine-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .engine-tag {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    padding: 0.24rem 0.58rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, rgba(255, 255, 255, 0.06));
+    color: var(--text-primary);
+  }
+
+  .engine-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .auth-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+
+  .companions-strip {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .companion-tile {
+    padding: 1.05rem 1.25rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.78rem;
+  }
+
+  .companion-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    margin-top: 0.42rem;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .companion-tile strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.22rem;
+  }
+
+  .companion-tile span {
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: var(--text-secondary);
+  }
+
+  .companion-tile code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.06rem 0.3rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .section-footnote {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .footnote-link {
+    color: var(--info);
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .footnote-link:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 1040px) {
+    .constellation-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .engine-card,
+    .engine-card:nth-child(1),
+    .engine-card:nth-child(2) {
+      grid-column: span 1;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .constellation-grid,
+    .companions-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

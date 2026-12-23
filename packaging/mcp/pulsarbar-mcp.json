@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pulsarbar": {
+      "command": "pulsarbar",
+      "args": ["--mcp"]
+    }
+  }
+}

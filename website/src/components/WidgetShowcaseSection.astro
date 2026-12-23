@@ -1,0 +1,804 @@
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="widgets" class="section-shell" aria-labelledby="widgets-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="mono-eyebrow">
+        <span class="signal-dot" aria-hidden="true"></span>
+        03 / WIDGETS &amp; FLOATING HUD
+      </span>
+      <h2 id="widgets-title" class="section-title">
+        Always in sight.<br />Never in the way.
+      </h2>
+      <p class="section-lead">
+        Pin native <strong>macOS Desktop Widgets</strong>, summon a translucent <strong>Floating HUD</strong>{' '}
+        (<code>⌥⌘W</code>), add <strong>Raycast Root Search Widgets</strong>, or show live <code>%</code> right in your
+        menu bar—all synced with zero extra clicks.
+      </p>
+    </div>
+
+    <!-- Interactive Desktop Surface showing Menu Bar Readout + Small/Medium Widgets + Floating HUD -->
+    <div class="widget-stage hud-panel reticle-corners reveal">
+      <!-- Top Control Strip: Live Menu Bar Readout Preview + Used/Left Toggle -->
+      <div class="ws-topbar">
+        <div class="ws-menubar-demo" aria-live="polite">
+          <span class="ws-mb-label">MENU BAR</span>
+          <div class="ws-mb-pill" id="ws-mb-preview">
+            <img src="/icons/pulsar-menu.svg" alt="" width="15" height="15" class="ws-mb-glyph" />
+            <span class="ws-mb-text tabular" id="ws-mb-text">82%</span>
+            <span class="ws-mb-dot" aria-hidden="true"></span>
+          </div>
+          <div class="ws-mb-modes" role="group" aria-label="Menu bar readout mode">
+            <button type="button" class="ws-mode-chip" data-ws-mb-mode="icon">Icon only</button>
+            <button type="button" class="ws-mode-chip" data-ws-mb-mode="dual">Dual bars (5h+7d)</button>
+            <button type="button" class="ws-mode-chip is-active" data-ws-mb-mode="highest">Highest %</button>
+            <button type="button" class="ws-mode-chip" data-ws-mb-mode="pinned">Pinned (Claude)</button>
+          </div>
+        </div>
+
+        <div class="ws-right-controls">
+          <button type="button" class="ws-toggle-btn tabular" id="ws-mode-toggle" aria-pressed="false">
+            Showing: <strong>% Used</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated macOS Wallpaper Desktop with the 3 Authentic Widget Surfaces -->
+      <div class="ws-desktop" id="ws-desktop">
+        <div class="ws-desktop-glow" aria-hidden="true"></div>
+
+        <div class="ws-cards-grid">
+          <!-- 1. Native macOS WidgetKit · Small -->
+          <div class="ws-slot">
+            <div class="wk-widget wk-small" role="region" aria-label="macOS Small Desktop Widget preview">
+              <div class="wk-head">
+                <span class="wk-brand">PULSARBAR</span>
+                <span class="wk-mode tabular" data-ws-mode-label>USED</span>
+              </div>
+
+              <div class="wk-rows" id="ws-small-rows">
+                <div class="wk-row" data-ws-row="claude" data-used="42">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--claude);"></span>
+                    <span class="wk-title">Claude</span>
+                    <span class="wk-pct tabular">42%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 42%; background: var(--claude);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="codex" data-used="26">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--codex);"></span>
+                    <span class="wk-title">Codex</span>
+                    <span class="wk-pct tabular">26%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 26%; background: var(--codex);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="gemini" data-used="54">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--gemini);"></span>
+                    <span class="wk-title">Gemini</span>
+                    <span class="wk-pct tabular">54%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 54%; background: var(--gemini);"></div></div>
+                </div>
+              </div>
+
+              <div class="wk-foot tabular">Updated 2:42 PM</div>
+            </div>
+            <span class="ws-slot-caption">macOS Desktop Widget · Small</span>
+          </div>
+
+          <!-- 2. Native macOS WidgetKit · Medium -->
+          <div class="ws-slot">
+            <div class="wk-widget wk-medium" role="region" aria-label="macOS Medium Desktop Widget preview">
+              <div class="wk-head">
+                <span class="wk-brand">PULSARBAR</span>
+                <span class="wk-mode tabular" data-ws-mode-label>USED</span>
+              </div>
+
+              <div class="wk-rows">
+                <div class="wk-row" data-ws-row="claude" data-used="42">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--claude);"></span>
+                    <span class="wk-title">Claude</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">3d 13h</span>
+                    <span class="wk-pct tabular">42%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 42%; background: var(--claude);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="codex" data-used="26">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--codex);"></span>
+                    <span class="wk-title">ChatGPT / Codex</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">2d 16h</span>
+                    <span class="wk-pct tabular">26%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 26%; background: var(--codex);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="gemini" data-used="54">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--gemini);"></span>
+                    <span class="wk-title">Gemini</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">3d 2h</span>
+                    <span class="wk-pct tabular">54%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 54%; background: var(--gemini);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="grok" data-used="82">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--grok);"></span>
+                    <span class="wk-title">Grok</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">1d 10h</span>
+                    <span class="wk-pct tabular">82%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 82%; background: var(--grok);"></div></div>
+                </div>
+              </div>
+
+              <div class="wk-cc-foot">
+                <span>Local Agents 24h</span>
+                <span class="tabular">6 sessions · 24.8M tok</span>
+              </div>
+            </div>
+            <span class="ws-slot-caption">macOS Desktop Widget · Medium</span>
+          </div>
+
+          <!-- 3. Interactive Floating Desktop HUD (⌥⌘W) -->
+          <div class="ws-slot">
+            <div class="wk-widget wk-hud" id="ws-hud-card" role="region" aria-label="Floating Desktop HUD preview">
+              <div class="wk-head wk-hud-head">
+                <div class="wk-hud-left">
+                  <span class="wk-grip" aria-hidden="true">≡</span>
+                  <span class="wk-brand">PULSARBAR</span>
+                  <button type="button" class="wk-pill-btn tabular" id="ws-hud-mode-pill" title="Click to toggle % Used / % Left">
+                    USED
+                  </button>
+                </div>
+
+                <div class="wk-hud-actions">
+                  <button
+                    type="button"
+                    class="wk-icon-btn is-pinned"
+                    id="ws-hud-pin"
+                    aria-pressed="true"
+                    title="Always on top (click to toggle)"
+                    aria-label="Toggle always on top"
+                  >
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d="M9.8 1.9a1 1 0 0 1 1.4 0l2.9 2.9a1 1 0 0 1-.4 1.66l-2.16.65-2.3 2.3.52 2.48a.75.75 0 0 1-1.26.69L6.3 10.38l-3.77 3.77a.65.65 0 1 1-.92-.92L5.38 9.46 3.18 7.26A.75.75 0 0 1 3.87 6l2.48.52 2.3-2.3.65-2.16a1 1 0 0 1 .5-.16Z" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="wk-icon-btn"
+                    id="ws-hud-refresh"
+                    title="Pulse refresh preview"
+                    aria-label="Refresh meters"
+                  >
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M13 8a5 5 0 1 1-1.3-3.36M13 3v2.5h-2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="wk-rows">
+                <div class="wk-row" data-ws-row="claude" data-used="42">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--claude);"></span>
+                    <span class="wk-title">Claude</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">3d 13h</span>
+                    <span class="wk-pct tabular">42%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 42%; background: var(--claude);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="codex" data-used="26">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--codex);"></span>
+                    <span class="wk-title">ChatGPT / Codex</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">2d 16h</span>
+                    <span class="wk-pct tabular">26%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 26%; background: var(--codex);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="gemini" data-used="54">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--gemini);"></span>
+                    <span class="wk-title">Gemini</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">3d 2h</span>
+                    <span class="wk-pct tabular">54%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 54%; background: var(--gemini);"></div></div>
+                </div>
+
+                <div class="wk-row" data-ws-row="grok" data-used="91">
+                  <div class="wk-row-top">
+                    <span class="wk-dot" style="background: var(--grok);"></span>
+                    <span class="wk-title">Grok</span>
+                    <span class="wk-bucket">Weekly</span>
+                    <span class="wk-reset tabular">1d 10h</span>
+                    <span class="wk-pct is-warn tabular">91%</span>
+                  </div>
+                  <div class="wk-track"><div class="wk-fill" style="width: 91%; background: var(--grok);"></div></div>
+                </div>
+              </div>
+
+              <div class="wk-cc-foot wk-hud-divider">
+                <span>Local Agents 24h</span>
+                <span class="tabular">6 sessions · 24.8M tok</span>
+              </div>
+            </div>
+            <span class="ws-slot-caption">Floating HUD (<code>⌥⌘W</code>) · <span id="ws-hud-pin-state">Pinned on top</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Single-Row Highlights Strip -->
+      <div class="ws-meta-strip tabular">
+        <span><code>⌥⌘W</code> Floating HUD</span>
+        <span class="ws-sep" aria-hidden="true">·</span>
+        <span><code>⌥⌘P</code> Dashboard &amp; Shortcuts</span>
+        <span class="ws-sep" aria-hidden="true">·</span>
+        <span>macOS WidgetKit (Small, Medium &amp; Large)</span>
+        <span class="ws-sep" aria-hidden="true">·</span>
+        <span>Raycast &amp; VS Code / Cursor</span>
+        <span class="ws-sep" aria-hidden="true">·</span>
+        <span>Always-on-top Pin on Windows &amp; Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .widget-stage {
+    border-radius: 22px;
+    padding: clamp(0.95rem, 2vw, 1.35rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+  }
+
+  .ws-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    flex-wrap: wrap;
+    padding: 0.1rem 0.25rem;
+  }
+
+  .ws-menubar-demo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .ws-mb-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+
+  .ws-mb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .ws-mb-glyph {
+    width: 15px;
+    height: 15px;
+    filter: brightness(0) invert(1);
+  }
+
+  .ws-mb-text:empty {
+    display: none;
+  }
+
+  .ws-mb-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--warn);
+    box-shadow: 0 0 8px var(--warn);
+  }
+
+  .ws-mb-modes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+  }
+
+  .ws-mode-chip,
+  .ws-toggle-btn {
+    padding: 0.32rem 0.68rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .ws-mode-chip:hover,
+  .ws-toggle-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .ws-mode-chip.is-active {
+    background: rgba(79, 142, 247, 0.2);
+    border-color: rgba(108, 182, 255, 0.42);
+    color: #ffffff;
+  }
+
+  .ws-toggle-btn strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* Simulated Deep-Space macOS Desktop Canvas */
+  .ws-desktop {
+    position: relative;
+    border-radius: 16px;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background:
+      radial-gradient(58% 72% at 22% 18%, rgba(79, 142, 247, 0.22), transparent 68%),
+      radial-gradient(52% 66% at 84% 80%, rgba(167, 139, 250, 0.18), transparent 68%),
+      radial-gradient(45% 55% at 50% 50%, rgba(217, 119, 87, 0.09), transparent 72%),
+      linear-gradient(155deg, #070b15 0%, #05070e 52%, #0a0d1b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    overflow: hidden;
+  }
+
+  .ws-desktop-glow {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  .ws-cards-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(190px, 0.72fr) minmax(270px, 1.14fr) minmax(270px, 1.14fr);
+    gap: clamp(1rem, 2.2vw, 1.65rem);
+    align-items: end;
+  }
+
+  .ws-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .ws-slot-caption {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .ws-slot-caption code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.05rem 0.28rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+  }
+
+  /* Authentic macOS WidgetKit + Floating HUD Surface */
+  .wk-widget {
+    width: 100%;
+    padding: 0.95rem 1.05rem;
+    border-radius: 20px;
+    background: rgba(18, 22, 34, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 22px 50px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 0.62rem;
+    transition: transform 0.28s var(--ease-expo), border-color 0.25s ease, box-shadow 0.28s ease;
+  }
+
+  .wk-widget:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .wk-small {
+    max-width: 230px;
+    min-height: 214px;
+  }
+
+  .wk-medium {
+    min-height: 214px;
+  }
+
+  .wk-hud {
+    border-radius: 15px;
+    background: rgba(14, 18, 29, 0.86);
+    border-color: rgba(108, 182, 255, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 24px 60px rgba(0, 0, 0, 0.65),
+      0 0 36px rgba(79, 142, 247, 0.12);
+    min-height: 214px;
+  }
+
+  .wk-hud.is-pulsing {
+    border-color: rgba(108, 182, 255, 0.62);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 24px 60px rgba(0, 0, 0, 0.65),
+      0 0 42px rgba(79, 142, 247, 0.34);
+  }
+
+  .wk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .wk-hud-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .wk-grip {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    user-select: none;
+  }
+
+  .wk-brand {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--text-secondary);
+  }
+
+  .wk-mode {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .wk-pill-btn {
+    border: 0;
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .wk-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .wk-hud-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .wk-icon-btn {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .wk-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .wk-icon-btn.is-pinned {
+    color: var(--info);
+  }
+
+  .wk-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .wk-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+  }
+
+  .wk-row-top {
+    display: flex;
+    align-items: center;
+    gap: 0.36rem;
+    min-width: 0;
+  }
+
+  .wk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .wk-title {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wk-bucket {
+    font-size: 0.58rem;
+    font-weight: 500;
+    padding: 0.06rem 0.34rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .wk-reset {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .wk-small .wk-pct {
+    margin-left: auto;
+  }
+
+  .wk-pct {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 2.3rem;
+    text-align: right;
+  }
+
+  .wk-pct.is-warn {
+    color: var(--warn);
+  }
+
+  .wk-track {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    overflow: hidden;
+  }
+
+  .wk-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.3s var(--ease-expo);
+  }
+
+  .wk-foot {
+    font-size: 0.62rem;
+    color: var(--text-dim);
+  }
+
+  .wk-cc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.64rem;
+    color: var(--text-secondary);
+    padding-top: 0.15rem;
+  }
+
+  .wk-cc-foot .tabular {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .wk-hud-divider {
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ws-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem 0.75rem;
+    padding-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .ws-meta-strip code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.08rem 0.34rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .ws-sep {
+    opacity: 0.45;
+  }
+
+  @media (max-width: 1020px) {
+    .ws-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .ws-slot:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .ws-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .ws-sep {
+      display: none;
+    }
+    .ws-meta-strip {
+      gap: 0.4rem 0.9rem;
+    }
+  }
+</style>
+
+<script>
+  const wsModeToggle = document.getElementById('ws-mode-toggle') as HTMLButtonElement | null;
+  const wsHudModePill = document.getElementById('ws-hud-mode-pill') as HTMLButtonElement | null;
+  const wsHudPin = document.getElementById('ws-hud-pin') as HTMLButtonElement | null;
+  const wsHudRefresh = document.getElementById('ws-hud-refresh') as HTMLButtonElement | null;
+  const wsHudCard = document.getElementById('ws-hud-card');
+  const wsHudPinState = document.getElementById('ws-hud-pin-state');
+  const wsModeLabels = document.querySelectorAll<HTMLElement>('[data-ws-mode-label]');
+  const wsRows = document.querySelectorAll<HTMLElement>('[data-ws-row]');
+  const wsMbChips = document.querySelectorAll<HTMLButtonElement>('[data-ws-mb-mode]');
+  const wsMbText = document.getElementById('ws-mb-text');
+
+  let wsShowUsed = true;
+  let wsMbMode: 'icon' | 'dual' | 'highest' | 'pinned' = 'highest';
+  let wsPinned = true;
+
+  const syncWidgets = () => {
+    const label = wsShowUsed ? 'USED' : 'LEFT';
+    wsModeLabels.forEach((el) => {
+      el.textContent = label;
+    });
+    if (wsHudModePill) wsHudModePill.textContent = label;
+    if (wsModeToggle) {
+      wsModeToggle.setAttribute('aria-pressed', String(!wsShowUsed));
+      const strong = wsModeToggle.querySelector('strong');
+      if (strong) strong.textContent = wsShowUsed ? '% Used' : '% Left';
+    }
+
+    wsRows.forEach((row) => {
+      const used = Number(row.dataset.used || 0);
+      const val = wsShowUsed ? used : Math.max(0, 100 - used);
+      const pctEl = row.querySelector<HTMLElement>('.wk-pct');
+      const fillEl = row.querySelector<HTMLElement>('.wk-fill');
+      if (pctEl) {
+        pctEl.textContent = `${val}%`;
+        pctEl.classList.toggle('is-warn', used >= 90);
+      }
+      if (fillEl) {
+        fillEl.style.width = `${val}%`;
+      }
+    });
+
+    if (wsMbText) {
+      if (wsMbMode === 'icon') {
+        wsMbText.textContent = '';
+      } else if (wsMbMode === 'dual') {
+        wsMbText.textContent = wsShowUsed ? '5h ▆ · 7d ▄' : '5h ▄ · 7d ▆';
+      } else if (wsMbMode === 'pinned') {
+        const claudeVal = wsShowUsed ? 42 : 58;
+        wsMbText.textContent = `Claude ${claudeVal}%`;
+      } else {
+        const peakVal = wsShowUsed ? 82 : 18;
+        wsMbText.textContent = `${peakVal}%`;
+      }
+    }
+  };
+
+  const toggleUsedMode = () => {
+    wsShowUsed = !wsShowUsed;
+    syncWidgets();
+  };
+
+  wsModeToggle?.addEventListener('click', toggleUsedMode);
+  wsHudModePill?.addEventListener('click', toggleUsedMode);
+
+  wsMbChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      wsMbMode = (chip.dataset.wsMbMode as 'icon' | 'dual' | 'highest' | 'pinned') || 'highest';
+      wsMbChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      syncWidgets();
+    });
+  });
+
+  wsHudPin?.addEventListener('click', () => {
+    wsPinned = !wsPinned;
+    wsHudPin.classList.toggle('is-pinned', wsPinned);
+    wsHudPin.setAttribute('aria-pressed', String(wsPinned));
+    if (wsHudPinState) {
+      wsHudPinState.textContent = wsPinned ? 'Pinned on top' : 'Normal window layer';
+    }
+  });
+
+  wsHudRefresh?.addEventListener('click', () => {
+    if (!wsHudCard) return;
+    wsHudCard.classList.add('is-pulsing');
+    setTimeout(() => wsHudCard.classList.remove('is-pulsing'), 520);
+  });
+
+  syncWidgets();
+</script>

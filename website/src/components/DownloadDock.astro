@@ -1,0 +1,818 @@
+---
+import { PLATFORM_ARTIFACTS, getGitHubUrls } from '../config/site';
+
+const urls = getGitHubUrls();
+---
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<section id="downloads" class="section-shell" aria-labelledby="downloads-title">
+  <div class="container">
+    <div class="dock-header reveal">
+      <div class="section-header dock-header-copy">
+        <span class="mono-eyebrow">
+          <span class="signal-dot" aria-hidden="true"></span>
+          06 / INSTALL
+        </span>
+        <h2 id="downloads-title" class="section-title">
+          Native builds for every desktop &amp; shell.
+        </h2>
+        <p class="section-lead">
+          Swift 6 for macOS (with Desktop Widgets &amp; Floating HUD), ~3–4 MB Rust + Tauri apps for Windows &amp;
+          Linux, and a standalone TUI, status-bar &amp; MCP binary. Every download verifies against GitHub's SHA-256 digest.
+        </p>
+      </div>
+
+      <div class="dock-mode-switch" role="tablist" aria-label="Install method">
+        <button type="button" class="dock-tab is-active" role="tab" aria-selected="true" data-dock-tab="binaries">
+          GitHub Binaries
+        </button>
+        <button type="button" class="dock-tab" role="tab" aria-selected="false" data-dock-tab="source">
+          Build from Source
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Release Telemetry Bar -->
+    <div class="release-banner hud-panel reveal" id="dock-release-banner">
+      <div class="rb-left">
+        <span class="rb-tag tabular" id="dock-release-tag">Release</span>
+        <span class="rb-status" id="dock-release-status">Downloads require a matching release checksum.</span>
+      </div>
+      <div class="rb-right">
+        <a
+          href={urls?.releases}
+          hidden={!urls}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rb-link"
+          id="dock-all-releases-link"
+        >
+          View all releases &amp; changelog ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Panel A: Pre-Built GitHub Release Binaries -->
+    <div id="dock-panel-binaries" class="dock-panel">
+      <div class="platforms-grid" id="dock-platforms-grid">
+        {
+          PLATFORM_ARTIFACTS.map((item, idx) => (
+            <article
+              class={`platform-card hud-panel spotlight-card reveal reveal-delay-${(idx % 3) + 1}`}
+              data-platform-card={item.id}
+            >
+              <div class="pc-top">
+                <div class="pc-title-group">
+                  <span class="pc-os-glyph" aria-hidden="true">
+                    {item.id === 'macos' && (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.63.73-1.18 1.91-1.03 3.04 1.09.08 2.21-.55 2.89-1.37Z" />
+                      </svg>
+                    )}
+                    {item.id === 'windows' && (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 5.5 10.9 4.4v7.2H3V5.5Zm8.9-1.25L21 3v8.6h-9.1V4.25ZM3 12.6h7.9v7.15L3 18.6v-6Zm8.9 0H21V21l-9.1-1.35V12.6Z" />
+                      </svg>
+                    )}
+                    {(item.id === 'ubuntu' || item.id === 'omarchy' || item.id === 'linux' || item.id === 'cli') && (
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="4" width="18" height="16" rx="3" />
+                        <path d="m8 10 3 2.5L8 15m5 0h3.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <div>
+                    <h3 class="pc-name">{item.name}</h3>
+                    <div class="pc-sub">{item.subtitle}</div>
+                  </div>
+                </div>
+                <span class="pc-badge" data-platform-badge={item.id}>{item.badge}</span>
+              </div>
+
+              <div class="pc-specs tabular">
+                <div>
+                  <span>TARGET</span>
+                  <strong>{item.arch}</strong>
+                </div>
+                <div>
+                  <span>PACKAGE</span>
+                  <strong data-artifact-size={item.id}>—</strong>
+                </div>
+              </div>
+
+              <div class="pc-install-hint" data-artifact-hint={item.id}>
+                <code>{item.runtime}</code>
+              </div>
+
+              <div class="pc-actions">
+                <div class="pc-filename tabular" data-artifact-filename={item.id}>No matching release</div>
+                <a
+                  aria-disabled="true"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary pc-dl-btn"
+                  data-artifact-link={item.id}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 2.5v8m0 0-3-3m3 3 3-3M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Unavailable</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- SHA256 Checksum Verification Drawer -->
+      <details class="checksum-drawer hud-panel reveal">
+        <summary class="checksum-summary">
+          <div class="cs-left">
+            <span class="pill-tag">SHA256SUMS</span>
+            <span>Verify release binary integrity before launch</span>
+          </div>
+          <span class="cs-toggle mono-eyebrow">INSPECT DIGESTS +</span>
+        </summary>
+
+        <div class="checksum-body">
+          <div class="checksum-list tabular" id="dock-checksum-list">
+            No checksums are available for this release.
+          </div>
+          <a class="rb-link" href="/docs/#installation">How to compare checksums ↗</a>
+        </div>
+      </details>
+    </div>
+
+    <!-- Panel B: Build from Source -->
+    <div id="dock-panel-source" class="dock-panel" hidden>
+      <div class="source-grid">
+        <div class="source-card hud-panel">
+          <div class="sc-head">
+            <span class="pill-tag">MACOS · SWIFT 6 (APPS/MACOS)</span>
+            <button
+              type="button"
+              class="copy-mini"
+              data-copy-text="make test-macos && make build-macos"
+            >
+              Copy
+            </button>
+          </div>
+          <h3>Compile native macOS menu bar app</h3>
+          <p>From the root of a trusted source checkout, run these commands to test the app and create a DMG in <code>dists/</code>.</p>
+          <pre class="code-block"><code><span class="c-prompt">$</span> make test-macos
+<span class="c-prompt">$</span> make build-macos
+<span class="c-out">Built: dists/PULSARBAR-0.6.0-macos-arm64.dmg</span></code></pre>
+        </div>
+
+        <div class="source-card hud-panel">
+          <div class="sc-head">
+            <span class="pill-tag">RUST + TAURI V2 (APPS/DESKTOP)</span>
+            <button
+              type="button"
+              class="copy-mini"
+              data-copy-text="make test-desktop && make build-windows && make build-portable && make build-linux"
+            >
+              Copy
+            </button>
+          </div>
+          <h3>Build ~3–4 MB Rust + Tauri packages</h3>
+          <p>Compiles stripped LTO Rust binaries from <code>apps/desktop/</code> for Windows <code>setup.exe</code> &amp; portable <code>.zip</code>, Ubuntu <code>.deb</code>, Omarchy <code>.pkg.tar.zst</code>, and <code>SHA256SUMS</code>.</p>
+          <pre class="code-block"><code><span class="c-prompt">$</span> make test-desktop
+<span class="c-prompt">$</span> make build-windows
+<span class="c-prompt">$</span> make build-portable
+<span class="c-prompt">$</span> make build-linux
+<span class="c-out">Outputs + SHA256SUMS → dists/</span></code></pre>
+        </div>
+
+        <div class="source-card hud-panel">
+          <div class="sc-head">
+            <span class="pill-tag">TERMINAL TUI / CLI (APPS/CLI)</span>
+            <button
+              type="button"
+              class="copy-mini"
+              data-copy-text="make test-cli && make install-cli"
+            >
+              Copy
+            </button>
+          </div>
+          <h3>Install the Rust + Ratatui CLI</h3>
+          <p>Installs the standalone <code>pulsarbar</code> binary into Cargo's bin path, or cross-packages macOS Universal, Linux <code>musl</code> (x64 &amp; arm64), and Windows binaries into <code>dists/</code>.</p>
+          <pre class="code-block"><code><span class="c-prompt">$</span> make test-cli
+<span class="c-prompt">$</span> make install-cli
+<span class="c-prompt">$</span> pulsarbar --demo
+<span class="c-out">All 3 OS binaries: make package-cli</span></code></pre>
+        </div>
+
+        <div class="source-card hud-panel">
+          <div class="sc-head">
+            <span class="pill-tag">RAYCAST WIDGETS (APPS/RAYCAST)</span>
+            <button
+              type="button"
+              class="copy-mini"
+              data-copy-text="make test-raycast && make build-raycast"
+            >
+              Copy
+            </button>
+          </div>
+          <h3>Install Raycast Root Search widgets</h3>
+          <p>Builds 4 native Raycast v2.16+ widgets (gauges, burn charts, local coding agents, and resets) for macOS &amp; Windows reading local PulsarBar data with zero network calls.</p>
+          <pre class="code-block"><code><span class="c-prompt">$</span> npm install --prefix apps/raycast
+<span class="c-prompt">$</span> make test-raycast &amp;&amp; make build-raycast
+<span class="c-prompt">$</span> npm run dev --prefix apps/raycast
+<span class="c-out">Then open "Manage Widgets" in Raycast</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dock-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .dock-header-copy {
+    margin-bottom: 0;
+  }
+
+  .dock-mode-switch {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .dock-tab {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 0.55rem 1.05rem;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .dock-tab.is-active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .release-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    margin-bottom: 1.25rem;
+  }
+
+  .rb-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .rb-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(79, 142, 247, 0.16);
+    border: 1px solid rgba(79, 142, 247, 0.34);
+    color: var(--info);
+  }
+
+  .rb-status {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .rb-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+  }
+
+  .rb-link:hover {
+    color: #ffffff;
+  }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .platform-card {
+    padding: 1.4rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .platform-card.is-detected {
+    border-color: rgba(79, 142, 247, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(108, 182, 255, 0.28),
+      0 24px 70px rgba(79, 142, 247, 0.16);
+  }
+
+  .platform-card.is-detected .pc-badge {
+    background: rgba(79, 142, 247, 0.2);
+    border-color: rgba(79, 142, 247, 0.45);
+    color: #dcebff;
+  }
+
+  .platform-card.is-detected .pc-dl-btn:not([aria-disabled='true']) {
+    background: linear-gradient(180deg, #ffffff 0%, #dbe4f5 100%);
+    color: #070910;
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .pc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .pc-os-glyph {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+
+  .pc-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .pc-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  .pc-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.26rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .pc-specs {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 11px;
+    background: rgba(5, 6, 10, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+  }
+
+  .pc-specs span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .pc-specs strong {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .pc-install-hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+
+  .pc-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pc-filename {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rb-link[hidden] { display: none; }
+  .pc-dl-btn[aria-disabled] {
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.55;
+    border-style: dashed;
+  }
+
+  .pc-dl-btn {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  /* Checksums Drawer */
+  .checksum-drawer {
+    margin-top: 1.25rem;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .checksum-summary {
+    list-style: none;
+    padding: 1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checksum-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cs-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .checksum-body {
+    padding: 0 1.35rem 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .checksum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 1rem;
+  }
+
+  :global(.checksum-row) {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.58rem 0.8rem;
+    border-radius: 9px;
+    background: rgba(5, 6, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  :global(.cs-file) {
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  :global(.cs-hash) {
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  :global(.copy-mini) {
+    padding: 0.32rem 0.7rem;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  :global(.copy-mini:hover) {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Source Panel */
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .source-card {
+    padding: 1.65rem;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .source-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .source-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .source-card p code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .code-block {
+    margin: 0.25rem 0 0;
+    padding: 1.05rem 1.15rem;
+    border-radius: 12px;
+    background: rgba(4, 5, 9, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.72;
+    color: #e4eaf7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+
+  .c-prompt {
+    color: var(--codex);
+    user-select: none;
+  }
+
+  .c-out {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1080px) {
+    .platforms-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .source-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 780px) {
+    .platforms-grid,
+    .source-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :global(.checksum-row) {
+      grid-template-columns: 1fr auto;
+    }
+    :global(.cs-hash) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import type { Release } from '../config/releases';
+  import { versionForTag } from '../config/releases';
+  import { getGitHubUrls, PLATFORM_ARTIFACTS } from '../config/site';
+
+  // Tab toggle: GitHub Binaries vs Build from Source
+  const dockTabs = document.querySelectorAll<HTMLButtonElement>('[data-dock-tab]');
+  const panelBin = document.getElementById('dock-panel-binaries');
+  const panelSrc = document.getElementById('dock-panel-source');
+  const releaseBanner = document.getElementById('dock-release-banner');
+
+  dockTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      dockTabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = tab.dataset.dockTab;
+      if (panelBin) panelBin.hidden = target !== 'binaries';
+      if (panelSrc) panelSrc.hidden = target !== 'source';
+      if (releaseBanner) releaseBanner.hidden = target !== 'binaries';
+    });
+  });
+
+  // Detect visitor OS and highlight matching launch bay
+  const ua = navigator.userAgent.toLowerCase();
+  const uadPlatform = (
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform || ''
+  ).toLowerCase();
+  const isAndroid = ua.includes('android') || uadPlatform.includes('android');
+  const detectedId =
+    uadPlatform.includes('mac') || ua.includes('mac os') || ua.includes('macintosh')
+      ? 'macos'
+      : uadPlatform.includes('win') || ua.includes('windows')
+        ? 'windows'
+        : !isAndroid && (ua.includes('ubuntu') || ua.includes('debian'))
+          ? 'ubuntu'
+          : !isAndroid && (uadPlatform.includes('linux') || ua.includes('arch') || ua.includes('linux'))
+            ? 'omarchy'
+            : 'macos';
+
+  const detectedCard = document.querySelector<HTMLElement>(`[data-platform-card="${detectedId}"]`);
+  const detectedBadge = document.querySelector<HTMLElement>(`[data-platform-badge="${detectedId}"]`);
+  if (detectedCard) {
+    detectedCard.classList.add('is-detected');
+    if (detectedBadge) detectedBadge.textContent = 'Detected';
+  }
+
+  // Copy helper
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  function bindCopyButtons(root: ParentNode = document) {
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = '1';
+      btn.dataset.copyOrig = btn.textContent || 'Copy';
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copyText || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const existing = copyTimers.get(btn);
+          if (existing) window.clearTimeout(existing);
+          btn.textContent = 'Copied ✓';
+          const timer = window.setTimeout(() => {
+            btn.textContent = btn.dataset.copyOrig || 'Copy';
+            copyTimers.delete(btn);
+          }, 1500);
+          copyTimers.set(btn, timer);
+        } catch {
+          // Clipboard blocked
+        }
+      });
+    });
+  }
+  bindCopyButtons();
+
+  // Hydrate live GitHub Release metadata from Cloudflare Worker `/api/releases`
+  async function hydrateReleases() {
+    const statusEl = document.getElementById('dock-release-status');
+    const tagEl = document.getElementById('dock-release-tag');
+    const allReleasesLink = document.getElementById('dock-all-releases-link') as HTMLAnchorElement | null;
+    const checksumList = document.getElementById('dock-checksum-list');
+    if (statusEl) statusEl.textContent = 'Checking release checksums…';
+
+    try {
+      const res = await fetch('/api/releases', { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) throw new Error('Release API unavailable');
+      const data: Release = await res.json();
+      const urls = getGitHubUrls(data.repo.owner, data.repo.name);
+      const version = versionForTag(data.release.tag);
+      if (!urls || !version || data.source !== 'github' || !Array.isArray(data.artifacts)) {
+        throw new Error('Release metadata unavailable');
+      }
+
+      const rows = document.createDocumentFragment();
+      for (const platform of PLATFORM_ARTIFACTS) {
+        const matches = platform.filenames.flatMap((pattern) => {
+          const filename = pattern.replace('{version}', version);
+          return data.artifacts.filter((asset) => asset.id === platform.id && asset.filename === filename
+            && asset.downloadUrl === urls.downloadAsset(data.release.tag, filename)
+            && /^[a-f0-9]{64}$/.test(asset.sha256));
+        });
+        if (!matches.length) continue;
+
+        const card = document.querySelector<HTMLElement>(`[data-platform-card="${platform.id}"]`);
+        const link = card?.querySelector<HTMLAnchorElement>('[data-artifact-link]');
+        if (!card || !link) continue;
+        const primary = matches[0];
+        card.querySelector('[data-artifact-filename]')!.textContent = primary.filename;
+        card.querySelector('[data-artifact-size]')!.textContent = primary.size;
+        card.querySelector('[data-artifact-hint] code')!.textContent = primary.filename.endsWith('.zip')
+          ? 'Extract the archive and check the publisher of PULSARBAR.exe.'
+          : platform.installHint.replace('{file}', primary.filename);
+
+        let prev: HTMLAnchorElement = link;
+        for (const asset of matches) {
+          const action: HTMLAnchorElement = asset === primary ? link : (link.cloneNode(true) as HTMLAnchorElement);
+          action.href = urls.downloadAsset(data.release.tag, asset.filename);
+          action.removeAttribute('aria-disabled');
+          action.querySelector('span')!.textContent = asset.filename.endsWith('.zip')
+            ? 'Download portable ZIP'
+            : asset.filename === 'pulsarbar-macos-universal'
+              ? 'Download macOS CLI'
+              : asset.filename === 'pulsarbar-linux-x64'
+                ? 'Download Linux x64 CLI'
+                : asset.filename === 'pulsarbar-linux-arm64'
+                  ? 'Download Linux ARM64 CLI'
+                  : asset.filename === 'pulsarbar-windows-x64.exe'
+                    ? 'Download Windows CLI'
+                    : `Download ${platform.name}`;
+          if (action !== link) {
+            prev.after(action);
+            prev = action;
+          }
+
+          const row = document.createElement('div');
+          row.className = 'checksum-row';
+          const file = document.createElement('span');
+          file.className = 'cs-file';
+          file.textContent = asset.filename;
+          const hash = document.createElement('code');
+          hash.className = 'cs-hash';
+          hash.textContent = asset.sha256;
+          const copy = document.createElement('button');
+          copy.className = 'copy-mini';
+          copy.type = 'button';
+          copy.textContent = 'Copy hash';
+          copy.dataset.copyText = asset.sha256;
+          row.append(file, hash, copy);
+          rows.append(row);
+        }
+      }
+      if (!rows.childElementCount) throw new Error('No matching checksums');
+      if (checksumList) {
+        checksumList.replaceChildren(rows);
+        bindCopyButtons(checksumList);
+      }
+      document.querySelectorAll('[data-live-version]').forEach((el) => { el.textContent = data.release.tag; });
+      if (tagEl) tagEl.textContent = data.release.tag;
+      if (allReleasesLink) {
+        allReleasesLink.href = urls.releases;
+        allReleasesLink.hidden = false;
+      }
+      const published = new Date(data.release.publishedAt).toLocaleDateString('en-US', { dateStyle: 'medium' });
+      if (statusEl) statusEl.textContent = `Published ${published} · ${data.repo.owner}/${data.repo.name}`;
+    } catch {
+      if (statusEl) statusEl.textContent = 'Downloads are unavailable until release checksums can be confirmed.';
+    }
+  }
+
+  hydrateReleases();
+</script>

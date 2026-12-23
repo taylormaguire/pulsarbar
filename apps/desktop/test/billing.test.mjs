@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {renewalDateForAccount} from '../app/core.mjs';
+const code=fs.readFileSync(new URL('../app/billing-renewal.js',import.meta.url),'utf8');
+const sandbox={};vm.runInNewContext(code,sandbox);
+const {extract}=sandbox.PulsarBilling,now=new Date(2026,11,7,12);
+test('billing extraction only accepts explicit future renewal labels',()=>{
+ assert.equal(extract('Next billing date\nJanuary 12, 2027',now),'2027-01-12');
+ assert.equal(extract('Your subscription will automatically renew on December 31, 2026',now),'2026-12-31');
+ assert.equal(extract('Renews on\n2026-12-15',now),'2026-12-15');
+ assert.equal(extract('Next payment: 12 January 2027',now),'2027-01-12');
+ assert.equal(extract('NEXT BILLING DATE: JAN 1ST, 2027',now),'2027-01-01');
+ assert.equal(extract('Renews on 12th Sept 2027',now),'2027-09-12');
+ for(const text of ['Weekly reset January 12, 2027','Credits expire on January 12, 2027','Invoice date January 12, 2027','Next billing date February 30, 2027','Next payment 2026-02-30','Next payment January 12, 2025','Subscription canceled\nNext payment January 12, 2027'])assert.equal(extract(text,now),null,text);
+});
+test('manual monthly dates preserve the original day across shorter months',()=>{
+ const settings={renewalDates:{a:'2026-01-31'}};
+ assert.equal(renewalDateForAccount(settings,'a',new Date(2027,1,3)).date.getDate(),28);
+ assert.equal(renewalDateForAccount(settings,'a',new Date(2028,1,3)).date.getDate(),29);
+ assert.equal(renewalDateForAccount(settings,'a',new Date(2027,2,3)).date.getDate(),31);
+ const rolled=renewalDateForAccount({renewalDates:{a:'2026-01-12'}},'a',new Date(2026,11,20));
+ assert.equal(rolled.date.getFullYear(),2027);assert.equal(rolled.date.getMonth(),0);assert.equal(rolled.date.getDate(),12);
+ assert.equal(renewalDateForAccount(settings,'missing',now),null);
+});
+test('confirmed service dates win, expired dates fall back to the monthly day',()=>{
+ const settings={renewalDates:{a:'2026-01-31'},reportedRenewalDates:{a:'2027-01-12'}};
+ assert.equal(renewalDateForAccount(settings,'a',now).source,'service');
+ assert.equal(renewalDateForAccount(settings,'a',new Date(2027,0,13)).source,'manual');
+ assert.equal(renewalDateForAccount(settings,'a',new Date(2027,0,13)).date.getDate(),31);
+ assert.equal(renewalDateForAccount({reportedRenewalDates:{a:'2025-01-12'}},'a',now),null);
+});
+test('Mac and Tauri use the same strict read-only billing parser',()=>{
+ assert.equal(code,fs.readFileSync(new URL('../../macos/Sources/AIBar/Resources/billing-renewal.js',import.meta.url),'utf8'));
+ assert.ok(!code.includes('fetch('));assert.ok(!code.includes('.click('));
+});
+
+test('usage readers return data directly and ignore unrelated documents',async()=>{
+ const readers=['claude','grok'].map(name=>fs.readFileSync(new URL('../src-tauri/src/'+name+'-usage.js',import.meta.url),'utf8'));
+ for(const reader of readers) {
+  const other={location:{origin:'https://untrusted.invalid',pathname:'/settings/usage'}};
+  assert.equal(vm.runInNewContext(reader,other),null);
+  assert.equal(other.location.href,undefined);
+ }
+ const element={getAttribute:()=>null,getClientRects:()=>[{}],closest:()=>null,querySelectorAll:()=>[]};
+ const root={...element,innerText:'Unrelated conversation\nYour usage\nUltra\nThis week\n25%\nFable\n5%',querySelectorAll:()=>[]};
+ let request;
+ const ctx={window:{},getComputedStyle:()=>({visibility:'visible'}),location:{origin:'https://claude.ai',pathname:'/settings/usage'},document:{getElementById:()=>null,body:root,querySelector:()=>root,querySelectorAll:selector=>selector.includes('dialog')?[root]:[{innerText:'Private thread'},{innerText:'Example · Ultra'}]},fetch:async(url,options)=>{request={url,options};return {ok:true,json:async()=>({account:{email_address:'test@example.invalid'}})};}};
+ const first=vm.runInNewContext(readers[0],ctx);
+ assert.equal(first.email,null);
+ assert.equal(first.text.startsWith('Your usage'),true);
+ assert.deepEqual([...first.accountLabels],['Example · Ultra']);
+ assert.equal(request.url,'/api/bootstrap');
+ assert.equal(request.options.redirect,'error');
+ assert.equal(request.options.mode,'same-origin');
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(vm.runInNewContext(readers[0],ctx).email,'test@example.invalid');
+ assert.equal(ctx.location.href,undefined);
+ ctx.location.pathname='/settings/usage-lookalike';
+ assert.equal(vm.runInNewContext(readers[0],ctx),null);
+ ctx.location.hash='#settings/usage';
+ assert.equal(vm.runInNewContext(readers[0],ctx),null);
+ ctx.location.pathname='/chat/current';
+ assert.equal(vm.runInNewContext(readers[0],ctx),null);
+ const dialog={...element,innerText:'Settings\nUsage\nYour usage\nUltra\nThis week\n17%',querySelectorAll:()=>[]};
+ ctx.document.querySelectorAll=selector=>selector.includes('dialog')?[dialog]:[];
+ assert.equal(vm.runInNewContext(readers[0],ctx).text,'Your usage\nUltra\nThis week\n17%');
+ ctx.location.pathname='/settings/usage';
+ assert.equal(vm.runInNewContext(readers[0],ctx).text,'Your usage\nUltra\nThis week\n17%');
+ ctx.document.querySelectorAll=s=>s==='main'?[root]:[];
+ assert.equal(vm.runInNewContext(readers[0],ctx),null);
+ ctx.location.hash='';
+ assert.ok(vm.runInNewContext(readers[0],ctx).text.includes('25%'));
+ ctx.location.hash='#settings/usage';
+ ctx.location.pathname='/new';
+ assert.equal(vm.runInNewContext(readers[0],ctx),null);
+ ctx.location={origin:'https://claude.ai',pathname:'/settings/billing'};
+ ctx.window={};
+ assert.equal(vm.runInNewContext(readers[0],ctx).email,null);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(vm.runInNewContext(readers[0],ctx).email,'test@example.invalid');
+ assert.equal(vm.runInNewContext(readers[0],ctx).text,undefined);
+ ctx.location={origin:'https://grok.com',pathname:'/dashboard/usage'};
+ root.innerText='Current plan\nSuperGrok\nWeekly limit\n15% used';
+ const account=email=>({...element,innerText:email});
+ let menus=[account('Work@Example.invalid'),account('work@example.invalid')];
+ ctx.document.querySelectorAll=s=>s.includes('account-menu')?menus:[account('wrong@example.invalid')];
+ assert.equal(vm.runInNewContext(readers[1],ctx).plan,'SuperGrok');
+ assert.equal(vm.runInNewContext(readers[1],ctx).email,'work@example.invalid');
+ menus.push(account('unrelated@example.invalid'));
+ assert.equal(vm.runInNewContext(readers[1],ctx).email,null);
+ ctx.location.pathname='/dashboard/billing';
+ assert.equal(vm.runInNewContext(readers[1],ctx).email,null);
+ menus=menus.slice(0,1);
+ assert.equal(vm.runInNewContext(readers[1],ctx).email,'work@example.invalid');
+ assert.equal(vm.runInNewContext(readers[1],ctx).text,undefined);
+ assert.equal(ctx.location.href,undefined);
+});
+
+test('only the local dashboard can invoke desktop commands or receive app events',()=>{
+ const read=path=>fs.readFileSync(new URL('../src-tauri/'+path,import.meta.url),'utf8');
+ const capability=JSON.parse(read('capabilities/main.json'));
+ assert.deepEqual(capability.windows,['main']);
+ assert.deepEqual(capability.permissions,['dashboard','core:event:allow-listen','core:event:allow-unlisten']);
+ assert.equal(capability.remote,undefined);
+ const manifest=read('permissions/dashboard.toml');
+ const bridge=fs.readFileSync(new URL('../app/bridge.mjs',import.meta.url),'utf8');
+ const used=[...bridge.matchAll(/invoke\('([a-z_]+)'/g)].map(m=>m[1]).sort();
+ const granted=JSON.parse(manifest.split('commands.allow = ')[1]).sort();
+ assert.deepEqual(used,granted);
+ const {app}=JSON.parse(read('tauri.conf.json'));
+ assert.equal(app.windows[0].create,false);
+ for(const directive of ["base-uri 'none'","frame-src 'none'","form-action 'none'","object-src 'none'","script-src 'self'"])assert.ok(app.security.csp.includes(directive));
+});

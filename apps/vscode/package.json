@@ -1,0 +1,100 @@
+{
+  "name": "pulsarbar-vscode",
+  "displayName": "PULSARBAR — AI Quota Radar",
+  "description": "Zero-network status bar radar for Claude, ChatGPT/Codex, Gemini, Grok, AMP, and local coding agents. Reads local PULSARBAR snapshots in <5ms.",
+  "version": "0.6.0",
+  "publisher": "pulsarbar",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "claude",
+    "codex",
+    "gemini",
+    "grok",
+    "amp",
+    "quota",
+    "usage",
+    "pulsarbar"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --check src/snapshot.js && node --check src/extension.js && node --test test/*.test.mjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pulsarbar.showQuickPick",
+        "title": "PULSARBAR: Show AI Quota Details"
+      },
+      {
+        "command": "pulsarbar.refresh",
+        "title": "PULSARBAR: Refresh Status Bar"
+      },
+      {
+        "command": "pulsarbar.openApp",
+        "title": "PULSARBAR: Open Desktop App"
+      },
+      {
+        "command": "pulsarbar.toggleHUD",
+        "title": "PULSARBAR: Toggle Floating HUD (macOS)"
+      },
+      {
+        "command": "pulsarbar.copyBestHeadroom",
+        "title": "PULSARBAR: Copy Most Headroom Provider"
+      }
+    ],
+    "configuration": {
+      "title": "PULSARBAR",
+      "properties": {
+        "pulsarbar.displayMode": {
+          "type": "string",
+          "enum": [
+            "highest",
+            "pinned",
+            "best"
+          ],
+          "default": "highest",
+          "description": "Show highest-pressure provider %, a pinned provider %, or the provider with the most remaining headroom."
+        },
+        "pulsarbar.pinnedProvider": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex",
+            "gemini",
+            "grok",
+            "amp"
+          ],
+          "default": "claude",
+          "description": "Provider shown when displayMode is set to 'pinned'."
+        },
+        "pulsarbar.showUsed": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display % used (disable to display % remaining)."
+        },
+        "pulsarbar.refreshSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 300,
+          "description": "Fallback polling interval in seconds for local snapshot updates."
+        },
+        "pulsarbar.snapshotPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to latest-snapshot.json or widget-snapshot.json."
+        }
+      }
+    }
+  }
+}

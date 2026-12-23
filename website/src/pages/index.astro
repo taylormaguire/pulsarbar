@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProviderConstellation from '../components/ProviderConstellation.astro';
+import PaceEngineSection from '../components/PaceEngineSection.astro';
+import WidgetShowcaseSection from '../components/WidgetShowcaseSection.astro';
+import TerminalSection from '../components/TerminalSection.astro';
+import ArchitectureSection from '../components/ArchitectureSection.astro';
+import DownloadDock from '../components/DownloadDock.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG, getGitHubUrls } from '../config/site';
+
+const siteBase = Astro.site ?? new URL('https://pulsarbar.dev');
+const urls = getGitHubUrls();
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.brand.displayName,
+    alternateName: SITE_CONFIG.brand.formerName,
+    url: siteBase.toString(),
+    description: SITE_CONFIG.brand.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE_CONFIG.brand.displayName,
+    alternateName: SITE_CONFIG.brand.formerName,
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'System Monitor',
+    operatingSystem: 'macOS 14+, Windows 10/11, Ubuntu, Debian, Arch Linux, Omarchy',
+    softwareVersion: SITE_CONFIG.brand.version,
+    url: siteBase.toString(),
+    downloadUrl: urls?.releases,
+    codeRepository: urls?.repo,
+    license: urls?.license,
+    image: new URL('/og-image.png', siteBase).toString(),
+    screenshot: new URL('/og-image.png', siteBase).toString(),
+    description: SITE_CONFIG.brand.description,
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    featureList: [
+      'Unified quota & burn-rate tracking for Claude, ChatGPT/Codex, Gemini/Antigravity, Grok, AMP Code, local Claude Code telemetry, and OpenRouter API credit watch',
+      'Live menu bar % readouts, native macOS Desktop Widgets, Floating HUD (⌥⌘W), global shortcut (⌥⌘P), and always-on-top pin mode',
+      'Vertical on-pace ticks, projected run-out velocity, and opt-in reset-cycle-deduped OS alerts (threshold, 100% cap, limit reset, expiring credits)',
+      '26-week local history with 8W/12W/26W Peak Intensity Heatmap, intra-week burn curves, Plan Right-Sizing ROI, Burn Rhythm, CSV/JSON export & cross-platform merge',
+      '8 native themes including Pulsar Sky, Omarchy palette sync, and macOS 26 Liquid Glass',
+      'Native Swift 6 macOS app, ~3-4 MB Rust + Tauri v2 desktop builds, and 3-6 MB Rust + Ratatui TUI/CLI with Waybar, SketchyBar, tmux, Starship, --check, and read-only MCP server',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE_CONFIG.brand.displayName} — ${SITE_CONFIG.brand.tagline}`}
+  description={SITE_CONFIG.brand.description}
+  ogImage="/og-image.png"
+  ogImageAlt="PulsarBar — Local-first menu bar app, desktop widgets, and terminal TUI/MCP monitor for Claude, Codex, Gemini, Grok, AMP Code, Claude Code, and OpenRouter"
+  jsonLd={homeSchemas}
+>
+  <Hero />
+  <ProviderConstellation />
+  <PaceEngineSection />
+  <WidgetShowcaseSection />
+  <TerminalSection />
+  <ArchitectureSection />
+  <DownloadDock />
+  <Footer />
+</BaseLayout>
