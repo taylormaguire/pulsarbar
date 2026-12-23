@@ -2,8 +2,8 @@
   "name": "ai-bar-desktop",
   "version": "0.6.0",
   "description": "Rust + Tauri usage tray app for Windows, Ubuntu and Omarchy",
-  "author": "Taylor",
-  "license": "UNLICENSED",
+  "author": "PULSARBAR Contributors",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "tauri dev",

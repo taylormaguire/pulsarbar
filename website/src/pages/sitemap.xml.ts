@@ -6,6 +6,7 @@ export const prerender = false;
 const PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/docs/', changefreq: 'weekly', priority: '0.9' },
+  { path: '/changelog/', changefreq: 'weekly', priority: '0.8' },
 ];
 
 export const GET: APIRoute = ({ site }) => {

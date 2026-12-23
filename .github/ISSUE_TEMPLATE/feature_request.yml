@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a new provider, widget, CLI flag, or improvement for PulsarBar
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PulsarBar is strictly **local-first, read-only, and zero-telemetry**—every feature should work directly from the user's machine without backend servers or storing unnecessary credentials.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Target surface
+      options:
+        - All platforms
+        - macOS App / WidgetKit / Shortcuts
+        - Windows & Linux Desktop (Tauri)
+        - Terminal TUI / CLI / MCP
+        - Raycast Extension
+        - VS Code / Cursor Extension
+        - Website / Docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or pain point would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you'd like this to behave (UI, CLI flag, MCP tool, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Local / privacy considerations (optional)
+      description: Does this read local files, invoke an installed CLI, or require an opt-in key?

@@ -4,6 +4,7 @@ import { SITE_CONFIG, getGitHubUrls } from '../config/site';
 const urls = getGitHubUrls();
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isDocs = pathname === '/docs';
+const isChangelog = pathname === '/changelog';
 ---
 
 <header class="hud-nav-wrap" id="top-nav">
@@ -52,6 +53,9 @@ const isDocs = pathname === '/docs';
         <a href="/#architecture" class="nav-link" data-nav-section="architecture">Privacy</a>
         <a href="/docs" class={`nav-link ${isDocs ? 'is-active' : ''}`} aria-current={isDocs ? 'page' : undefined}>
           Docs
+        </a>
+        <a href="/changelog" class={`nav-link ${isChangelog ? 'is-active' : ''}`} aria-current={isChangelog ? 'page' : undefined}>
+          Changelog
         </a>
       </div>
 
@@ -118,6 +122,10 @@ const isDocs = pathname === '/docs';
       </a>
       <a href="/docs" class={`mobile-nav-link ${isDocs ? 'is-active' : ''}`} data-mobile-nav-link aria-current={isDocs ? 'page' : undefined}>
         <span>Flight Manual Docs</span>
+        <span class="mobile-nav-meta">↗</span>
+      </a>
+      <a href="/changelog" class={`mobile-nav-link ${isChangelog ? 'is-active' : ''}`} data-mobile-nav-link aria-current={isChangelog ? 'page' : undefined}>
+        <span>Changelog</span>
         <span class="mobile-nav-meta">↗</span>
       </a>
     </div>

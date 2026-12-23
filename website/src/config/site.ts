@@ -1,5 +1,5 @@
 export interface PlatformArtifact {
-  id: 'macos' | 'windows' | 'ubuntu' | 'omarchy' | 'linux' | 'cli';
+  id: 'macos' | 'windows' | 'ubuntu' | 'omarchy' | 'linux' | 'cli' | 'raycast' | 'vscode';
   name: string;
   subtitle: string;
   arch: string;
@@ -102,10 +102,30 @@ export const PLATFORM_ARTIFACTS: PlatformArtifact[] = [
     name: 'Terminal TUI / CLI',
     subtitle: 'Cosmic TUI, Status Bars & MCP Server',
     arch: 'macOS · Linux · Windows',
-    runtime: '3–6 MB Binary · Claude statusLine · Waybar · tmux · --mcp',
+    runtime: '3–7 MB Binary · Claude statusLine · Waybar · tmux · --mcp',
     badge: 'TUI / CLI',
     filenames: ['pulsarbar-macos-universal', 'pulsarbar-linux-x64', 'pulsarbar-linux-arm64', 'pulsarbar-windows-x64.exe'],
     installHint: 'pulsarbar --demo',
+  },
+  {
+    id: 'raycast',
+    name: 'Raycast Widgets',
+    subtitle: '4 Native Root Search Widgets',
+    arch: 'macOS · Windows · Raycast v2.16+',
+    runtime: 'Gauges · Charts · Local Agents · Resets & Headroom',
+    badge: 'Raycast',
+    filenames: ['PULSARBAR-{version}-raycast.zip'],
+    installHint: 'Unzip and import via Raycast ("Import Extension") — zero network.',
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code / Cursor',
+    subtitle: 'Zero-Dependency Status Bar Extension',
+    arch: 'VS Code · Cursor · Windsurf · Antigravity',
+    runtime: 'Zero npm deps · Zero network · <5 ms local snapshot',
+    badge: 'VSIX',
+    filenames: ['PULSARBAR-{version}-vscode.vsix'],
+    installHint: 'code --install-extension {file}',
   },
 ];
 

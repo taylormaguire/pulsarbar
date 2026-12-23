@@ -8,8 +8,9 @@ const LLMS_DIGEST = `# PulsarBar
 > Open-source, zero-telemetry menu bar, system tray, and terminal TUI/CLI app that tracks live AI quotas, burn-rate pace ticks, subscription renewals, credit balances, and 26-week local history across 5 AI engines.
 
 ## Core Pages
-- [Home & Interactive Simulator](https://pulsarbar.dev/): Product overview, playable Flight Deck simulator, Pace Math calculator, and release checksums when available.
+- [Home & Interactive Simulator](https://pulsarbar.dev/): Product overview, playable Flight Deck simulator, Pace Math calculator, and verified GitHub Release downloads.
 - [Flight Manual Documentation](https://pulsarbar.dev/docs/): Installation guides, provider setup, multi-account isolation, pace thresholds, 8 native themes, privacy architecture, and build-from-source Makefile instructions.
+- [Changelog](https://pulsarbar.dev/changelog/): Full release history synced directly from GitHub \`CHANGELOG.md\`.
 
 ## Supported AI Engines
 - **Claude (Anthropic)**: 5-hour session, weekly all-models, Sonnet/Opus/Fable model caps, cloud session credits, monthly spend, usage credits, manual resets, automatic billing renewal date (\`claude.ai/settings/billing\`), plus local read-only **Claude Code** session/token/cache-hit/model telemetry from \`~/.claude/projects/**/*.jsonl\`.

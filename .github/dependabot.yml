@@ -1,0 +1,55 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "cargo"
+    directory: "/apps/cli"
+    schedule:
+      interval: "weekly"
+    groups:
+      cli-rust:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "cargo"
+    directory: "/apps/desktop/src-tauri"
+    schedule:
+      interval: "weekly"
+    groups:
+      desktop-rust:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/desktop"
+    schedule:
+      interval: "weekly"
+    groups:
+      desktop-npm:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/apps/raycast"
+    schedule:
+      interval: "weekly"
+    groups:
+      raycast-npm:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/website"
+    schedule:
+      interval: "weekly"
+    groups:
+      website-npm:
+        patterns:
+          - "*"

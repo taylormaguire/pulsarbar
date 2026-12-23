@@ -106,9 +106,12 @@ export async function getRelease(owner: string, repo: string, request: typeof fe
     const asset = findAsset(filename);
     const sha256 = checksums.get(filename);
     if (!asset || !sha256 || asset.digest !== `sha256:${sha256}`) return [];
+    const size = asset.size >= 1024 * 1024
+      ? `${(asset.size / 1024 / 1024).toFixed(1)} MB`
+      : `${(asset.size / 1024).toFixed(asset.size < 100 * 1024 ? 1 : 0)} KB`;
     return [{
       id: platform.id, filename, sha256, downloadUrl: urls.downloadAsset(tag, filename),
-      size: `${(asset.size / 1024 / 1024).toFixed(1)} MB`,
+      size,
     }];
   }));
   if (!artifacts.length) throw new Error('No matching checksums');

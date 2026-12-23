@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getRelease } from '../src/config/releases.ts';
+import { parseChangelog } from '../src/config/changelog.ts';
 import { getGitHubUrls } from '../src/config/site.ts';
 import { securityHeadersForResponse } from '../src/config/securityHeaders.ts';
 
@@ -139,4 +140,33 @@ test('worker middleware, wrangler config, and security headers protect dynamic r
   assert.match(secured.get('Content-Security-Policy') || '', /frame-ancestors 'none'/);
   assert.match(secured.get('X-Robots-Tag') || '', /noindex/);
   assert.equal(secured.get('TDM-Reservation'), '1');
+});
+
+test('matches Raycast ZIP and VS Code VSIX assets with KB sizing and parses root CHANGELOG.md safely', async () => {
+  const extFiles = [
+    { id: 'raycast', name: 'PULSARBAR-1.2.3-raycast.zip', size: 176388, expectedSize: '172 KB' },
+    { id: 'vscode', name: 'PULSARBAR-1.2.3-vscode.vsix', size: 9414, expectedSize: '9.2 KB' },
+  ];
+  const manifest = extFiles.map((f) => `${digest}  ${f.name}\n`).join('');
+  const sample = fixture(manifest);
+  sample.release.assets = [
+    ...extFiles.map((f) => sample.asset(f.name, digest, f.size)),
+    sample.asset('SHA256SUMS', createHash('sha256').update(manifest).digest('hex'), Buffer.byteLength(manifest)),
+  ];
+  const result = await getRelease(owner, repo, sample.request);
+  assert.deepEqual(
+    result.artifacts.map((a) => [a.id, a.filename, a.size]),
+    extFiles.map((f) => [f.id, f.name, f.expectedSize]),
+  );
+
+  const rawMd = readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8');
+  const parsed = parseChangelog(rawMd, 'https://github.com/taylormaguire/pulsarbar');
+  assert.ok(parsed.length >= 3);
+  assert.equal(parsed[0].tag, 'v0.6.0');
+  assert.ok(parsed[0].sections.some((s) => s.heading === 'Added'));
+  assert.ok(parsed[0].sections.some((s) => s.heading === 'Security'));
+
+  // Rejects javascript: links in changelog parsing.
+  const hostile = parseChangelog('## [0.1.0] - 2026-01-01\n### Added\n- [click](javascript:alert(1))\n', 'https://github.com/a/b');
+  assert.equal(hostile[0].sections[0].items[0].tokens[0].kind, 'text');
 });

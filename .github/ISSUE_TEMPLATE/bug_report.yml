@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a bug in PulsarBar (macOS, Windows, Linux, CLI/TUI, Raycast, VS Code, or website)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug!
+        **Security notice:** If this is a security vulnerability, please report it privately via [GitHub Security Advisories](https://github.com/taylormaguire/pulsarbar/security/advisories/new) instead of opening a public issue. Never paste API keys, tokens, cookies, or `accounts.json`.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Platform / App
+      options:
+        - macOS App / WidgetKit (Swift)
+        - Windows Desktop (Tauri)
+        - Ubuntu / Debian Desktop (Tauri)
+        - Omarchy / Arch Linux Desktop (Tauri)
+        - Terminal TUI / CLI / MCP (pulsarbar)
+        - Raycast Extension (macOS / Windows)
+        - VS Code / Cursor Extension
+        - Website (pulsarbar.dev)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PulsarBar version & OS version
+      placeholder: "e.g. v0.6.0 on macOS 15.3 (arm64) or Windows 11 24H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Affected provider / feature (optional)
+      options:
+        - Not provider-specific
+        - Claude (Anthropic)
+        - ChatGPT / Codex (OpenAI)
+        - Gemini / Antigravity (Google)
+        - Grok (xAI)
+        - AMP Code (Sourcegraph)
+        - GitHub Copilot (--copilot / MCP)
+        - OpenRouter API Credit Watch
+        - Local Coding Agents (Claude Code / Codex / Gemini CLI / OpenCode)
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant sanitized output / screenshots (optional)
+      description: Redact any email addresses, local repo paths, or tokens before pasting.
+      render: text

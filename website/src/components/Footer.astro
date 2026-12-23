@@ -39,9 +39,11 @@ const year = new Date().getFullYear();
         <div class="f-col">
           <div class="f-col-title">RESOURCES</div>
           <a href="/docs">Flight Manual</a>
+          <a href="/changelog">Changelog</a>
           <a href="/#downloads">Downloads</a>
           {urls && (
             <>
+              <a href={urls.releases} target="_blank" rel="noopener noreferrer">Releases</a>
               <a href={urls.repo} target="_blank" rel="noopener noreferrer" data-github-repo-link>GitHub</a>
               <a href={urls.issues} target="_blank" rel="noopener noreferrer">Issues</a>
             </>

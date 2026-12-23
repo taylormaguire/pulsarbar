@@ -40,6 +40,9 @@ const urls = getGitHubUrls();
         <span class="rb-status" id="dock-release-status">Downloads require a matching release checksum.</span>
       </div>
       <div class="rb-right">
+        <a href="/changelog" class="rb-link">
+          Changelog →
+        </a>
         <a
           href={urls?.releases}
           hidden={!urls}
@@ -48,7 +51,7 @@ const urls = getGitHubUrls();
           class="rb-link"
           id="dock-all-releases-link"
         >
-          View all releases &amp; changelog ↗
+          GitHub Releases ↗
         </a>
       </div>
     </div>
@@ -79,6 +82,19 @@ const urls = getGitHubUrls();
                       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <rect x="3" y="4" width="18" height="16" rx="3" />
                         <path d="m8 10 3 2.5L8 15m5 0h3.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                    {item.id === 'raycast' && (
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" />
+                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" />
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" />
+                        <circle cx="17" cy="17" r="3.5" />
+                      </svg>
+                    )}
+                    {item.id === 'vscode' && (
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5.5l-3 13" stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
                     )}
                   </span>
@@ -299,6 +315,13 @@ const urls = getGitHubUrls();
   .rb-status {
     font-size: 0.84rem;
     color: var(--text-secondary);
+  }
+
+  .rb-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
   }
 
   .rb-link {
@@ -754,7 +777,7 @@ const urls = getGitHubUrls();
         const primary = matches[0];
         card.querySelector('[data-artifact-filename]')!.textContent = primary.filename;
         card.querySelector('[data-artifact-size]')!.textContent = primary.size;
-        card.querySelector('[data-artifact-hint] code')!.textContent = primary.filename.endsWith('.zip')
+        card.querySelector('[data-artifact-hint] code')!.textContent = primary.filename.includes('portable.zip')
           ? 'Extract the archive and check the publisher of PULSARBAR.exe.'
           : platform.installHint.replace('{file}', primary.filename);
 
@@ -763,17 +786,21 @@ const urls = getGitHubUrls();
           const action: HTMLAnchorElement = asset === primary ? link : (link.cloneNode(true) as HTMLAnchorElement);
           action.href = urls.downloadAsset(data.release.tag, asset.filename);
           action.removeAttribute('aria-disabled');
-          action.querySelector('span')!.textContent = asset.filename.endsWith('.zip')
+          action.querySelector('span')!.textContent = asset.filename.includes('portable.zip')
             ? 'Download portable ZIP'
-            : asset.filename === 'pulsarbar-macos-universal'
-              ? 'Download macOS CLI'
-              : asset.filename === 'pulsarbar-linux-x64'
-                ? 'Download Linux x64 CLI'
-                : asset.filename === 'pulsarbar-linux-arm64'
-                  ? 'Download Linux ARM64 CLI'
-                  : asset.filename === 'pulsarbar-windows-x64.exe'
-                    ? 'Download Windows CLI'
-                    : `Download ${platform.name}`;
+            : asset.filename.endsWith('-raycast.zip')
+              ? 'Download Raycast ZIP'
+              : asset.filename.endsWith('-vscode.vsix')
+                ? 'Download VS Code VSIX'
+                : asset.filename === 'pulsarbar-macos-universal'
+                  ? 'Download macOS CLI'
+                  : asset.filename === 'pulsarbar-linux-x64'
+                    ? 'Download Linux x64 CLI'
+                    : asset.filename === 'pulsarbar-linux-arm64'
+                      ? 'Download Linux ARM64 CLI'
+                      : asset.filename === 'pulsarbar-windows-x64.exe'
+                        ? 'Download Windows CLI'
+                        : `Download ${platform.name}`;
           if (action !== link) {
             prev.after(action);
             prev = action;

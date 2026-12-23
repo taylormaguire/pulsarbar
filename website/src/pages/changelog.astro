@@ -1,0 +1,415 @@
+---
+import rawChangelog from '../../../CHANGELOG.md?raw';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_CONFIG, getGitHubUrls } from '../config/site';
+import { parseChangelog } from '../config/changelog';
+
+export const prerender = true;
+
+const urls = getGitHubUrls();
+const siteBase = Astro.site ?? new URL('https://pulsarbar.dev');
+const changelogUrl = new URL('/changelog', siteBase).toString();
+const releases = parseChangelog(rawChangelog, urls?.repo);
+
+const changelogSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Changelog — ${SITE_CONFIG.brand.displayName}`,
+    description: `Release history and changelog for ${SITE_CONFIG.brand.displayName} across macOS, Windows, Linux, Terminal TUI/CLI, Raycast, and VS Code—synced directly from GitHub CHANGELOG.md.`,
+    url: changelogUrl,
+    isPartOf: { '@type': 'WebSite', name: SITE_CONFIG.brand.displayName, url: siteBase.toString() },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brand.displayName, item: siteBase.toString() },
+      { '@type': 'ListItem', position: 2, name: 'Changelog', item: changelogUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`Changelog — ${SITE_CONFIG.brand.displayName}`}
+  description={`Release history for ${SITE_CONFIG.brand.displayName} (v${SITE_CONFIG.brand.version}), synced directly from GitHub CHANGELOG.md across macOS, Windows, Linux, CLI/MCP, Raycast, and VS Code.`}
+  ogImage="/og-docs.png"
+  ogImageAlt="PulsarBar Changelog — Release history synced directly with GitHub CHANGELOG.md"
+  jsonLd={changelogSchemas}
+>
+  <section class="cl-hero" aria-labelledby="changelog-title">
+    <div class="container">
+      <div class="cl-hero-inner">
+        <div class="cl-hero-copy">
+          <span class="mono-eyebrow">
+            <span class="signal-dot" aria-hidden="true"></span>
+            RELEASE LOG · SYNCED WITH GITHUB CHANGELOG.MD
+          </span>
+          <h1 id="changelog-title" class="cl-title">PulsarBar Changelog</h1>
+          <p class="cl-lead">
+            Every shipped feature, performance gain, security hardening pass, and bug fix—rendered directly from the
+            repository’s <code>CHANGELOG.md</code> so the website and GitHub always stay in lockstep.
+          </p>
+        </div>
+
+        <div class="cl-hero-actions">
+          <a href="/#downloads" class="btn btn-primary btn-compact">Download v{SITE_CONFIG.brand.version}</a>
+          {urls && (
+            <>
+              <a href={urls.releases} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact">
+                GitHub Releases ↗
+              </a>
+              <a
+                href={`${urls.repo}/blob/main/CHANGELOG.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-compact"
+              >
+                CHANGELOG.md ↗
+              </a>
+            </>
+          )}
+        </div>
+      </div>
+
+      <nav class="cl-jump-bar hud-panel" aria-label="Jump to release version">
+        <span class="mono-eyebrow">RELEASES</span>
+        <div class="cl-jump-pills">
+          {
+            releases.map((rel, idx) => (
+              <a href={`#${rel.tag}`} class={`cl-jump-pill tabular ${idx === 0 ? 'is-latest' : ''}`}>
+                <span>{rel.tag}</span>
+                <span class="cl-jump-date">{rel.date}</span>
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="cl-body">
+    <div class="container">
+      <div class="cl-stack">
+        {
+          releases.map((rel, idx) => (
+            <article id={rel.tag} class="cl-release hud-panel">
+              <header class="cl-rel-head">
+                <div class="cl-rel-title-row">
+                  <span class={`cl-ver-badge tabular ${idx === 0 ? 'is-latest' : ''}`}>{rel.tag}</span>
+                  {idx === 0 && <span class="pill-tag">LATEST RELEASE</span>}
+                  <time datetime={rel.date} class="cl-rel-date tabular">{rel.date}</time>
+                </div>
+
+                {urls && (
+                  <a
+                    href={`${urls.releases}/tag/${rel.tag}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cl-rel-link"
+                  >
+                    Release assets &amp; SHA256SUMS ↗
+                  </a>
+                )}
+              </header>
+
+              <div class="cl-sections">
+                {rel.sections.map((sec) => (
+                  <section class="cl-sec">
+                    <h2 class={`cl-sec-title tone-${sec.tone}`}>
+                      <span class="cl-sec-dot" aria-hidden="true"></span>
+                      {sec.heading}
+                    </h2>
+                    <ul class="cl-list">
+                      {sec.items.map((item) => (
+                        <li class="cl-item">
+                          <div class="cl-item-main">
+                            {item.tokens.map((tok) => {
+                              if (tok.kind === 'bold') return <strong>{tok.value}</strong>;
+                              if (tok.kind === 'code') return <code>{tok.value}</code>;
+                              if (tok.kind === 'italic') return <em>{tok.value}</em>;
+                              if (tok.kind === 'link') {
+                                return (
+                                  <a href={tok.href} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                    {tok.isCode ? <code>{tok.label}</code> : tok.label}
+                                  </a>
+                                );
+                              }
+                              return tok.value;
+                            })}
+                          </div>
+                          {item.subitems.length > 0 && (
+                            <ul class="cl-sublist">
+                              {item.subitems.map((sub) => (
+                                <li>
+                                  {sub.map((tok) => {
+                                    if (tok.kind === 'bold') return <strong>{tok.value}</strong>;
+                                    if (tok.kind === 'code') return <code>{tok.value}</code>;
+                                    if (tok.kind === 'italic') return <em>{tok.value}</em>;
+                                    if (tok.kind === 'link') {
+                                      return (
+                                        <a href={tok.href} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                          {tok.isCode ? <code>{tok.label}</code> : tok.label}
+                                        </a>
+                                      );
+                                    }
+                                    return tok.value;
+                                  })}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .cl-hero {
+    padding-top: clamp(2.4rem, 5vw, 4rem);
+    padding-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cl-hero-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+  }
+
+  .cl-hero-copy {
+    max-width: 680px;
+  }
+
+  .cl-title {
+    margin: 0.7rem 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .cl-lead {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+  }
+
+  .cl-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .cl-jump-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .cl-jump-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cl-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .cl-jump-pill:hover {
+    border-color: rgba(108, 182, 255, 0.45);
+    background: rgba(108, 182, 255, 0.1);
+  }
+
+  .cl-jump-pill.is-latest {
+    border-color: rgba(108, 182, 255, 0.4);
+    background: rgba(108, 182, 255, 0.14);
+  }
+
+  .cl-jump-date {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+
+  .cl-body {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cl-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cl-release {
+    padding: clamp(1.35rem, 3vw, 2.2rem);
+    border-radius: 22px;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .cl-rel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cl-rel-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .cl-ver-badge {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .cl-ver-badge.is-latest {
+    color: #93c5fd;
+  }
+
+  .cl-rel-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .cl-rel-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #93c5fd;
+    transition: opacity 0.2s ease;
+  }
+
+  .cl-rel-link:hover {
+    opacity: 0.82;
+    text-decoration: underline;
+  }
+
+  .cl-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.55rem;
+  }
+
+  .cl-sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .cl-sec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--info);
+  }
+
+  .tone-added .cl-sec-dot { background: #6cb6ff; }
+  .tone-perf .cl-sec-dot { background: #10a37f; }
+  .tone-security .cl-sec-dot { background: #a78bfa; }
+  .tone-fixed .cl-sec-dot { background: #ffb340; }
+
+  .cl-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+    font-size: 0.94rem;
+  }
+
+  .cl-item strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .cl-sublist {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .cl-release code,
+  .cl-lead code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.12rem 0.36rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2ecff;
+  }
+
+  .inline-link {
+    color: #93c5fd;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .cl-release {
+      padding: 1.15rem;
+    }
+  }
+</style>

@@ -301,9 +301,11 @@ make icons
 
 ---
 
-## Documentation & License
+## Documentation, Community & License
 
-- **Full Changelog**: [`CHANGELOG.md`](CHANGELOG.md)
+- **Flight Manual Docs**: [pulsarbar.dev/docs](https://pulsarbar.dev/docs/)
+- **Full Changelog**: [`CHANGELOG.md`](CHANGELOG.md) · [pulsarbar.dev/changelog](https://pulsarbar.dev/changelog/)
+- **Contributing**: [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 - **Security Policy**: [`SECURITY.md`](SECURITY.md)
 - **Download Checksums**: [GitHub Releases (`SHA256SUMS`)](https://github.com/taylormaguire/pulsarbar/releases/latest/download/SHA256SUMS)
 - **License**: [MIT](LICENSE)
