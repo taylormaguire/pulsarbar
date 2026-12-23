@@ -51,6 +51,7 @@ struct OverviewBox: ViewModifier {
                     .strokeBorder((root ? PulsarPalette.accent : .white).opacity(root ? 0.22 : 0.09), lineWidth: 1)
             }
         } else if theme.usesGlass {
+            #if compiler(>=6.2)
             if #available(macOS 26, *) {
                 if root {
                     content.glassEffect(.regular, in: .rect(cornerRadius: 16))
@@ -69,6 +70,14 @@ struct OverviewBox: ViewModifier {
                         }
                     }
             }
+            #else
+            content.background(root ? .regularMaterial : .thinMaterial, in: RoundedRectangle(cornerRadius: root ? 16 : 12))
+                .background {
+                    if theme.usesProviderColors, quiet, let provider {
+                        RoundedRectangle(cornerRadius: 12).fill(provider.color.opacity(0.2))
+                    }
+                }
+            #endif
         } else {
             content.background {
                 ZStack {

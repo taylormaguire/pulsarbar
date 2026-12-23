@@ -139,9 +139,13 @@ struct GlassGroup<Content: View>: View {
     @Environment(\.appearanceTheme) private var theme
     @ViewBuilder var content: () -> Content
     var body: some View {
+        #if compiler(>=6.2)
         if theme == .glass, #available(macOS 26, *) {
             GlassEffectContainer(spacing: 0) { content() }
         } else { content() }
+        #else
+        content()
+        #endif
     }
 }
 
@@ -157,12 +161,22 @@ struct GlassSurface: ViewModifier {
                         RoundedRectangle(cornerRadius: radius).strokeBorder(.primary.opacity(0.1), lineWidth: 1)
                     }
                 }
-        } else if #available(macOS 26, *) {
-            content.glassEffect(.regular, in: .rect(cornerRadius: radius))
-        } else if root {
-            content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: radius))
         } else {
-            content.background(.thinMaterial, in: RoundedRectangle(cornerRadius: radius))
+            #if compiler(>=6.2)
+            if #available(macOS 26, *) {
+                content.glassEffect(.regular, in: .rect(cornerRadius: radius))
+            } else if root {
+                content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: radius))
+            } else {
+                content.background(.thinMaterial, in: RoundedRectangle(cornerRadius: radius))
+            }
+            #else
+            if root {
+                content.background(.regularMaterial, in: RoundedRectangle(cornerRadius: radius))
+            } else {
+                content.background(.thinMaterial, in: RoundedRectangle(cornerRadius: radius))
+            }
+            #endif
         }
     }
 }
@@ -191,10 +205,16 @@ private struct ControlGlass: ViewModifier {
         if theme == .flat {
             content.background(Color(nsColor: .controlBackgroundColor), in: Capsule())
                 .overlay { Capsule().strokeBorder(.primary.opacity(0.12), lineWidth: 1) }
-        } else if #available(macOS 26, *) {
-            content.glassEffect(.regular.interactive(), in: .capsule)
         } else {
+            #if compiler(>=6.2)
+            if #available(macOS 26, *) {
+                content.glassEffect(.regular.interactive(), in: .capsule)
+            } else {
+                content.background(.thinMaterial, in: Capsule())
+            }
+            #else
             content.background(.thinMaterial, in: Capsule())
+            #endif
         }
     }
 }
@@ -216,9 +236,17 @@ struct GlassPill: View {
         if theme == .flat {
             label.background(Color(nsColor: .controlBackgroundColor), in: Capsule())
                 .overlay { Capsule().strokeBorder(.primary.opacity(0.1), lineWidth: 1) }
-        } else if #available(macOS 26, *) {
-            label.glassEffect(.regular, in: .capsule)
-        } else { label.background(.thinMaterial, in: Capsule()) }
+        } else {
+            #if compiler(>=6.2)
+            if #available(macOS 26, *) {
+                label.glassEffect(.regular, in: .capsule)
+            } else {
+                label.background(.thinMaterial, in: Capsule())
+            }
+            #else
+            label.background(.thinMaterial, in: Capsule())
+            #endif
+        }
     }
 }
 
