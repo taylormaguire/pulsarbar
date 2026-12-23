@@ -785,7 +785,7 @@ extension UsageStore {
     }
     func checkForUpdates() {
         guard !updateChecking else { return }
-        let current = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.6.0"
+        let current = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.6.1"
         #if DEBUG
         let rawOwner = ProcessInfo.processInfo.environment["PULSARBAR_GITHUB_OWNER"]
             ?? (Bundle.main.infoDictionary?["PulsarBarGitHubOwner"] as? String)

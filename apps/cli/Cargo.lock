@@ -738,7 +738,7 @@ dependencies = [
 
 [[package]]
 name = "pulsarbar"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "chrono",
  "clap",
@@ -755,7 +755,7 @@ dependencies = [
 
 [[package]]
 name = "pulsarbar-providers"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "chrono",
  "dirs 6.0.0",

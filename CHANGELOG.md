@@ -2,6 +2,13 @@
 
 All notable changes to PULSARBAR are documented in this file.
 
+## [0.6.1] - 2026-12-23
+
+### Fixed
+- **Claude Enterprise / M365 SSO Sign-In**: Allowed Claude's WorkOS enterprise SSO hosts (`sso.claude.com`, `api.workos.com`, `auth.workos.com`) and Microsoft Entra / M365 sign-in endpoints (`login.microsoft.com`, `login.live.com`, `login.windows.net`), plus `account.apple.com` parity on desktop, across both macOS (`ProviderSecurity.swift`) and Windows/Linux (`backend.rs`) while keeping strict cross-provider isolation and locking usage/billing extraction exclusively to `https://claude.ai`.
+- **macOS Connect Claude Redirect & Diagnostics**: Automatically redirects from `https://claude.ai/new` to `/settings/usage` after completing sign-in (matching desktop), and displays the blocked hostname in the Connect Claude status bar if a custom enterprise IdP redirect is blocked.
+- **Website & Dependencies**: Updated Tauri/Rust/Raycast dependencies and fixed Cloudflare Worker redirect handling and Raycast TypeScript 7 types.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added

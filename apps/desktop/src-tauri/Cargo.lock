@@ -30,7 +30,7 @@ dependencies = [
 
 [[package]]
 name = "ai-bar-desktop"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "chrono",
  "dirs 7.0.0",
@@ -2725,7 +2725,7 @@ dependencies = [
 
 [[package]]
 name = "pulsarbar-providers"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "chrono",
  "dirs 6.0.0",

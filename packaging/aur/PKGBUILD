@@ -2,7 +2,7 @@
 # Arch Linux / Omarchy AUR PKGBUILD template (replace sha256sums on release)
 
 pkgname=pulsarbar-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Local-first AI usage limit, burn pace, and 26-week history monitor (Tauri tray app + Ratatui CLI)"
 arch=('x86_64')

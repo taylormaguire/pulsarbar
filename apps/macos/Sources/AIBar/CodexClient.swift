@@ -48,7 +48,7 @@ final class CodexClient {
         let task = Task { @MainActor in
             defer { initializingTask = nil }
             try start()
-            _ = try await request("initialize", params: ["clientInfo": ["name": "ai_bar", "title": "PULSARBAR", "version": "0.6.0"]])
+            _ = try await request("initialize", params: ["clientInfo": ["name": "ai_bar", "title": "PULSARBAR", "version": "0.6.1"]])
             try send(["method": "initialized", "params": [:]])
             initialized = true
         }
