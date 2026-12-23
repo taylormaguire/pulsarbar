@@ -179,8 +179,8 @@ test('matches Raycast ZIP and VS Code VSIX assets with KB sizing and parses root
 
   const rawMd = readFileSync(new URL('../../CHANGELOG.md', import.meta.url), 'utf8');
   const parsed = parseChangelog(rawMd, 'https://github.com/taylormaguire/pulsarbar');
-  assert.ok(parsed.length >= 4);
-  assert.equal(parsed[0].tag, 'v0.6.1');
+  assert.ok(parsed.length >= 5);
+  assert.equal(parsed[0].tag, 'v0.6.2');
   assert.ok(parsed[0].sections.some((s) => s.heading === 'Fixed'));
   const v060 = parsed.find((entry) => entry.tag === 'v0.6.0');
   assert.ok(v060);

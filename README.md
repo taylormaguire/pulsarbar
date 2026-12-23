@@ -6,7 +6,7 @@
 
 **One fast, zero-telemetry menu bar app, desktop widget suite, Raycast extension, VS Code status bar, and cosmic terminal TUI/CLI for Claude, ChatGPT / Codex, Gemini / Antigravity, Grok, AMP Code, GitHub Copilot, local coding agents, and OpenRouter credits.**
 
-[![Version](https://img.shields.io/badge/version-0.6.1-6CB6FF?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.2-6CB6FF?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-10A37F?style=flat-square)](LICENSE)
 [![CI](https://github.com/taylormaguire/pulsarbar/actions/workflows/ci.yml/badge.svg)](https://github.com/taylormaguire/pulsarbar/actions/workflows/ci.yml)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20CLI%20%7C%20Raycast%20%7C%20VS%20Code-A78BFA?style=flat-square)](#downloads)
@@ -24,22 +24,22 @@
 
 ## Downloads
 
-Prebuilt binaries and installers for every supported platform are published on [**GitHub Releases (`v0.6.1`)**](https://github.com/taylormaguire/pulsarbar/releases/latest) alongside a unified [`SHA256SUMS`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/SHA256SUMS) manifest. Building locally with `make build-all` writes the exact same files into the root `dists/` folder (excluded from Git).
+Prebuilt binaries and installers for every supported platform are published on [**GitHub Releases (`v0.6.2`)**](https://github.com/taylormaguire/pulsarbar/releases/latest) alongside a unified [`SHA256SUMS`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/SHA256SUMS) manifest. Building locally with `make build-all` writes the exact same files into the root `dists/` folder (excluded from Git).
 
 | Surface | Platform | Download | Size | Runtime / Notes |
 | :--- | :--- | :--- | ---: | :--- |
-| **Menu Bar + Widgets** | **macOS 14+ (Apple Silicon)** | [`PULSARBAR-0.6.1-macos-arm64.dmg`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-macos-arm64.dmg) | 4.3 MB | Pure Swift 6 + SwiftUI · WidgetKit Desktop Widgets · macOS 26 Liquid Glass ready |
-| **Desktop Tray** | **Windows 10/11 (x64 Installer)** | [`PULSARBAR-0.6.1-windows-x64-setup.exe`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-windows-x64-setup.exe) | 4.3 MB | Rust + Tauri v2 · NSIS setup · System WebView2 |
-| **Desktop Tray** | **Windows 10/11 (x64 Portable)** | [`PULSARBAR-0.6.1-windows-x64-portable.zip`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-windows-x64-portable.zip) | 3.3 MB | Extract and run `PULSARBAR.exe` without installing |
-| **Desktop Tray** | **Ubuntu / Debian (amd64)** | [`PULSARBAR-0.6.1-ubuntu-amd64.deb`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-ubuntu-amd64.deb) | 4.1 MB | `sudo apt install ./PULSARBAR-0.6.1-ubuntu-amd64.deb` |
-| **Desktop Tray** | **Omarchy / Arch Linux (x86_64)** | [`PULSARBAR-0.6.1-omarchy-x86_64.pkg.tar.zst`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-omarchy-x86_64.pkg.tar.zst) | 4.0 MB | `sudo pacman -U ./PULSARBAR-0.6.1-omarchy-x86_64.pkg.tar.zst` · Auto Omarchy palette sync |
+| **Menu Bar + Widgets** | **macOS 14+ (Apple Silicon)** | [`PULSARBAR-0.6.2-macos-arm64.dmg`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-macos-arm64.dmg) | 4.3 MB | Pure Swift 6 + SwiftUI · WidgetKit Desktop Widgets · macOS 26 Liquid Glass ready |
+| **Desktop Tray** | **Windows 10/11 (x64 Installer)** | [`PULSARBAR-0.6.2-windows-x64-setup.exe`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-windows-x64-setup.exe) | 4.3 MB | Rust + Tauri v2 · NSIS setup · System WebView2 |
+| **Desktop Tray** | **Windows 10/11 (x64 Portable)** | [`PULSARBAR-0.6.2-windows-x64-portable.zip`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-windows-x64-portable.zip) | 3.3 MB | Extract and run `PULSARBAR.exe` without installing |
+| **Desktop Tray** | **Ubuntu / Debian (amd64)** | [`PULSARBAR-0.6.2-ubuntu-amd64.deb`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-ubuntu-amd64.deb) | 4.1 MB | `sudo apt install ./PULSARBAR-0.6.2-ubuntu-amd64.deb` |
+| **Desktop Tray** | **Omarchy / Arch Linux (x86_64)** | [`PULSARBAR-0.6.2-omarchy-x86_64.pkg.tar.zst`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-omarchy-x86_64.pkg.tar.zst) | 4.0 MB | `sudo pacman -U ./PULSARBAR-0.6.2-omarchy-x86_64.pkg.tar.zst` · Auto Omarchy palette sync |
 | **Desktop Tray** | **Linux Standalone (x64 ELF)** | [`ai-bar-linux-x64`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/ai-bar-linux-x64) | 9.9 MB | `chmod +x ./ai-bar-linux-x64 && ./ai-bar-linux-x64` |
 | **Terminal TUI / CLI** | **macOS Universal (arm64 + x64)** | [`pulsarbar-macos-universal`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/pulsarbar-macos-universal) | 7.7 MB | Rust + Ratatui TUI · 9 status-bar/metrics formats · `--watch` · 8-tool MCP server |
 | **Terminal TUI / CLI** | **Linux Static `musl` (x64)** | [`pulsarbar-linux-x64`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/pulsarbar-linux-x64) | 4.5 MB | Zero-glibc static binary for servers, containers, SSH & tmux |
 | **Terminal TUI / CLI** | **Linux Static `musl` (ARM64)** | [`pulsarbar-linux-arm64`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/pulsarbar-linux-arm64) | 3.7 MB | Zero-glibc static binary for Apple Silicon Linux VMs, Graviton & Raspberry Pi |
 | **Terminal TUI / CLI** | **Windows (x64)** | [`pulsarbar-windows-x64.exe`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/pulsarbar-windows-x64.exe) | 4.1 MB | Standalone Windows console TUI / CLI / MCP binary |
-| **Launcher Widgets** | **Raycast v2.16+ (macOS & Windows)** | [`PULSARBAR-0.6.1-raycast.zip`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-raycast.zip) | 172 KB | 4 Root Search widgets (`Gauges`, `Charts`, `Stats`, `List`) + Dashboard & Digest commands |
-| **Editor Status Bar** | **VS Code / Cursor / Windsurf / Antigravity** | [`PULSARBAR-0.6.1-vscode.vsix`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.1-vscode.vsix) | 9.2 KB | `code --install-extension PULSARBAR-0.6.1-vscode.vsix` · Zero npm deps · Zero network |
+| **Launcher Widgets** | **Raycast v2.16+ (macOS & Windows)** | [`PULSARBAR-0.6.2-raycast.zip`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-raycast.zip) | 172 KB | 4 Root Search widgets (`Gauges`, `Charts`, `Stats`, `List`) + Dashboard & Digest commands |
+| **Editor Status Bar** | **VS Code / Cursor / Windsurf / Antigravity** | [`PULSARBAR-0.6.2-vscode.vsix`](https://github.com/taylormaguire/pulsarbar/releases/latest/download/PULSARBAR-0.6.2-vscode.vsix) | 9.2 KB | `code --install-extension PULSARBAR-0.6.2-vscode.vsix` · Zero npm deps · Zero network |
 
 ```bash
 # Verify any downloaded release file against SHA256SUMS

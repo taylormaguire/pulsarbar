@@ -2,6 +2,12 @@
 
 All notable changes to PULSARBAR are documented in this file.
 
+## [0.6.2] - 2026-12-23
+
+### Fixed
+- **Microsoft Entra ID Device Auth & Conditional Access SSO**: Allowed `device.login.microsoftonline.com`, `certauth.login.microsoftonline.com`, `sts.windows.net`, `autologon.microsoftazuread-sso.com`, `enterpriseregistration.windows.net`, and Microsoft Entra sovereign cloud login hosts (`login.microsoftonline.us`, `login-us.microsoftonline.com`, `login.partner.microsoftonline.cn`, `login.chinacloudapi.cn`) across both macOS and Windows/Linux.
+- **macOS Conditional Access Client Certificate Support**: Added HTTPS/443 client-certificate challenge forwarding in `ClaudeConnection` strictly for `device.login.microsoftonline.com` and `certauth.login.microsoftonline.com`, matching only the server's requested CA issuers (`kSecMatchIssuers`) against macOS Keychain identities.
+
 ## [0.6.1] - 2026-12-23
 
 ### Fixed

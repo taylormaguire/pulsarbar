@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
     tagline: 'Orbital telemetry for every AI limit.',
     description:
       'Open-source, local-first menu bar app, desktop widgets, Raycast widgets, VS Code extension, and terminal TUI/CLI for Claude, ChatGPT/Codex, Gemini/Antigravity, Grok, AMP Code, GitHub Copilot, local Claude Code, Codex, Gemini CLI & OpenCode telemetry, and OpenRouter credits. Live pace ticks, Claude Code statusLine, --watch hooks, quiet-hours reset alerts, .ics timeline export, zero-cloud folder sync, 8-tool MCP server, and 26-week history—with zero telemetry.',
-    version: '0.6.1',
+    version: '0.6.2',
     license: 'MIT',
   },
   github: {

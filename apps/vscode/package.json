@@ -2,7 +2,7 @@
   "name": "pulsarbar-vscode",
   "displayName": "PULSARBAR — AI Quota Radar",
   "description": "Zero-network status bar radar for Claude, ChatGPT/Codex, Gemini, Grok, AMP, and local coding agents. Reads local PULSARBAR snapshots in <5ms.",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "publisher": "pulsarbar",
   "license": "MIT",
   "engines": {
