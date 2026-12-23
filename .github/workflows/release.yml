@@ -17,7 +17,7 @@ jobs:
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Assert tag matches app versions & check existing release
@@ -49,7 +49,7 @@ jobs:
     if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -86,7 +86,7 @@ jobs:
             apps/cli/target/x86_64-apple-darwin/release/pulsarbar \
             -output release-artifacts/pulsarbar-macos-universal
           chmod 0755 release-artifacts/pulsarbar-macos-universal
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-macos
           path: release-artifacts/*
@@ -97,10 +97,10 @@ jobs:
     if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -133,7 +133,7 @@ jobs:
           cargo build --locked --release --target aarch64-unknown-linux-musl --manifest-path apps/cli/Cargo.toml
           cp apps/cli/target/aarch64-unknown-linux-musl/release/pulsarbar release-artifacts/pulsarbar-linux-arm64
           chmod 0755 release-artifacts/pulsarbar-linux-arm64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-linux
           path: release-artifacts/*
@@ -144,10 +144,10 @@ jobs:
     if: always() && (github.event_name == 'workflow_dispatch' || (needs.verify-tag.result == 'success' && needs.verify-tag.outputs.should_run == 'true'))
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -184,7 +184,7 @@ jobs:
         run: |
           cargo build --locked --release --manifest-path apps/cli/Cargo.toml
           Copy-Item apps/cli/target/release/pulsarbar.exe release-artifacts/pulsarbar-windows-x64.exe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-windows
           path: release-artifacts/*
@@ -199,10 +199,10 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: staged
           merge-multiple: true
@@ -214,7 +214,7 @@ jobs:
           (cd staged && shasum -a 256 -c SHA256SUMS)
           cat staged/SHA256SUMS
       - name: Attest build provenance (SLSA)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: staged/*
       - name: Publish GitHub Release
