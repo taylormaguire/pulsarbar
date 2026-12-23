@@ -53,7 +53,11 @@ async function fetchManifest(url: string, asset: GitHubAsset, request: typeof fe
     await response.body?.cancel().catch(() => {});
     const target = new URL(location);
     if (!allowedCDNs.has(target.origin) || target.username || target.password) throw new Error('Unsafe asset redirect');
-    response = await request(target, { ...options, redirect: 'error' });
+    response = await request(target, { ...options, redirect: 'manual' });
+    if (response.status >= 300 && response.status < 400) {
+      await response.body?.cancel().catch(() => {});
+      throw new Error('Unexpected asset redirect');
+    }
   }
   const bytes = await readLimited(response, manifestLimit);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -80,9 +84,13 @@ export async function getRelease(owner: string, repo: string, request: typeof fe
   // Use public endpoints only. The response is visible to anyone who visits the site.
   const metadata = await request(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
     headers: { Accept: 'application/vnd.github+json', ...requestHeaders },
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(4000),
   });
+  if (metadata.status >= 300 && metadata.status < 400) {
+    await metadata.body?.cancel().catch(() => {});
+    throw new Error('Unexpected metadata redirect');
+  }
   const release = JSON.parse(new TextDecoder().decode(await readLimited(metadata, 512 * 1024)));
   const tag: string = release.tag_name;
   const version = versionForTag(tag);

@@ -58,7 +58,7 @@ test('allows matched release files, prefers the installer and includes the porta
   assert.deepEqual(result.artifacts.map((asset) => asset.filename), [filename, portable]);
   assert.equal(result.artifacts[0].sha256, digest);
   assert.equal(result.artifacts[0].downloadUrl, `${url}/download/v1.2.3/${filename}`);
-  assert.deepEqual(sample.requests.map(({ options }) => options.redirect), ['error', 'manual', 'error']);
+  assert.deepEqual(sample.requests.map(({ options }) => options.redirect), ['manual', 'manual', 'manual']);
   for (const { options } of sample.requests) {
     const headers = new Headers(options.headers);
     assert.equal(headers.has('authorization'), false);
@@ -99,6 +99,24 @@ test('does not follow untrusted redirects or accept oversized input', async () =
     let calls = 0;
     await assert.rejects(getRelease(owner, repo, async () => ++calls === 1 ? Response.json(sample.release) : Response.redirect(target)));
     assert.equal(calls, 2);
+  }
+  await assert.rejects(
+    getRelease(owner, repo, async () => Response.redirect('https://api.github.com/other')),
+    /Unexpected metadata redirect/,
+  );
+  {
+    const sample = fixture();
+    let calls = 0;
+    await assert.rejects(
+      getRelease(owner, repo, async () => {
+        calls += 1;
+        if (calls === 1) return Response.json(sample.release);
+        if (calls === 2) return Response.redirect('https://release-assets.githubusercontent.com/github-production-release-asset/file');
+        return Response.redirect('https://release-assets.githubusercontent.com/second-hop');
+      }),
+      /Unexpected asset redirect/,
+    );
+    assert.equal(calls, 3);
   }
   await assert.rejects(getRelease(owner, repo, async () => new Response('x'.repeat(524289))), /size limit/);
   const sample = fixture();

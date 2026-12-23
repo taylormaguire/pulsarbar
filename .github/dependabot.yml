@@ -49,6 +49,13 @@ updates:
     directory: "/website"
     schedule:
       interval: "weekly"
+    ignore:
+      # @astrojs/check currently requires peer typescript ^5 || ^6
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # @astrojs/cloudflare 15 replaces wrangler.jsonc with cloudflare.config.ts / cf
+      - dependency-name: "@astrojs/cloudflare"
+        update-types: ["version-update:semver-major"]
     groups:
       website-npm:
         patterns:
