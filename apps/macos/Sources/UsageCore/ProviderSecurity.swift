@@ -15,12 +15,22 @@ public enum ProviderSecurity {
         switch service {
         case .codex: return ["auth.openai.com", "login.openai.com", "auth0.openai.com"].contains(host)
         case .claude, .grok:
-            if ["accounts.google.com", "appleid.apple.com", "account.apple.com", "login.microsoftonline.com"].contains(host) { return true }
+            if [
+                "accounts.google.com",
+                "appleid.apple.com",
+                "account.apple.com",
+                "login.microsoftonline.com",
+                "login.microsoft.com",
+                "login.live.com",
+                "login.windows.net",
+            ].contains(host) { return true }
             if subframe {
                 if ["challenges.cloudflare.com", "www.recaptcha.net", "newassets.hcaptcha.com"].contains(host) { return true }
                 if host == "www.google.com", let path = url?.path, path.hasPrefix("/recaptcha/") { return true }
             }
-            if service == .claude { return ["claude.ai", "auth.anthropic.com"].contains(host) }
+            if service == .claude {
+                return ["claude.ai", "sso.claude.com", "auth.anthropic.com", "api.workos.com", "auth.workos.com"].contains(host)
+            }
             return ["grok.com", "accounts.x.ai", "auth.x.ai", "x.com", "api.x.com"].contains(host)
         case .amp, .gemini: return false
         }

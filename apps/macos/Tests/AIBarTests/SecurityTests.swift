@@ -7,13 +7,34 @@ import UsageCore
     for service in [HistoryProvider.claude, .grok, .codex] {
         for address in ["http://accounts.google.com/", "https://accounts.google.com:8443/", "https://user@accounts.google.com/",
                         "https://accounts.google.com.phishing.invalid/", "https://grok.com@phishing.invalid/",
-                        "https://claude.ai.phishing.invalid", "https://auth.openai.com.phishing.invalid/", "https://example.invalid/",
+                        "https://claude.ai.phishing.invalid", "https://sso.claude.com.phishing.invalid/",
+                        "https://api.workos.com.phishing.invalid/", "https://login.microsoft.com.phishing.invalid/",
+                        "http://sso.claude.com/", "https://api.workos.com:8443/",
+                        "https://auth.openai.com.phishing.invalid/", "https://example.invalid/",
                         "file:///tmp/login", "data:text/html,fake", "javascript:alert(1)", "about:blank"] {
             #expect(!ProviderSecurity.allowsSignIn(URL(string: address), for: service))
         }
     }
     #expect(ProviderSecurity.allowsSignIn(URL(string: "https://auth.openai.com/oauth/authorize?state=x"), for: .codex))
     #expect(ProviderSecurity.allowsSignIn(URL(string: "https://accounts.google.com/signin"), for: .claude))
+    for address in [
+        "https://sso.claude.com/sso/start",
+        "https://api.workos.com/sso/authorize",
+        "https://auth.workos.com/sso/saml/acs/conn_123",
+    ] {
+        #expect(ProviderSecurity.allowsSignIn(URL(string: address), for: .claude))
+        #expect(!ProviderSecurity.allowsSignIn(URL(string: address), for: .grok))
+        #expect(!ProviderSecurity.allowsSignIn(URL(string: address), for: .codex))
+    }
+    for address in [
+        "https://login.microsoftonline.com/common/oauth2",
+        "https://login.microsoft.com/common/oauth2",
+        "https://login.live.com/oauth20_authorize.srf",
+        "https://login.windows.net/tenant/saml2",
+    ] {
+        #expect(ProviderSecurity.allowsSignIn(URL(string: address), for: .claude))
+        #expect(ProviderSecurity.allowsSignIn(URL(string: address), for: .grok))
+    }
     #expect(ProviderSecurity.allowsSignIn(URL(string: "https://accounts.x.ai/"), for: .grok))
     #expect(!ProviderSecurity.allowsSignIn(URL(string: "https://accounts.x.ai/"), for: .claude))
     #expect(!ProviderSecurity.allowsSignIn(URL(string: "https://claude.ai/"), for: .grok))

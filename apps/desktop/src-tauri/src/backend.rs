@@ -887,8 +887,22 @@ pub fn provider_url(url: &tauri::Url, grok: bool) -> bool {
     url.scheme() == "https"
         && ordinary_origin(url)
         && match url.host_str() {
-            Some("accounts.google.com" | "appleid.apple.com" | "login.microsoftonline.com") => true,
-            Some("claude.ai" | "auth.anthropic.com") => !grok,
+            Some(
+                "accounts.google.com"
+                | "appleid.apple.com"
+                | "account.apple.com"
+                | "login.microsoftonline.com"
+                | "login.microsoft.com"
+                | "login.live.com"
+                | "login.windows.net",
+            ) => true,
+            Some(
+                "claude.ai"
+                | "sso.claude.com"
+                | "auth.anthropic.com"
+                | "api.workos.com"
+                | "auth.workos.com",
+            ) => !grok,
             Some("grok.com" | "accounts.x.ai" | "auth.x.ai" | "x.com" | "api.x.com") => grok,
             _ => false,
         }

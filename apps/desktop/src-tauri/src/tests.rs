@@ -730,22 +730,35 @@ fn secondary_billing_requires_a_matching_identity_from_the_billing_page() {
 #[test]
 fn provider_urls_support_expected_sso_hosts_and_reject_cross_provider_hosts() {
     let url = |text: &str| tauri::Url::parse(text).unwrap();
-    assert!(backend::provider_url(
-        &url("https://auth.anthropic.com/authorize"),
-        false
-    ));
-    assert!(!backend::provider_url(
-        &url("https://auth.anthropic.com/authorize"),
-        true
-    ));
-    assert!(backend::provider_url(
-        &url("https://login.microsoftonline.com/common/oauth2"),
-        false
-    ));
-    assert!(backend::provider_url(
-        &url("https://login.microsoftonline.com/common/oauth2"),
-        true
-    ));
+    for claude_only in [
+        "https://auth.anthropic.com/authorize",
+        "https://sso.claude.com/sso/start",
+        "https://api.workos.com/sso/authorize",
+        "https://auth.workos.com/sso/saml/acs/conn_123",
+    ] {
+        assert!(backend::provider_url(&url(claude_only), false));
+        assert!(!backend::provider_url(&url(claude_only), true));
+    }
+    for shared_sso in [
+        "https://account.apple.com/auth/authorize",
+        "https://login.microsoftonline.com/common/oauth2",
+        "https://login.microsoft.com/common/oauth2",
+        "https://login.live.com/oauth20_authorize.srf",
+        "https://login.windows.net/tenant/saml2",
+    ] {
+        assert!(backend::provider_url(&url(shared_sso), false));
+        assert!(backend::provider_url(&url(shared_sso), true));
+    }
+    for impostor in [
+        "http://sso.claude.com/sso/start",
+        "https://sso.claude.com.evil.invalid/sso/start",
+        "https://api.workos.com.evil.invalid/sso/authorize",
+        "https://api.workos.com:8443/sso/authorize",
+        "https://user@login.microsoft.com/common/oauth2",
+    ] {
+        assert!(!backend::provider_url(&url(impostor), false));
+        assert!(!backend::provider_url(&url(impostor), true));
+    }
     assert!(backend::provider_url(&url("https://api.x.com/2/users"), true));
     assert!(!backend::provider_url(&url("https://api.x.com/2/users"), false));
 }

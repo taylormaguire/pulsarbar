@@ -29,6 +29,7 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
     private var navigationTimeout: Task<Void, Never>?
     private var urlObservation: NSKeyValueObservation?
     private var emittedSnapshotForCurrentLoad = false
+    private var redirectedFromHome = false
     private let usageURL = URL(string: "https://claude.ai/settings/usage")!
 
     init(dataStoreIdentifier: UUID? = nil) {
@@ -98,6 +99,7 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
         billingTask?.cancel()
         accountPlan = nil
         emittedSnapshotForCurrentLoad = false
+        redirectedFromHome = false
         // Give the responsive Usage page a real viewport during background refreshes.
         prepareWindow()
         extractionTask?.cancel()
@@ -114,10 +116,20 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         navigationTimeout?.cancel()
         extractionTask?.cancel()
+        if !ClaudeUsage.isUsagePage(webView.url),
+           let url = webView.url,
+           ProviderSecurity.secureHost(url) == "claude.ai",
+           url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == "new",
+           !redirectedFromHome {
+            redirectedFromHome = true
+            webView.load(URLRequest(url: usageURL))
+            return
+        }
         guard ClaudeUsage.isUsagePage(webView.url) else {
             reportError("Sign in through Connect Claude to view your subscription usage.")
             return
         }
+        redirectedFromHome = false
         startExtraction()
     }
 
@@ -257,7 +269,9 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
     }
 
     private func handleNavigationError(_ error: Error) {
-        guard (error as NSError).code != NSURLErrorCancelled else { return }
+        let nsError = error as NSError
+        guard nsError.code != NSURLErrorCancelled else { return }
+        if nsError.domain == "WebKitErrorDomain" && nsError.code == 102 { return }
         navigationTimeout?.cancel()
         reportError("Claude could not load. Check your connection and reload.")
     }
@@ -273,6 +287,13 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
             return
         }
         guard ProviderSecurity.allowsSignIn(navigationAction.request.url, for: .claude, subframe: navigationAction.targetFrame?.isMainFrame == false) else {
+            if navigationAction.targetFrame?.isMainFrame != false {
+                if let host = ProviderSecurity.secureHost(navigationAction.request.url) {
+                    status = "Blocked sign-in redirect to \(host)."
+                } else {
+                    status = "Blocked unsupported sign-in redirect."
+                }
+            }
             decisionHandler(.cancel)
             return
         }
