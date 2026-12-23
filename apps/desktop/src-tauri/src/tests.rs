@@ -742,9 +742,18 @@ fn provider_urls_support_expected_sso_hosts_and_reject_cross_provider_hosts() {
     for shared_sso in [
         "https://account.apple.com/auth/authorize",
         "https://login.microsoftonline.com/common/oauth2",
+        "https://device.login.microsoftonline.com/common/oauth2/deviceauth",
+        "https://certauth.login.microsoftonline.com/common/oauth2",
         "https://login.microsoft.com/common/oauth2",
         "https://login.live.com/oauth20_authorize.srf",
         "https://login.windows.net/tenant/saml2",
+        "https://sts.windows.net/tenant/",
+        "https://autologon.microsoftazuread-sso.com/tenant/winauth/sso",
+        "https://enterpriseregistration.windows.net/enrollmentserver",
+        "https://login.microsoftonline.us/common/oauth2",
+        "https://login-us.microsoftonline.com/common/oauth2",
+        "https://login.partner.microsoftonline.cn/common/oauth2",
+        "https://login.chinacloudapi.cn/common/oauth2",
     ] {
         assert!(backend::provider_url(&url(shared_sso), false));
         assert!(backend::provider_url(&url(shared_sso), true));

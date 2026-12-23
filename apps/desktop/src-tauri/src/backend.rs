@@ -892,9 +892,18 @@ pub fn provider_url(url: &tauri::Url, grok: bool) -> bool {
                 | "appleid.apple.com"
                 | "account.apple.com"
                 | "login.microsoftonline.com"
+                | "device.login.microsoftonline.com"
+                | "certauth.login.microsoftonline.com"
                 | "login.microsoft.com"
                 | "login.live.com"
-                | "login.windows.net",
+                | "login.windows.net"
+                | "sts.windows.net"
+                | "autologon.microsoftazuread-sso.com"
+                | "enterpriseregistration.windows.net"
+                | "login.microsoftonline.us"
+                | "login-us.microsoftonline.com"
+                | "login.partner.microsoftonline.cn"
+                | "login.chinacloudapi.cn",
             ) => true,
             Some(
                 "claude.ai"

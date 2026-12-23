@@ -20,9 +20,18 @@ public enum ProviderSecurity {
                 "appleid.apple.com",
                 "account.apple.com",
                 "login.microsoftonline.com",
+                "device.login.microsoftonline.com",
+                "certauth.login.microsoftonline.com",
                 "login.microsoft.com",
                 "login.live.com",
                 "login.windows.net",
+                "sts.windows.net",
+                "autologon.microsoftazuread-sso.com",
+                "enterpriseregistration.windows.net",
+                "login.microsoftonline.us",
+                "login-us.microsoftonline.com",
+                "login.partner.microsoftonline.cn",
+                "login.chinacloudapi.cn",
             ].contains(host) { return true }
             if subframe {
                 if ["challenges.cloudflare.com", "www.recaptcha.net", "newassets.hcaptcha.com"].contains(host) { return true }

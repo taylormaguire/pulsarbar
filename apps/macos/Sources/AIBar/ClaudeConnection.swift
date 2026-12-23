@@ -1,4 +1,5 @@
 import AppKit
+import Security
 import SwiftUI
 import WebKit
 import UsageCore
@@ -274,6 +275,35 @@ final class ClaudeConnection: NSObject, WKNavigationDelegate, ObservableObject {
         if nsError.domain == "WebKitErrorDomain" && nsError.code == 102 { return }
         navigationTimeout?.cancel()
         reportError("Claude could not load. Check your connection and reload.")
+    }
+
+    func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        let space = challenge.protectionSpace
+        let host = space.host.lowercased()
+        guard space.authenticationMethod == NSURLAuthenticationMethodClientCertificate,
+              space.protocol?.lowercased() == "https",
+              space.port == 443,
+              challenge.previousFailureCount == 0,
+              ["device.login.microsoftonline.com", "certauth.login.microsoftonline.com"].contains(host),
+              let issuers = space.distinguishedNames, !issuers.isEmpty else {
+            completionHandler(.performDefaultHandling, nil)
+            return
+        }
+        let query: [CFString: Any] = [
+            kSecClass: kSecClassIdentity,
+            kSecMatchIssuers: issuers as CFArray,
+            kSecReturnRef: true,
+        ]
+        var item: CFTypeRef?
+        if SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
+           let raw = item, CFGetTypeID(raw) == SecIdentityGetTypeID() {
+            let identity = raw as! SecIdentity
+            var cert: SecCertificate?
+            let certs = SecIdentityCopyCertificate(identity, &cert) == errSecSuccess ? cert.map { [$0] } : nil
+            completionHandler(.useCredential, URLCredential(identity: identity, certificates: certs, persistence: .forSession))
+            return
+        }
+        completionHandler(.performDefaultHandling, nil)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
